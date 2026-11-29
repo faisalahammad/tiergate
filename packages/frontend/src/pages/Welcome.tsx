@@ -719,17 +719,11 @@ const Welcome: Component = () => {
   });
 
   // Never trap users: setup resumes from server state on the next visit, so
-  // skipping only skips the guidance, not the work.
-  const skipOnboarding = () => {
+  // leaving early only skips the guidance, not the work.
+  const leaveOnboarding = () => {
     const uid = userId();
     if (uid) markOnboardingDone(uid);
-    navigate('/register?step=plan');
-  };
-
-  const openOnboardingPaywall = () => {
-    const uid = userId();
-    if (uid) markOnboardingDone(uid);
-    navigate('/register?step=plan');
+    navigate('/');
   };
 
   // Which steps are completed, for the sidebar checkmarks. Steps without
@@ -829,7 +823,7 @@ const Welcome: Component = () => {
         </section>
 
         <div class="welcome__sidebar-footer">
-          <button type="button" class="btn btn--ghost btn--sm" onClick={skipOnboarding}>
+          <button type="button" class="btn btn--ghost btn--sm" onClick={leaveOnboarding}>
             Skip setup for now
           </button>
         </div>
@@ -1412,7 +1406,7 @@ const Welcome: Component = () => {
                   Back to routing
                 </button>
                 <Show when={agentRequestSeen()}>
-                  <button class="btn btn--primary" onClick={openOnboardingPaywall}>
+                  <button class="btn btn--primary" onClick={leaveOnboarding}>
                     Go to dashboard
                     <svg
                       width="14"
@@ -1597,7 +1591,7 @@ const Welcome: Component = () => {
             <button
               ref={(element) => (liftoffAction = element)}
               class="welcome__liftoff-action btn btn--primary"
-              onClick={openOnboardingPaywall}
+              onClick={leaveOnboarding}
             >
               Go to dashboard
               <svg

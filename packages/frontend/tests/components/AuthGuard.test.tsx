@@ -60,8 +60,7 @@ describe('AuthGuard', () => {
     expect(await screen.findByText('Protected content')).toBeDefined();
   });
 
-  it('skips the upgrade redirect when the user already chose a plan', async () => {
-    localStorage.setItem('manifest_plan_chosen_u1', '1');
+  it('never sends a signed-in user to a plan screen after onboarding', async () => {
     localStorage.setItem('manifest_onboarding_done_u1', '1');
     mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'free' });
     render(() => (
@@ -71,65 +70,8 @@ describe('AuthGuard', () => {
     ));
 
     expect(await screen.findByText('Protected content')).toBeDefined();
-    // The plan store still resolves at bootstrap (range locks read it), but a
-    // chosen plan never redirects to /register?step=plan again.
+    // The plan store still resolves at bootstrap because range locks read it.
     expect(mockGetBillingPlan).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('redirects authenticated free users to /register?step=plan after onboarding', async () => {
-    localStorage.setItem('manifest_onboarding_done_u1', '1');
-    mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'free' });
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    await vi.waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/register?step=plan', { replace: true });
-    });
-  });
-
-  it('marks the plan chosen and renders children for a pro user after onboarding', async () => {
-    localStorage.setItem('manifest_onboarding_done_u1', '1');
-    mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'pro' });
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    expect(await screen.findByText('Protected content')).toBeDefined();
-    expect(localStorage.getItem('manifest_plan_chosen_u1')).toBe('1');
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('skips the upgrade redirect and renders children when onboarding is not done', async () => {
-    mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'free' });
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    expect(await screen.findByText('Protected content')).toBeDefined();
-    // The plan store still resolves (bootstrap), but no redirect fires before
-    // onboarding completes.
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('skips the redirect and renders children when on /register', async () => {
-    localStorage.setItem('manifest_onboarding_done_u1', '1');
-    mockLocation = { pathname: '/register', search: '?step=plan' };
-    mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'free' });
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    expect(await screen.findByText('Protected content')).toBeDefined();
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 

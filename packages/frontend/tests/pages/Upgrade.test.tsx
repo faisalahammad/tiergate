@@ -38,7 +38,7 @@ vi.mock('../../src/services/toast-store.js', () => ({
 }));
 
 import Upgrade from '../../src/pages/Upgrade';
-import { SELF_HOSTING_GUIDE_URL } from '../../src/components/PlanPicker';
+import { SELF_HOSTING_GUIDE_URL } from '../../src/services/plans';
 
 const disabledStatus = {
   enabled: false,

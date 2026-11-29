@@ -8,18 +8,15 @@ import {
   freeFeatures,
   proFeatures,
   enterpriseFeatures,
-} from '../components/PlanPicker.jsx';
+} from '../services/plans.js';
 import { authClient } from '../services/auth-client.js';
 import { getBillingStatus } from '../services/api/billing.js';
 import { toast } from '../services/toast-store.js';
 import { formatBillingPrice } from '../services/billing-display.js';
-import { markPlanChosen } from '../services/plan-selection.js';
 
 const Upgrade: Component = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const session = authClient.useSession();
-  const userId = () => session()?.data?.user?.id ?? '';
   const [billingError, setBillingError] = createSignal(false);
   const [billing] = createResource(async () => {
     setBillingError(false);
@@ -60,8 +57,6 @@ const Upgrade: Component = () => {
       });
       const error = (res as { error?: unknown } | undefined)?.error;
       if (error) throw error;
-      const uid = userId();
-      if (uid) markPlanChosen(uid);
     } catch {
       toast.error('Could not start the upgrade. Please try again.');
     } finally {

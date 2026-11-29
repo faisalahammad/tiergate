@@ -145,7 +145,7 @@ describe('GuestGuard', () => {
     vi.unstubAllGlobals();
   });
 
-  it('lets authenticated users finish the plan step before redirecting', async () => {
+  it('sends signed-in users home from an old plan step link', async () => {
     mockSessionData = {
       data: { user: { id: 'u1', name: 'Test' } },
       isPending: false,
@@ -158,9 +158,9 @@ describe('GuestGuard', () => {
     ));
 
     await vi.waitFor(() => {
-      expect(screen.getByText('Guest content')).not.toBeNull();
+      expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
     });
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(screen.queryByText('Guest content')).toBeNull();
   });
 
   it('redirects to /setup when setup is incomplete', async () => {
