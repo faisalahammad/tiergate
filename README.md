@@ -80,6 +80,24 @@ Files are kept in `~/manifest`. For upgrades and backups, see the [self-hosting 
 
 TierGate ships as a multi-arch (amd64 and arm64) Docker image: `ghcr.io/faisalahammad/tiergate`.
 
+### Deploy to a cloud host
+
+No server of your own? These buttons set up TierGate on a hosting company. Each one needs an account there, and it may cost money.
+
+<p>
+  <a href="https://render.com/deploy?repo=https://github.com/faisalahammad/tiergate"><img src="https://img.shields.io/badge/Deploy%20on-Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Deploy on Render"></a>
+  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/faisalahammad/tiergate/tree/main"><img src="https://img.shields.io/badge/Deploy%20on-DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white" alt="Deploy on DigitalOcean"></a>
+  <a href="https://www.heroku.com/deploy?template=https://github.com/faisalahammad/tiergate"><img src="https://img.shields.io/badge/Deploy%20on-Heroku-430098?style=for-the-badge" alt="Deploy on Heroku"></a>
+</p>
+
+| Host         | Before you click                                                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Render       | The web service and disk are paid. The free database [expires after 30 days](https://render.com/docs/free#30-day-limit), so upgrade it in time. |
+| DigitalOcean | Create a private Space and an access key first. Follow the [DigitalOcean guide](deploy/digitalocean/TUTORIAL.md).                               |
+| Heroku       | Create an S3-compatible bucket first. Follow the [Heroku guide](deploy/heroku/TUTORIAL.md).                                                     |
+
+Create your account as soon as the app is live. The first account becomes the admin.
+
 | Guide                                                                        | Use it for                                        |
 | ---------------------------------------------------------------------------- | ------------------------------------------------- |
 | [Self-hosting guide](docs/self-hosting.md)                                   | VPS or your own machine, HTTPS, backups, upgrades |

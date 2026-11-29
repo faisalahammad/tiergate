@@ -283,9 +283,9 @@ If the dashboard loads as a **blank page on a LAN IP on an older image**, pull t
 
 Every release is published with the following tags:
 
-- `{major}.{minor}.{patch}` - fully pinned (e.g. `6.18.0`)
-- `{major}.{minor}` - latest patch within a minor (e.g. `6.18`)
-- `{major}` - latest minor+patch within a major (e.g. `6`)
+- `{major}.{minor}.{patch}` - fully pinned (e.g. `1.0.0`)
+- `{major}.{minor}` - latest patch within a minor (e.g. `1.0`)
+- `{major}` - latest minor+patch within a major (e.g. `1`)
 - `latest` - latest stable release
 - `sha-<short>` - exact commit for rollback
 
@@ -300,7 +300,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Database migrations run automatically on boot, no manual steps. Your data in the `pgdata` volume is preserved across upgrades. Pin to a specific major version (e.g. `ghcr.io/faisalahammad/tiergate:6`) in `docker-compose.yml` if you want control over when major upgrades happen.
+Database migrations run automatically on boot, no manual steps. Your data in the `pgdata` volume is preserved across upgrades. Pin to a specific major version (e.g. `ghcr.io/faisalahammad/tiergate:1`) in `docker-compose.yml` if you want control over when major upgrades happen.
 
 The dashboard checks GitHub once a day for the latest release and shows a "new version available" badge linking to the [releases](https://github.com/faisalahammad/tiergate/releases). The check only reads the public release list and sends nothing about your install. To turn it off (for example on an air-gapped host), set `MANIFEST_UPDATE_CHECK_DISABLED=1` in `.env`.
 

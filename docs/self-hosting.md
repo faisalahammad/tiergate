@@ -244,7 +244,7 @@ bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/d
 To pin a version instead of `latest`, add it to `.env`, then pull and start again:
 
 ```env
-MANIFEST_VERSION=6.29.4
+MANIFEST_VERSION=1.0.0
 ```
 
 ## 8. Move from Manifest to TierGate

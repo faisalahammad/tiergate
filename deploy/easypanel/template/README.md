@@ -13,7 +13,7 @@ templates/manifest/meta.yaml
 
 The template provisions:
 
-- TierGate app service from `ghcr.io/faisalahammad/tiergate:6`.
+- TierGate app service from `ghcr.io/faisalahammad/tiergate:1`.
 - PostgreSQL 16 service.
 - Persistent app volume for compressed request recordings.
 - Generated database password, Better Auth secret, and TierGate encryption key.
