@@ -1032,7 +1032,8 @@
       "files": [
         "connection-detail.css",
         "custom-select.css",
-        "routing-providers.css"
+        "routing-providers.css",
+        "wizard.css"
       ]
     },
     "dark": {
@@ -2292,6 +2293,14 @@
       ],
       "files": [
         "notifications.css"
+      ]
+    },
+    "opencode-setup": {
+      "classes": [
+        "opencode-setup__model"
+      ],
+      "files": [
+        "wizard.css"
       ]
     },
     "output-controls": {
@@ -4296,38 +4305,45 @@
     },
     {
       "selector": ".toast",
+      "prop": "position",
+      "value": "static",
+      "file": "toast.css",
+      "line": 15
+    },
+    {
+      "selector": ".toast",
       "prop": "align-items",
       "value": "flex-start",
       "file": "toast.css",
-      "line": 16
+      "line": 17
     },
     {
       "selector": ".toast",
       "prop": "gap",
       "value": "var(--gap-sm)",
       "file": "toast.css",
-      "line": 17
+      "line": 18
     },
     {
       "selector": ".toast",
       "prop": "padding",
       "value": "12px var(--gap-md)",
       "file": "toast.css",
-      "line": 18
+      "line": 19
     },
     {
       "selector": ".toast",
       "prop": "box-shadow",
       "value": "0 4px 6px -1px rgb(0 0 0 / 0.1),\n    0 2px 4px -2px rgb(0 0 0 / 0.1)",
       "file": "toast.css",
-      "line": 22
+      "line": 23
     },
     {
       "selector": ".toast",
       "prop": "animation",
       "value": "toastSlideIn 200ms ease-out",
       "file": "toast.css",
-      "line": 26
+      "line": 27
     },
     {
       "selector": ".welcome__progress-header span",
@@ -4480,11 +4496,19 @@
     },
     {
       "selector": ".toast",
+      "prop": "position",
+      "value": "fixed",
+      "file": "controls.css",
+      "line": 120,
+      "losesTo": "toast.css:15"
+    },
+    {
+      "selector": ".toast",
       "prop": "align-items",
       "value": "center",
       "file": "controls.css",
       "line": 124,
-      "losesTo": "toast.css:16"
+      "losesTo": "toast.css:17"
     },
     {
       "selector": ".toast",
@@ -4492,7 +4516,7 @@
       "value": "10px",
       "file": "controls.css",
       "line": 125,
-      "losesTo": "toast.css:17"
+      "losesTo": "toast.css:18"
     },
     {
       "selector": ".toast",
@@ -4500,7 +4524,7 @@
       "value": "12px 16px",
       "file": "controls.css",
       "line": 126,
-      "losesTo": "toast.css:18"
+      "losesTo": "toast.css:19"
     },
     {
       "selector": ".toast",
@@ -4508,7 +4532,7 @@
       "value": "0 4px 16px rgb(0 0 0 / 0.15)",
       "file": "controls.css",
       "line": 129,
-      "losesTo": "toast.css:22"
+      "losesTo": "toast.css:23"
     },
     {
       "selector": ".toast",
@@ -4516,7 +4540,7 @@
       "value": "toast-in 200ms ease-out",
       "file": "controls.css",
       "line": 132,
-      "losesTo": "toast.css:26"
+      "losesTo": "toast.css:27"
     },
     {
       "selector": ".sidebar",
@@ -4810,9 +4834,9 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 291,
-    "classes": 1591,
-    "canonicalRules": 46,
-    "ghostRules": 46
+    "blocks": 292,
+    "classes": 1592,
+    "canonicalRules": 47,
+    "ghostRules": 47
   }
 }

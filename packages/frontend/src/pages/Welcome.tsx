@@ -1303,6 +1303,7 @@ const Welcome: Component = () => {
                   keyPrefix={harnessKeyPrefix()}
                   baseUrl={baseUrl()}
                   platform={platform()}
+                  agentName={harnessSlug()}
                 />
               </section>
 
