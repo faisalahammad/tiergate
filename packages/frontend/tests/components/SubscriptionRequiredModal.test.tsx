@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library';
 import SubscriptionRequiredModal from '../../src/components/SubscriptionRequiredModal';
-import { SELF_HOSTING_GUIDE_URL } from '../../src/components/PlanPicker';
+import { SELF_HOSTING_GUIDE_URL } from '../../src/services/plans';
 
 const mockGetBillingStatus = vi.fn();
 const mockNavigate = vi.fn();

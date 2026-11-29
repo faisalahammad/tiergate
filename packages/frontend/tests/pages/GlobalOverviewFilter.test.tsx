@@ -469,7 +469,8 @@ describe('GlobalOverview filter onUnselectAll', () => {
 
   it('links the recovered-requests count to the scoped Requests log', async () => {
     const { container } = render(() => <GlobalOverview />);
-    const href = '/messages?agent=demo-agent&range=7d&status=ok&trigger=autofix,fallback,key_failover';
+    const href =
+      '/messages?agent=demo-agent&range=7d&status=ok&trigger=autofix,fallback,key_failover';
     const link = await waitFor(() => {
       const found = [...container.querySelectorAll('a')].find(
         (candidate) => candidate.getAttribute('href') === href,
@@ -505,7 +506,6 @@ describe('GlobalOverview filter onUnselectAll', () => {
     try {
       render(() => <GlobalOverview />);
 
-      await waitFor(() => expect(localStorage.getItem('manifest_plan_chosen_u1')).toBe('1'));
       await waitFor(() =>
         expect(document.body.textContent).toContain("You're now on the Pro plan"),
       );

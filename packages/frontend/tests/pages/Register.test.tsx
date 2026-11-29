@@ -4,12 +4,8 @@ import { render, screen, fireEvent } from '@solidjs/testing-library';
 const mockSignUpEmail = vi.fn().mockResolvedValue({});
 const mockSignInSocial = vi.fn().mockResolvedValue({});
 const mockSendVerificationEmail = vi.fn().mockResolvedValue({});
-const mockSubscriptionUpgrade = vi.fn().mockResolvedValue({});
-const mockGetBillingStatus = vi.fn().mockResolvedValue({ enabled: false, plan: 'free' });
 const mockCheckIsSelfHosted = vi.fn().mockResolvedValue(false);
 const mockCheckSocialProviders = vi.fn().mockResolvedValue([]);
-const mockNavigate = vi.fn();
-const mockToastError = vi.fn();
 let mockLocationSearch = '';
 let mockSearchParams: Record<string, string | undefined> = {};
 
@@ -20,7 +16,6 @@ vi.mock('@solidjs/router', () => ({
     </a>
   ),
   useLocation: () => ({ search: mockLocationSearch }),
-  useNavigate: () => mockNavigate,
   useSearchParams: () => [mockSearchParams],
 }));
 
@@ -31,26 +26,9 @@ vi.mock('@solidjs/meta', () => ({
 
 vi.mock('../../src/services/auth-client.js', () => ({
   authClient: {
-    useSession: () => () => ({
-      data: { user: { id: 'u1', name: 'Test User', email: 'test@test.com' } },
-      isPending: false,
-    }),
     signUp: { email: (...args: unknown[]) => mockSignUpEmail(...args) },
     signIn: { social: (...args: unknown[]) => mockSignInSocial(...args) },
     sendVerificationEmail: (...args: unknown[]) => mockSendVerificationEmail(...args),
-    subscription: { upgrade: (...args: unknown[]) => mockSubscriptionUpgrade(...args) },
-  },
-}));
-
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingStatus: (...args: unknown[]) => mockGetBillingStatus(...args),
-}));
-
-vi.mock('../../src/services/toast-store.js', () => ({
-  toast: {
-    error: (...args: unknown[]) => mockToastError(...args),
-    success: vi.fn(),
-    warning: vi.fn(),
   },
 }));
 
@@ -70,8 +48,6 @@ describe('Register', () => {
     vi.clearAllMocks();
     mockSignUpEmail.mockResolvedValue({});
     mockSignInSocial.mockResolvedValue({});
-    mockSubscriptionUpgrade.mockResolvedValue({});
-    mockGetBillingStatus.mockResolvedValue({ enabled: false, plan: 'free' });
     mockCheckIsSelfHosted.mockResolvedValue(false);
     mockCheckSocialProviders.mockResolvedValue([]);
     mockCheckSignUpEnabled.mockResolvedValue(true);
@@ -296,85 +272,15 @@ describe('Register', () => {
     locationSpy.mockRestore();
   });
 
-  it('redirects already-Pro users away from the plan step', async () => {
+  it('shows the sign-up form and no plan picker on an old plan step link', async () => {
     mockSearchParams = { step: 'plan' };
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'pro',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
-
-    render(() => <Register />);
-
-    await vi.waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
-    });
-  });
-
-  it('lets users choose the free plan from the plan step', async () => {
-    const replace = vi.fn();
-    const locationSpy = vi.spyOn(window, 'location', 'get').mockReturnValue({
-      ...window.location,
-      replace,
-    });
-    mockSearchParams = { step: 'plan' };
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
 
     const { container } = render(() => <Register />);
-    await screen.findByText('Choose your plan');
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const freeCard = Array.from(
-      container.querySelectorAll<HTMLButtonElement>('.plan-picker__card'),
-    ).find((card) => card.textContent?.includes('Self-hosted'));
-    if (!freeCard) throw new Error('Self-hosted plan card not found');
-    fireEvent.click(freeCard);
-    fireEvent.click(container.querySelector('.plan-picker__cta')!);
-
-    expect(replace).toHaveBeenCalledWith('/');
-    locationSpy.mockRestore();
-  });
-
-  it('starts Pro checkout from the plan step', async () => {
-    mockSearchParams = { step: 'plan' };
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
-
-    const { container } = render(() => <Register />);
-    await screen.findByText('Choose your plan');
-    fireEvent.click(container.querySelector('.plan-picker__cta')!);
-
-    await vi.waitFor(() => {
-      expect(mockSubscriptionUpgrade).toHaveBeenCalledWith({
-        plan: 'pro',
-        successUrl: `${window.location.origin}/overview?upgraded=1`,
-        cancelUrl: `${window.location.origin}/register?step=plan`,
-      });
-    });
-  });
-
-  it('shows an error toast when Pro checkout returns an error payload from the plan step', async () => {
-    mockSearchParams = { step: 'plan' };
-    mockSubscriptionUpgrade.mockResolvedValue({ error: { message: 'stripe down' } });
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
-
-    const { container } = render(() => <Register />);
-    await screen.findByText('Choose your plan');
-    fireEvent.click(container.querySelector('.plan-picker__cta')!);
-
-    await vi.waitFor(() =>
-      expect(mockToastError).toHaveBeenCalledWith('Could not start the upgrade. Please try again.'),
-    );
+    expect(container.querySelector('form')).not.toBeNull();
+    expect(container.querySelector('.plan-picker')).toBeNull();
+    expect(screen.queryByText('Choose your plan')).toBeNull();
   });
 
   it('shows loading state during submission', async () => {
@@ -524,35 +430,6 @@ describe('Register', () => {
     await vi.waitFor(() => {
       const link = container.querySelector('a[href="/login"]');
       expect(link).not.toBeNull();
-    });
-  });
-
-  it('shows "Choose your plan" title when context=login (existing/OAuth user)', async () => {
-    mockSearchParams = { step: 'plan', context: 'login' };
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
-
-    render(() => <Register />);
-    await vi.waitFor(() => {
-      expect(screen.getByText('Choose your plan')).toBeDefined();
-    });
-    expect(screen.getByText(/TierGates Cloud is \$19\/month/)).toBeDefined();
-  });
-
-  it('shows "Create an account" title without context=login (email signup)', async () => {
-    mockSearchParams = { step: 'plan' };
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      priceMonthly: { amount: 20, currency: 'USD', interval: 'month' },
-    });
-
-    render(() => <Register />);
-    await vi.waitFor(() => {
-      expect(screen.getByText('Create an account')).toBeDefined();
     });
   });
 

@@ -2457,32 +2457,6 @@
         "modals.css"
       ]
     },
-    "plan-picker": {
-      "classes": [
-        "plan-picker",
-        "plan-picker__amount",
-        "plan-picker__badge",
-        "plan-picker__card",
-        "plan-picker__card--expanded",
-        "plan-picker__card--pro",
-        "plan-picker__cta",
-        "plan-picker__details",
-        "plan-picker__features",
-        "plan-picker__name",
-        "plan-picker__period",
-        "plan-picker__price-inline",
-        "plan-picker__radio",
-        "plan-picker__radio-dot",
-        "plan-picker__row",
-        "plan-picker__section-header",
-        "plan-picker__section-subtitle",
-        "plan-picker__section-title",
-        "plan-picker__usage"
-      ],
-      "files": [
-        "auth.css"
-      ]
-    },
     "platform-icon": {
       "classes": [
         "platform-icon"
@@ -5044,8 +5018,8 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 311,
-    "classes": 1684,
+    "blocks": 310,
+    "classes": 1665,
     "canonicalRules": 46,
     "ghostRules": 46
   }

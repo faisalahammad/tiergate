@@ -2,8 +2,6 @@ import { useLocation, useNavigate } from '@solidjs/router';
 import { Show, createEffect, createSignal, type ParentComponent } from 'solid-js';
 import { authClient } from '../services/auth-client.js';
 import { buildLoginRedirect } from '../services/auth-redirects.js';
-import { hasPlanBeenChosen, markPlanChosen } from '../services/plan-selection.js';
-import { hasOnboardingBeenDone } from '../services/onboarding.js';
 import { loadPlan } from '../services/plan-store.js';
 
 const AuthGuard: ParentComponent = (props) => {
@@ -25,41 +23,10 @@ const AuthGuard: ParentComponent = (props) => {
       navigate(buildLoginRedirect(location.pathname, location.search), { replace: true });
       return;
     }
-    // The CLI consent page and the MCP OAuth consent page are not part of
-    // onboarding. Gate them on an authenticated session only, so a user who is
-    // mid plan selection can still authorize a client (otherwise the
-    // login flow never gets its code).
-    if (location.pathname === '/cli/auth' || location.pathname === '/consent') {
-      setPlanChecked(true);
-      return;
-    }
-    const userId = s.data.user?.id;
-    if (planChecked()) return;
     // Resolve the plan store before rendering any page — downstream consumers
     // (range locks) read it synchronously. loadPlan never rejects (fail-open)
     // and costs one indexed query.
-    loadPlan().then((status) => {
-      // /register?step=plan is the plan selection destination — never intercept it.
-      if (location.pathname === '/register') {
-        setPlanChecked(true);
-        return;
-      }
-      if (userId && hasPlanBeenChosen(userId)) {
-        setPlanChecked(true);
-        return;
-      }
-      // Don't gate on plan selection before the user has completed onboarding.
-      if (userId && !hasOnboardingBeenDone(userId)) {
-        setPlanChecked(true);
-        return;
-      }
-      if (status.enabled && status.plan !== 'pro') {
-        navigate('/register?step=plan', { replace: true });
-        return;
-      }
-      if (userId) markPlanChosen(userId);
-      setPlanChecked(true);
-    });
+    void loadPlan().then(() => setPlanChecked(true));
   });
 
   return (

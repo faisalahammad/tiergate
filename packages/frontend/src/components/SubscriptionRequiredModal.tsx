@@ -4,7 +4,7 @@ import { Portal } from 'solid-js/web';
 import { getBillingStatus } from '../services/api/billing.js';
 import { authClient } from '../services/auth-client.js';
 import { formatBillingPrice } from '../services/billing-display.js';
-import { FALLBACK_PRO_PRICE, SELF_HOSTING_GUIDE_URL } from './PlanPicker.jsx';
+import { FALLBACK_PRO_PRICE, SELF_HOSTING_GUIDE_URL } from '../services/plans.js';
 
 const DISMISS_KEY = 'manifest_subscription_modal_dismissed';
 
