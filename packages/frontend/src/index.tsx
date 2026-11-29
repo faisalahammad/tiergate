@@ -82,7 +82,7 @@ if (!root) {
 render(
   () => (
     <MetaProvider>
-      <Title>TierGate</Title>
+      <Title>TierGates</Title>
       <ToastContainer />
       <Router>
         <Route path="/" component={App}>

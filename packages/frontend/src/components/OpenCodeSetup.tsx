@@ -14,14 +14,14 @@ function getOpenCodeConfig(baseUrl: string, apiKey: string): string {
   "provider": {
     "manifest": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "TierGate",
+      "name": "TierGates",
       "options": {
         "baseURL": "${baseUrl}",
         "apiKey": "${apiKey}"
       },
       "models": {
         "auto": {
-          "name": "TierGate Auto"
+          "name": "TierGates Auto"
         }
       }
     }

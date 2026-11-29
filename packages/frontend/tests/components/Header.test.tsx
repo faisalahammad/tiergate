@@ -181,7 +181,7 @@ describe('Header - GitHub star button', () => {
     });
     const link = container.querySelector('.header__github-star-btn') as HTMLAnchorElement;
     expect(link).toBeDefined();
-    expect(link.href).toContain('github.com/faisalahammad/tiergate');
+    expect(link.href).toContain('github.com/faisalahammad/tiergates');
     expect(link.target).toBe('_blank');
     expect(link.rel).toBe('noopener noreferrer');
   });
@@ -341,35 +341,35 @@ describe('Header - docs link', () => {
   it('links agent routing pages to routing docs', () => {
     mockPathname = '/harnesses/my-agent/routing';
     const { container } = render(() => <Header />);
-    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergates#readme');
   });
 
   it('links the current Limits route to limits docs', () => {
     mockPathname = '/harnesses/my-agent/guardrails';
     const { container } = render(() => <Header />);
-    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergates#readme');
   });
 
   it('keeps the legacy Limits route mapped to limits docs', () => {
     mockPathname = '/harnesses/my-agent/limits';
     const { container } = render(() => <Header />);
-    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergates#readme');
   });
 
   it('links provider pages to matching provider docs', () => {
     mockPathname = '/providers/subscriptions';
     const subscriptions = render(() => <Header />);
     expect(docsHref(subscriptions.container)).toBe(
-      'https://github.com/faisalahammad/tiergate/blob/main/docs/providers/subscription-based-providers.md',
+      'https://github.com/faisalahammad/tiergates/blob/main/docs/providers/subscription-based-providers.md',
     );
 
     mockPathname = '/providers/byok';
     const byok = render(() => <Header />);
-    expect(docsHref(byok.container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(byok.container)).toBe('https://github.com/faisalahammad/tiergates#readme');
 
     mockPathname = '/providers/local';
     const local = render(() => <Header />);
-    expect(docsHref(local.container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(local.container)).toBe('https://github.com/faisalahammad/tiergates#readme');
   });
 
   it.each([
@@ -381,14 +381,14 @@ describe('Header - docs link', () => {
     mockPathname = pathname;
     const { container } = render(() => <Header />);
     expect(docsHref(container)).toBe(
-      `https://github.com/faisalahammad/tiergate/blob/main/${docsPath}`,
+      `https://github.com/faisalahammad/tiergates/blob/main/${docsPath}`,
     );
   });
 
   it('falls back to introduction docs for unmapped pages', () => {
     mockPathname = '/messages';
     const { container } = render(() => <Header />);
-    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergate#readme');
+    expect(docsHref(container)).toBe('https://github.com/faisalahammad/tiergates#readme');
   });
 });
 

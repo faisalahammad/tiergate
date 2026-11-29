@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TierGate · Self-host your LLM gateway</title>
-<meta name="description" content="Set up TierGate, the open-source LLM router, on Docker, a VPS, Dokploy or Coolify.">
+<title>TierGates · Self-host your LLM gateway</title>
+<meta name="description" content="Set up TierGates, the open-source LLM router, on Docker, a VPS, Dokploy or Coolify.">
 <meta name="theme-color" content="#07090f">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="canonical" href="https://faisalahammad.github.io/tiergate/">
+<link rel="canonical" href="https://tiergates.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TierGate">
-<meta property="og:title" content="TierGate · Self-host your LLM gateway">
-<meta property="og:description" content="Every request, routed to the cheapest model that can handle it. Set up TierGate on Docker, a VPS, Dokploy or Coolify.">
-<meta property="og:url" content="https://faisalahammad.github.io/tiergate/">
-<meta property="og:image" content="https://faisalahammad.github.io/tiergate/og-image.png">
+<meta property="og:site_name" content="TierGates">
+<meta property="og:title" content="TierGates · Self-host your LLM gateway">
+<meta property="og:description" content="Every request, routed to the cheapest model that can handle it. Set up TierGates on Docker, a VPS, Dokploy or Coolify.">
+<meta property="og:url" content="https://tiergates.com/">
+<meta property="og:image" content="https://tiergates.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TierGate: every request, routed to the cheapest model that can handle it.">
+<meta property="og:image:alt" content="TierGates: every request, routed to the cheapest model that can handle it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TierGate · Self-host your LLM gateway">
-<meta name="twitter:description" content="Every request, routed to the cheapest model that can handle it. Set up TierGate on Docker, a VPS, Dokploy or Coolify.">
-<meta name="twitter:image" content="https://faisalahammad.github.io/tiergate/og-image.png">
+<meta name="twitter:title" content="TierGates · Self-host your LLM gateway">
+<meta name="twitter:description" content="Every request, routed to the cheapest model that can handle it. Set up TierGates on Docker, a VPS, Dokploy or Coolify.">
+<meta name="twitter:image" content="https://tiergates.com/og-image.png">
 <style>
   :root {
     --bg: #07090f; --bg2: #0c0f18; --panel: rgba(255,255,255,.035); --panel-solid: #11151f;
@@ -168,7 +168,7 @@
 <div class="topbar">
   <div class="wrap">
     <div class="pill">
-      <a class="logo" href="#top" aria-label="TierGate home"><img src="logo.svg" alt="TierGate"></a>
+      <a class="logo" href="#top" aria-label="TierGates home"><img src="logo.svg" alt="TierGates"></a>
       <nav aria-label="Sections">
         <a href="#docker">Docker</a>
         <a href="#vps">VPS</a>
@@ -177,7 +177,7 @@
         <a href="#connect">Connect</a>
         <a href="#upgrade">Upgrade</a>
       </nav>
-      <a class="gh" href="https://github.com/faisalahammad/tiergate">
+      <a class="gh" href="https://github.com/faisalahammad/tiergates">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
       </a>
@@ -191,16 +191,16 @@
   <p class="sub">One OpenAI-compatible endpoint for all your AI agents. Run it on your laptop, a VPS, Dokploy or Coolify in about five minutes.</p>
   <div class="btns">
     <a class="btn primary" href="#docker">Get started →</a>
-    <a class="btn" href="https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md">Read the full guide</a>
+    <a class="btn" href="https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md">Read the full guide</a>
   </div>
 
   <div class="term-wrap">
     <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>~/tiergate</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>~/tiergates</span></div>
 <pre><code><span class="c-dim"># install and start</span>
-<span class="c-teal">$</span> curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh
+<span class="c-teal">$</span> curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh
 <span class="c-teal">$</span> bash install.sh
-<span class="c-ok">✓</span> TierGate is up at <span class="c-vio">http://localhost:2099</span>
+<span class="c-ok">✓</span> TierGates is up at <span class="c-vio">http://localhost:2099</span>
 
 <span class="c-dim"># point any agent at it</span>
 <span class="c-teal">$</span> curl localhost:2099/v1/chat/completions -H "Authorization: Bearer mnfst_..." \
@@ -237,13 +237,13 @@
 
   <h3>Option A: the installer</h3>
   <p>It downloads the compose file, writes a <code>.env</code> with random secrets and starts the stack.</p>
-<pre><code>curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh
+<pre><code>curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh
 bash install.sh</code></pre>
   <p>Add <code>--dry-run</code> to see what it will do first, <code>--dir /path</code> to change the folder, or <code>--port 8080</code> to change the port.</p>
 
   <h3>Option B: by hand</h3>
-<pre><code>mkdir -p ~/tiergate &amp;&amp; cd ~/tiergate
-curl -sSLf https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/docker-compose.yml -o docker-compose.yml
+<pre><code>mkdir -p ~/tiergates &amp;&amp; cd ~/tiergates
+curl -sSLf https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/docker-compose.yml -o docker-compose.yml
 printf 'BETTER_AUTH_SECRET=%s\nMANIFEST_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" &gt; .env
 docker compose up -d</code></pre>
   <p>Wait until <code>docker compose ps</code> shows both containers <code>healthy</code> (first boot takes up to 90 seconds), then open <a href="http://localhost:2099">http://localhost:2099</a>. The first account you create is the admin.</p>
@@ -258,7 +258,7 @@ docker compose up -d</code></pre>
     <li>Install Docker:
 <pre><code>curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER   # log out and back in after this</code></pre></li>
-    <li>Install TierGate with the installer from the <a href="#docker">Docker</a> step. The dashboard listens on <code>127.0.0.1:2099</code> only, so nothing is public yet.</li>
+    <li>Install TierGates with the installer from the <a href="#docker">Docker</a> step. The dashboard listens on <code>127.0.0.1:2099</code> only, so nothing is public yet.</li>
     <li>Point a DNS <code>A</code> record, for example <code>ai.example.com</code>, at the server IP.</li>
     <li>Open ports 80 and 443. With <code>ufw</code>:
 <pre><code>sudo ufw allow 80,443/tcp</code></pre>
@@ -283,14 +283,14 @@ sudo systemctl reload caddy</code></pre></li>
   <h2>Dokploy</h2>
   <p class="lead">Dokploy runs the stack as a Docker Compose service and its Traefik proxy handles the domain and HTTPS.</p>
   <ol>
-    <li>In your project, click <strong>Create Service</strong> and choose <strong>Compose</strong>. Name it <code>tiergate</code>.</li>
-    <li>In <strong>General</strong>, choose the <strong>Raw</strong> provider and paste <a href="https://github.com/faisalahammad/tiergate/blob/main/deploy/dokploy/docker-compose.yml"><code>deploy/dokploy/docker-compose.yml</code></a>. Save.</li>
+    <li>In your project, click <strong>Create Service</strong> and choose <strong>Compose</strong>. Name it <code>tiergates</code>.</li>
+    <li>In <strong>General</strong>, choose the <strong>Raw</strong> provider and paste <a href="https://github.com/faisalahammad/tiergates/blob/main/deploy/dokploy/docker-compose.yml"><code>deploy/dokploy/docker-compose.yml</code></a>. Save.</li>
     <li>In <strong>Environment</strong>, add these values. Generate each secret with <code>openssl rand -hex 32</code>:
 <pre><code>BETTER_AUTH_SECRET=&lt;random hex&gt;
 MANIFEST_ENCRYPTION_KEY=&lt;random hex&gt;
 POSTGRES_PASSWORD=&lt;random hex&gt;
 BETTER_AUTH_URL=https://ai.example.com</code></pre></li>
-    <li>In <strong>Domains</strong>, add <code>ai.example.com</code> with service <code>tiergate</code>, container port <code>2099</code>, HTTPS on and the Let's Encrypt certificate.</li>
+    <li>In <strong>Domains</strong>, add <code>ai.example.com</code> with service <code>tiergates</code>, container port <code>2099</code>, HTTPS on and the Let's Encrypt certificate.</li>
     <li>Click <strong>Deploy</strong>. When the logs show the app is listening, open your domain and create the admin account.</li>
   </ol>
   <div class="note"><span>Do not change <code>POSTGRES_PASSWORD</code> after the first deploy. Postgres only reads it when the volume is created.</span></div>
@@ -302,7 +302,7 @@ BETTER_AUTH_URL=https://ai.example.com</code></pre></li>
   <p class="lead">Coolify generates the URL, database password and secrets for you with its magic variables.</p>
   <ol>
     <li>In your project, click <strong>New Resource</strong> and choose <strong>Docker Compose Empty</strong>.</li>
-    <li>Paste <a href="https://github.com/faisalahammad/tiergate/blob/main/deploy/coolify/docker-compose.yml"><code>deploy/coolify/docker-compose.yml</code></a> and save.</li>
+    <li>Paste <a href="https://github.com/faisalahammad/tiergates/blob/main/deploy/coolify/docker-compose.yml"><code>deploy/coolify/docker-compose.yml</code></a> and save.</li>
     <li>Check that Coolify filled in <code>SERVICE_URL_MANIFEST_2099</code>, <code>SERVICE_PASSWORD_POSTGRES</code>, <code>SERVICE_HEX_64_AUTH</code> and <code>SERVICE_HEX_64_ENCRYPTION</code>. Set your own domain on the <code>manifest</code> service if you want.</li>
     <li>Click <strong>Deploy</strong>, open the generated URL and create the admin account.</li>
   </ol>
@@ -316,7 +316,7 @@ BETTER_AUTH_URL=https://ai.example.com</code></pre></li>
   <ol>
     <li>In the dashboard, open <strong>Providers</strong> and connect at least one: an API key, a subscription, or a local server like Ollama.</li>
     <li>Open <strong>Harnesses</strong>, create one for your agent and copy its key (it starts with <code>mnfst_</code>).</li>
-    <li>Point your agent at TierGate as an OpenAI-compatible provider:</li>
+    <li>Point your agent at TierGates as an OpenAI-compatible provider:</li>
   </ol>
   <table>
     <tr><th>Setting</th><th>Value</th></tr>
@@ -334,9 +334,9 @@ BETTER_AUTH_URL=https://ai.example.com</code></pre></li>
   <span class="label">06 · Stay current</span>
   <h2>Upgrade</h2>
   <p class="lead">Back up the database first. Migrations run by themselves when the new version starts.</p>
-<pre><code>docker compose exec -T postgres pg_dump -U manifest manifest | gzip &gt; tiergate-$(date +%F).sql.gz
+<pre><code>docker compose exec -T postgres pg_dump -U manifest manifest | gzip &gt; tiergates-$(date +%F).sql.gz
 docker compose pull &amp;&amp; docker compose up -d</code></pre>
-  <p>On Dokploy or Coolify, click <strong>Redeploy</strong>. Coming from Manifest? Run the installer with <code>--upgrade --dir "$PWD"</code> in your existing install folder. Your <code>.env</code> and data are kept. See the <a href="https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md#8-move-from-manifest-to-tiergate">migration steps</a>.</p>
+  <p>On Dokploy or Coolify, click <strong>Redeploy</strong>. Coming from Manifest? Run the installer with <code>--upgrade --dir "$PWD"</code> in your existing install folder. Your <code>.env</code> and data are kept. See the <a href="https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md#8-move-from-manifest-to-tiergates">migration steps</a>.</p>
 </section>
 
 </main>
@@ -344,7 +344,7 @@ docker compose pull &amp;&amp; docker compose up -d</code></pre>
 <footer>
   <div class="wrap foot">
     <div>
-      <img src="logo.svg" alt="TierGate">
+      <img src="logo.svg" alt="TierGates">
       <p>Self-hosted LLM gateway that routes every AI agent request to the cheapest model that can handle it.</p>
       <span class="status"><i></i>MIT licensed · free forever</span>
     </div>
@@ -360,7 +360,7 @@ docker compose pull &amp;&amp; docker compose up -d</code></pre>
     <div>
       <h4>Docs</h4>
       <ul>
-        <li><a href="https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md">Self-hosting guide</a></li>
+        <li><a href="https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md">Self-hosting guide</a></li>
         <li><a href="#connect">Connect an agent</a></li>
         <li><a href="#upgrade">Upgrade</a></li>
       </ul>
@@ -368,14 +368,14 @@ docker compose pull &amp;&amp; docker compose up -d</code></pre>
     <div>
       <h4>Project</h4>
       <ul>
-        <li><a href="https://github.com/faisalahammad/tiergate">Source code</a></li>
-        <li><a href="https://github.com/faisalahammad/tiergate/issues">Issues</a></li>
+        <li><a href="https://github.com/faisalahammad/tiergates">Source code</a></li>
+        <li><a href="https://github.com/faisalahammad/tiergates/issues">Issues</a></li>
         <li><a href="https://github.com/mnfst/manifest">Manifest (upstream)</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap legal">
-    <span>TierGate · fork of <a href="https://github.com/mnfst/manifest">Manifest</a></span>
+    <span>TierGates · fork of <a href="https://github.com/mnfst/manifest">Manifest</a></span>
     <span>Built by <a href="https://faisalahammad.com" rel="author">Faisal Ahammad</a></span>
     <span>MIT License</span>
   </div>

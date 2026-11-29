@@ -39,7 +39,7 @@ export function preloadModelDisplayNames(): void {
 }
 
 export function getModelDisplayName(slug: string): string {
-  if (slug === 'manifest') return 'TierGate';
+  if (slug === 'manifest') return 'TierGates';
   if (cache) {
     const cached = cache.get(slug);
     if (cached) return cached;

@@ -40,25 +40,25 @@ test('flags a changeset with multiple ignored targets', () => {
   ]);
 });
 
-test('flags a mix of tiergate and an ignored target', () => {
+test('flags a mix of tiergates and an ignored target', () => {
   const dir = makeChangesetDir({
     'mixed.md':
-      "---\n'tiergate': patch\n'manifest-backend': patch\n---\n\nSummary.\n",
+      "---\n'tiergates': patch\n'manifest-backend': patch\n---\n\nSummary.\n",
   });
   const violations = findViolations(dir);
   assert.equal(violations.length, 1);
   assert.deepEqual(violations[0].ignoredTargets, ['manifest-backend']);
 });
 
-test('accepts a changeset that targets tiergate', () => {
+test('accepts a changeset that targets tiergates', () => {
   const dir = makeChangesetDir({
-    'good.md': "---\n'tiergate': patch\n---\n\nSummary.\n",
+    'good.md': "---\n'tiergates': patch\n---\n\nSummary.\n",
   });
   assert.deepEqual(findViolations(dir), []);
 });
 
-test('accepts an unquoted tiergate target', () => {
-  const dir = makeChangesetDir({ 'good.md': '---\ntiergate: minor\n---\n\nx\n' });
+test('accepts an unquoted tiergates target', () => {
+  const dir = makeChangesetDir({ 'good.md': '---\ntiergates: minor\n---\n\nx\n' });
   assert.deepEqual(findViolations(dir), []);
 });
 
@@ -75,10 +75,10 @@ test('ignores README.md even if it looks like a changeset', () => {
 });
 
 test('parseTargets handles quoted, double-quoted and bare names', () => {
-  assert.deepEqual(parseTargets("'tiergate': patch"), ['tiergate']);
+  assert.deepEqual(parseTargets("'tiergates': patch"), ['tiergates']);
   assert.deepEqual(parseTargets('"manifest-backend": patch'), [
     'manifest-backend',
   ]);
-  assert.deepEqual(parseTargets('tiergate: minor'), ['tiergate']);
+  assert.deepEqual(parseTargets('tiergates: minor'), ['tiergates']);
   assert.deepEqual(parseTargets(''), []);
 });

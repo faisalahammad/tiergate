@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Deploy TierGate on AWS with ECS Fargate, RDS PostgreSQL, S3 request
+  Deploy TierGates on AWS with ECS Fargate, RDS PostgreSQL, S3 request
   recording storage, an Application Load Balancer, and Secrets Manager. The load balancer is
   HTTP-only by default; configure TLS with your own domain and ACM
   certificate before sending production auth traffic through it.
@@ -14,14 +14,14 @@ Parameters:
     ConstraintDescription: Use up to 40 lowercase letters, numbers, and hyphens, starting with a letter.
   ImageUrl:
     Type: String
-    Default: ghcr.io/faisalahammad/tiergate:6
-    Description: TierGate container image to deploy.
+    Default: ghcr.io/faisalahammad/tiergates:6
+    Description: TierGates container image to deploy.
   ContainerPort:
     Type: Number
     Default: 2099
     MinValue: 1
     MaxValue: 65535
-    Description: Port exposed by the TierGate container.
+    Description: Port exposed by the TierGates container.
   DesiredCount:
     Type: Number
     Default: 1
@@ -190,7 +190,7 @@ Resources:
   LoadBalancerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Allow HTTP traffic to TierGate.
+      GroupDescription: Allow HTTP traffic to TierGates.
       SecurityGroupIngress:
         - CidrIp: !Ref AllowedIngressCidr
           FromPort: 80
@@ -204,7 +204,7 @@ Resources:
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Allow load balancer traffic to the TierGate ECS task.
+      GroupDescription: Allow load balancer traffic to the TierGates ECS task.
       SecurityGroupIngress:
         - FromPort: !Ref ContainerPort
           IpProtocol: tcp
@@ -218,7 +218,7 @@ Resources:
   DatabaseSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Allow TierGate ECS tasks to reach PostgreSQL.
+      GroupDescription: Allow TierGates ECS tasks to reach PostgreSQL.
       SecurityGroupIngress:
         - FromPort: 5432
           IpProtocol: tcp
@@ -232,7 +232,7 @@ Resources:
   DatabaseSubnetGroup:
     Type: AWS::RDS::DBSubnetGroup
     Properties:
-      DBSubnetGroupDescription: Private subnets for TierGate PostgreSQL.
+      DBSubnetGroupDescription: Private subnets for TierGates PostgreSQL.
       SubnetIds:
         - !Ref PrivateSubnet1
         - !Ref PrivateSubnet2
@@ -240,7 +240,7 @@ Resources:
   DatabasePassword:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Description: Generated PostgreSQL password for TierGate.
+      Description: Generated PostgreSQL password for TierGates.
       GenerateSecretString:
         ExcludePunctuation: true
         IncludeSpace: false
@@ -249,7 +249,7 @@ Resources:
   BetterAuthSecret:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Description: Generated Better Auth session secret for TierGate.
+      Description: Generated Better Auth session secret for TierGates.
       GenerateSecretString:
         ExcludePunctuation: true
         IncludeSpace: false
@@ -258,7 +258,7 @@ Resources:
   ManifestEncryptionKey:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Description: Generated at-rest encryption key for TierGate provider credentials.
+      Description: Generated at-rest encryption key for TierGates provider credentials.
       GenerateSecretString:
         ExcludePunctuation: true
         IncludeSpace: false
@@ -302,7 +302,7 @@ Resources:
   DatabaseUrlSecret:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Description: DATABASE_URL for TierGate.
+      Description: DATABASE_URL for TierGates.
       SecretString: !Sub "postgresql://${DatabaseUsername}:{{resolve:secretsmanager:${DatabasePassword}:SecretString}}@${Database.Endpoint.Address}:${Database.Endpoint.Port}/${DatabaseName}?uselibpqcompat=true&sslmode=require"
 
   Cluster:
@@ -478,10 +478,10 @@ Resources:
 
 Outputs:
   ServiceUrl:
-    Description: Public TierGate URL.
+    Description: Public TierGates URL.
     Value: !Sub "http://${LoadBalancer.DNSName}"
   HealthCheckUrl:
-    Description: TierGate health check URL.
+    Description: TierGates health check URL.
     Value: !Sub "http://${LoadBalancer.DNSName}/api/v1/health"
   DatabaseEndpoint:
     Description: RDS PostgreSQL endpoint.

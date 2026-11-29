@@ -414,7 +414,7 @@ const ERROR_DESCRIPTORS: Record<string, string> = {
   transport: 'Transport',
   config: 'Setup',
   policy: 'Custom limit',
-  internal: 'TierGate error',
+  internal: 'TierGates error',
   request: 'Bad request',
 };
 
@@ -477,7 +477,7 @@ export function StatusCell(item: MessageRow, _agentName: string | undefined): JS
           title={
             planLimit
               ? 'Free plan request limit reached - upgrade to Pro'
-              : 'TierGate usage limit reached - open your limits'
+              : 'TierGates usage limit reached - open your limits'
           }
         >
           {pill.label}

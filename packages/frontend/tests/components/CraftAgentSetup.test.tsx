@@ -18,9 +18,9 @@ describe("CraftAgentSetup", () => {
     vi.clearAllMocks();
   });
 
-  it("renders the TierGate preset instruction", () => {
+  it("renders the TierGates preset instruction", () => {
     const { container } = render(() => <CraftAgentSetup {...baseProps} />);
-    expect(container.textContent).toContain("TierGate");
+    expect(container.textContent).toContain("TierGates");
     expect(container.textContent).toContain("provider preset");
     expect(container.textContent).toContain("auto");
   });

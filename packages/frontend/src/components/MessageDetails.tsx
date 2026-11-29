@@ -134,9 +134,9 @@ export function AutofixSection(props: {
     const summary = explanation()?.summary;
     if (summary) return summary;
     if (!isOriginal())
-      return 'TierGate caught an error, repaired the request, and retried it successfully.';
+      return 'TierGates caught an error, repaired the request, and retried it successfully.';
     return props.sibling
-      ? 'This request failed. TierGate repaired it automatically and retried.'
+      ? 'This request failed. TierGates repaired it automatically and retried.'
       : 'This request failed. Autofix tried but could not find a repair.';
   };
   // One row per edit: Phoenix's per-op detail when present, else our local fallback.
@@ -411,12 +411,13 @@ export default function MessageDetails(props: MessageDetailsProps): JSX.Element 
                                     'The LLM provider rejected the request.'}
                                   {m.error_origin === 'transport' &&
                                     'Network or connection failure.'}
-                                  {m.error_origin === 'config' && 'TierGate configuration issue.'}
+                                  {m.error_origin === 'config' && 'TierGates configuration issue.'}
                                   {m.error_origin === 'policy' &&
-                                    'A TierGate usage limit was reached.'}
-                                  {m.error_origin === 'internal' && 'An unexpected TierGate error.'}
+                                    'A TierGates usage limit was reached.'}
+                                  {m.error_origin === 'internal' &&
+                                    'An unexpected TierGates error.'}
                                   {m.error_origin === 'request' &&
-                                    'Your agent sent a request TierGate could not route. No provider was called.'}
+                                    'Your agent sent a request TierGates could not route. No provider was called.'}
                                 </span>
                               </td>
                             </tr>
@@ -442,7 +443,7 @@ export default function MessageDetails(props: MessageDetailsProps): JSX.Element 
                                   {m.error_class === 'no_provider_key' &&
                                     'No API key is configured for this provider.'}
                                   {m.error_class === 'plan_request_limit_exceeded' &&
-                                    'The TierGate Free plan monthly request quota was reached.'}
+                                    'The TierGates Free plan monthly request quota was reached.'}
                                 </span>
                               </td>
                             </tr>

@@ -1,4 +1,4 @@
-# Template Fly.io config for TierGate.
+# Template Fly.io config for TierGates.
 #
 # Replace `manifest-example` with your Fly app name, or run
 # `deploy/fly/deploy.sh` from the repository root to generate a temporary
@@ -10,7 +10,7 @@ kill_signal = "SIGINT"
 kill_timeout = "30s"
 
 [build]
-  image = "ghcr.io/faisalahammad/tiergate:6"
+  image = "ghcr.io/faisalahammad/tiergates:1"
 
 [env]
   PORT = "2099"

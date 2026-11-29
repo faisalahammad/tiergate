@@ -97,7 +97,7 @@ const ProviderSubscriptionTab: Component<Props> = (props) => {
         <div class="provider-modal__add-custom">
           <a
             class="provider-modal__add-custom-chip"
-            href="https://github.com/faisalahammad/tiergate/issues"
+            href="https://github.com/faisalahammad/tiergates/issues"
             target="_blank"
             rel="noopener noreferrer"
           >

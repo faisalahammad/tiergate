@@ -36,7 +36,7 @@ describe('CLI page', () => {
   it('links to the command reference', () => {
     const { container } = render(() => <Cli />);
     const link = container.querySelector(
-      'a[href="https://github.com/faisalahammad/tiergate/blob/main/packages/cli/README.md"]',
+      'a[href="https://github.com/faisalahammad/tiergates/blob/main/packages/cli/README.md"]',
     );
     expect(link).not.toBeNull();
     expect(link?.getAttribute('rel')).toBe('noopener noreferrer');

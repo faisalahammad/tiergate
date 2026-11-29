@@ -37,7 +37,7 @@ export function buildMcpServer(deps: McpToolDeps, operator: McpOperator): McpSer
       capabilities: { tools: { listChanged: false } },
       maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
       instructions:
-        'TierGate is an LLM gateway control plane. Use these tools to manage harnesses ' +
+        'TierGates is an LLM gateway control plane. Use these tools to manage harnesses ' +
         '(agents), provider connections, routing, model catalogs, and to read the request ' +
         'ledger. ' +
         (canWrite

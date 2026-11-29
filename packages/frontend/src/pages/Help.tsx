@@ -4,8 +4,8 @@ import { Title, Meta } from '@solidjs/meta';
 const Help: Component = () => {
   return (
     <div class="container--sm">
-      <Title>Help & Support - TierGate</Title>
-      <Meta name="description" content="Get help with TierGate." />
+      <Title>Help & Support - TierGates</Title>
+      <Meta name="description" content="Get help with TierGates." />
       <div class="page-header">
         <div>
           <h1>Help & Support</h1>
@@ -21,7 +21,7 @@ const Help: Component = () => {
           </div>
           <div class="settings-card__control">
             <a
-              href="https://github.com/faisalahammad/tiergate/issues"
+              href="https://github.com/faisalahammad/tiergates/issues"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline btn--sm"

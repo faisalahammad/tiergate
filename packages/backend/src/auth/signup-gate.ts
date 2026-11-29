@@ -22,7 +22,7 @@ export const SIGNUP_GATE_SQL = `
 `;
 
 export const SIGNUP_DISABLED_MESSAGE =
-  'Sign-up is turned off on this TierGate install. Ask the admin to turn it back on.';
+  'Sign-up is turned off on this TierGates install. Ask the admin to turn it back on.';
 
 export type SignupGateQuery = (
   sql: string,

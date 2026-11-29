@@ -1,8 +1,8 @@
-# Deploy TierGate on Easypanel
+# Deploy TierGates on Easypanel
 
-This guide deploys TierGate on Easypanel with the public TierGate Docker image and an Easypanel PostgreSQL service.
+This guide deploys TierGates on Easypanel with the public TierGates Docker image and an Easypanel PostgreSQL service.
 
-Easypanel is a good fit for TierGate because it can run Docker image services, proxy web apps with HTTPS, and provision PostgreSQL in the same project. The template files in [`template/`](template/) are ready to submit to the upstream Easypanel template catalog.
+Easypanel is a good fit for TierGates because it can run Docker image services, proxy web apps with HTTPS, and provision PostgreSQL in the same project. The template files in [`template/`](template/) are ready to submit to the upstream Easypanel template catalog.
 
 ## Prerequisites
 
@@ -14,15 +14,15 @@ This stack runs on infrastructure you control through Easypanel. Your server, st
 
 ## Template Deploy
 
-If TierGate is available in your Easypanel template catalog:
+If TierGates is available in your Easypanel template catalog:
 
 1. Open your Easypanel project.
 2. Choose **Templates**.
-3. Search for **TierGate**.
-4. Keep the default image `ghcr.io/faisalahammad/tiergate:6` unless you need to pin another version.
+3. Search for **TierGates**.
+4. Keep the default image `ghcr.io/faisalahammad/tiergates:1` unless you need to pin another version.
 5. Deploy the template.
 
-The template provisions TierGate, PostgreSQL, a persistent request-recording volume, generated secrets, and a domain proxy on port `2099`.
+The template provisions TierGates, PostgreSQL, a persistent request-recording volume, generated secrets, and a domain proxy on port `2099`.
 
 ## Manual Deploy
 
@@ -36,16 +36,16 @@ Create a PostgreSQL service:
 4. Name it `manifest-db`.
 5. Generate and save a strong password.
 
-Create the TierGate app service:
+Create the TierGates app service:
 
 1. Click **Create Service**.
 2. Choose **App**.
 3. Set source type to **Docker image**.
-4. Use image `ghcr.io/faisalahammad/tiergate:6`.
+4. Use image `ghcr.io/faisalahammad/tiergates:1`.
 5. Set the proxy port to `2099`.
 6. Add your domain and mark it as the primary domain.
 
-Set the TierGate environment:
+Set the TierGates environment:
 
 ```env
 PORT=2099
@@ -75,7 +75,7 @@ Use an alphanumeric or hex PostgreSQL password in `DATABASE_URL`. If your passwo
 
 Add an app volume named `recordings`, mount it at `/data/request-recordings`, then deploy the app.
 
-## Open TierGate
+## Open TierGates
 
 Open the Easypanel domain and create the first admin account. Fresh installs redirect to `/setup`; the first account you create becomes the admin.
 
@@ -97,10 +97,10 @@ Before publishing a template, smoke test the full first-run flow:
 
 ## What Gets Provisioned
 
-- TierGate Docker image `ghcr.io/faisalahammad/tiergate:6`.
+- TierGates Docker image `ghcr.io/faisalahammad/tiergates:1`.
 - PostgreSQL service.
 - Generated or manually configured session and encryption secrets.
-- HTTPS domain proxy to TierGate port `2099`.
+- HTTPS domain proxy to TierGates port `2099`.
 
 ## Production notes
 
@@ -108,7 +108,7 @@ Before publishing a template, smoke test the full first-run flow:
 - Use a real HTTPS domain before enabling OAuth providers.
 - Keep `BETTER_AUTH_SECRET` and `MANIFEST_ENCRYPTION_KEY` as separate values.
 - Anonymous telemetry is off. It sends only when you set `TELEMETRY_ENDPOINT` to your own collector.
-- If you deploy more than one TierGate replica, lower database pool sizes or upgrade PostgreSQL connection capacity.
+- If you deploy more than one TierGates replica, lower database pool sizes or upgrade PostgreSQL connection capacity.
 
 Relevant Easypanel docs:
 

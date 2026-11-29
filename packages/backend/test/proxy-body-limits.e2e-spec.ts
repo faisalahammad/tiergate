@@ -23,7 +23,7 @@ describe('Proxy body limits (e2e)', () => {
   it('reads a large body for a valid harness key', async () => {
     const res = await post().set('authorization', `Bearer ${TEST_OTLP_KEY}`).send(body);
 
-    // The harness has no model, so TierGate says so after routing the parsed body.
+    // The harness has no model, so TierGates says so after routing the parsed body.
     expect(res.status).toBe(200);
     expect(res.text).toContain('M101');
   });

@@ -6,7 +6,7 @@ import { mcpEndpoint } from '../../services/install-endpoints.js';
 import { checkMcpEnabled } from '../../services/setup-status.js';
 
 const DOCS_URL =
-  'https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md#mcp-server';
+  'https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md#mcp-server';
 
 interface ClientSetup {
   id: string;
@@ -88,10 +88,10 @@ const McpServer: Component = () => {
 
   return (
     <div class="container--lg">
-      <Title>MCP server - TierGate</Title>
+      <Title>MCP server - TierGates</Title>
       <Meta
         name="description"
-        content="Connect Claude, Cursor, Codex and other MCP clients to this TierGate install over OAuth."
+        content="Connect Claude, Cursor, Codex and other MCP clients to this TierGates install over OAuth."
       />
       <div class="page-header">
         <div>
@@ -156,7 +156,7 @@ const McpServer: Component = () => {
           </div>
           <Show when={activeId() === 'vibe'}>
             <p class="integration-panel__desc">
-              For automatic setup, ask your TierGate operator to enable dynamic client registration
+              For automatic setup, ask your TierGates operator to enable dynamic client registration
               with <code>MCP_ALLOW_ANONYMOUS_CLIENT_REGISTRATION=true</code>. Then run this command
               and approve access in your browser.
             </p>

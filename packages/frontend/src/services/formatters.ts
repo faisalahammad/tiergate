@@ -92,14 +92,14 @@ export function formatStatus(status: string): string {
 const ERROR_ORIGIN_LABELS: Record<string, string> = {
   provider: 'Provider',
   transport: 'Transport',
-  config: 'TierGate · Setup',
+  config: 'TierGates · Setup',
   // policy = a Manifest software limit (spend/token guardrail) was hit — labelled
   // "Limit" so it reads distinctly from a provider rate limit.
-  policy: 'TierGate · Limit',
-  internal: 'TierGate · Internal',
+  policy: 'TierGates · Limit',
+  internal: 'TierGates · Internal',
   // request = the caller's own payload was refused before routing. Not the
   // operator's setup, not a Manifest bug, and never a provider failure.
-  request: 'TierGate · Bad request',
+  request: 'TierGates · Bad request',
 };
 
 export function formatErrorOrigin(origin: string | null | undefined): string | null {

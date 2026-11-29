@@ -3,7 +3,7 @@ import { Title, Meta } from '@solidjs/meta';
 import CodeBlock from '../../components/CodeBlock.jsx';
 import { installOrigin } from '../../services/install-endpoints.js';
 
-const DOCS_URL = 'https://github.com/faisalahammad/tiergate/blob/main/packages/cli/README.md';
+const DOCS_URL = 'https://github.com/faisalahammad/tiergates/blob/main/packages/cli/README.md';
 const PACKAGE = 'mnfst-gateway-cli';
 
 /**
@@ -25,7 +25,7 @@ const Cli: Component = () => {
 
   return (
     <div class="container--lg">
-      <Title>CLI - TierGate</Title>
+      <Title>CLI - TierGates</Title>
       <Meta
         name="description"
         content="Install the mnfst CLI and manage harnesses, providers, routing and request logs from the terminal."
@@ -44,7 +44,7 @@ const Cli: Component = () => {
           <div class="panel__title">1. Install</div>
           <p class="integration-panel__desc">
             The package is <code>mnfst-gateway-cli</code>, but the command you type is{' '}
-            <code>mnfst</code>. Its version tracks the TierGate release it ships with.
+            <code>mnfst</code>. Its version tracks the TierGates release it ships with.
           </p>
           <CodeBlock code={`npm install -g ${PACKAGE}`} language="bash" />
         </div>
@@ -78,7 +78,7 @@ const Cli: Component = () => {
         </p>
         <CodeBlock code={EXAMPLE} language="bash" />
         <p class="integration-panel__desc" style="margin-top: var(--gap-md); margin-bottom: 0;">
-          To use TierGate tools in Vibe Code, follow the <a href="/integrations/mcp">MCP setup</a>.
+          To use TierGates tools in Vibe Code, follow the <a href="/integrations/mcp">MCP setup</a>.
         </p>
       </div>
     </div>

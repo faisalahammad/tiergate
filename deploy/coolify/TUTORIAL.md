@@ -1,8 +1,8 @@
-# Deploy TierGate on Coolify
+# Deploy TierGates on Coolify
 
-This guide deploys TierGate on Coolify as a Docker Compose service stack with a TierGate web service and a private PostgreSQL container.
+This guide deploys TierGates on Coolify as a Docker Compose service stack with a TierGates web service and a private PostgreSQL container.
 
-Coolify is the best next candidate for a real one-click template because its one-click services are curated Docker Compose templates. Until TierGate is accepted into the Coolify service catalog, use the Compose file in this directory as a user-defined service.
+Coolify is the best next candidate for a real one-click template because its one-click services are curated Docker Compose templates. Until TierGates is accepted into the Coolify service catalog, use the Compose file in this directory as a user-defined service.
 
 ## Prerequisites
 
@@ -22,11 +22,11 @@ This stack runs on infrastructure you control through Coolify. Your server, stor
 6. Confirm Coolify generated values for `SERVICE_URL_MANIFEST_2099`, `SERVICE_PASSWORD_POSTGRES`, `SERVICE_HEX_64_AUTH`, and `SERVICE_HEX_64_ENCRYPTION`.
 7. Deploy.
 
-The Compose file uses Coolify magic environment variables so the app URL, Postgres password, Better Auth secret, and TierGate encryption key are generated and stay stable between deployments.
+The Compose file uses Coolify magic environment variables so the app URL, Postgres password, Better Auth secret, and TierGates encryption key are generated and stay stable between deployments.
 
-## Open TierGate
+## Open TierGates
 
-After deployment, open the generated TierGate URL and create the first admin account. Fresh installs redirect to `/setup`; the first account you create becomes the admin.
+After deployment, open the generated TierGates URL and create the first admin account. Fresh installs redirect to `/setup`; the first account you create becomes the admin.
 
 To verify the deployment:
 
@@ -36,7 +36,7 @@ curl -sSf https://<your-coolify-domain>/api/v1/health
 
 ## What Gets Provisioned
 
-- TierGate Docker image `ghcr.io/faisalahammad/tiergate:6`.
+- TierGates Docker image `ghcr.io/faisalahammad/tiergates:1`.
 - PostgreSQL 16 container.
 - Persistent Docker volume for PostgreSQL data.
 - Persistent Docker volume for compressed request recordings at `/data/request-recordings`.
@@ -46,7 +46,7 @@ curl -sSf https://<your-coolify-domain>/api/v1/health
 
 - Keep both the PostgreSQL and request-recording volumes backed up through Coolify or your server provider. PostgreSQL dumps do not include recording objects.
 - Use a real domain with HTTPS before enabling OAuth or email-based login flows.
-- If you later publish TierGate as an official Coolify one-click service, this Compose file is the starting point for the upstream service template.
+- If you later publish TierGates as an official Coolify one-click service, this Compose file is the starting point for the upstream service template.
 
 Relevant Coolify docs:
 

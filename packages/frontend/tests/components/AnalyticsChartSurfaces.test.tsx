@@ -541,7 +541,7 @@ describe('analytics chart surface components', () => {
     expect(onViewChange).toHaveBeenCalledWith('cost');
   });
 
-  it('explains provider-attempt reliability and TierGate recovery', () => {
+  it('explains provider-attempt reliability and TierGates recovery', () => {
     const { unmount } = render(() => (
       <ProviderChartCard
         activeView="messages"

@@ -1,6 +1,6 @@
 # Error codes
 
-TierGate adds a code such as `[🦚 TierGate M100]` to every error it produces itself. Errors from a provider carry no code. Text in `{braces}` is filled in with your values.
+TierGates adds a code such as `[🦚 TierGates M100]` to every error it produces itself. Errors from a provider carry no code. Text in `{braces}` is filled in with your values.
 
 ## M001
 
@@ -12,13 +12,13 @@ TierGate adds a code such as `[🦚 TierGate M100]` to every error it produces i
 
 **Empty Bearer token**
 
-> The Bearer token is empty. Paste your TierGate key into it.
+> The Bearer token is empty. Paste your TierGates key into it.
 
 ## M003
 
 **Invalid key format**
 
-> That doesn't look right. TierGate keys start with "mnfst_". Grab yours from the dashboard.
+> That doesn't look right. TierGates keys start with "mnfst_". Grab yours from the dashboard.
 
 ## M004
 
@@ -78,7 +78,7 @@ TierGate adds a code such as `[🦚 TierGate M100]` to every error it produces i
 
 **Subscription required**
 
-> TierGate Cloud needs a Pro subscription to route requests. Subscribe here: {upgradeUrl}
+> TierGates Cloud needs a Pro subscription to route requests. Subscribe here: {upgradeUrl}
 
 ## M300
 
@@ -94,9 +94,9 @@ TierGate adds a code such as `[🦚 TierGate M100]` to every error it produces i
 
 ## M303
 
-**Local provider unavailable on TierGate Cloud**
+**Local provider unavailable on TierGates Cloud**
 
-> Built-in local providers are only available in self-hosted TierGate. On TierGate Cloud, expose the runtime through a public URL or tunnel and connect it as a custom provider.
+> Built-in local providers are only available in self-hosted TierGates. On TierGates Cloud, expose the runtime through a public URL or tunnel and connect it as a custom provider.
 
 ## M500
 

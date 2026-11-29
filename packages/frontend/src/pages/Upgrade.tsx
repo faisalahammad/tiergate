@@ -71,8 +71,8 @@ const Upgrade: Component = () => {
 
   return (
     <div class="account-modal account-modal--standalone">
-      <Title>Upgrade to Pro - TierGate</Title>
-      <Meta name="description" content="Upgrade TierGate to Pro for unlimited routed requests." />
+      <Title>Upgrade to Pro - TierGates</Title>
+      <Meta name="description" content="Upgrade TierGates to Pro for unlimited routed requests." />
       <div class="account-modal__inner account-modal__inner--upgrade">
         <Show when={window.history.length > 1}>
           <button
@@ -110,7 +110,7 @@ const Upgrade: Component = () => {
           <p class="upgrade-limit-notice">
             {(status()?.requests.limit ?? 0) > 0
               ? `You've used all ${status()!.requests.limit!.toLocaleString('en-US')} requests this month. Upgrade for unlimited routed requests.`
-              : 'TierGate Cloud needs a Pro subscription to route requests.'}
+              : 'TierGates Cloud needs a Pro subscription to route requests.'}
           </p>
         </Show>
 
@@ -189,7 +189,7 @@ const Upgrade: Component = () => {
 
                   <section class="settings-card upgrade-plan-card upgrade-plan-card--pro">
                     <div class="upgrade-plan-card__header">
-                      <h2>TierGate Cloud</h2>
+                      <h2>TierGates Cloud</h2>
                       <span class="upgrade-plan-card__badge">Popular</span>
                     </div>
                     <div class="upgrade-plan-card__price">
@@ -251,7 +251,7 @@ const Upgrade: Component = () => {
                     <div class="upgrade-plan-card__cta">
                       <a
                         class="btn btn--primary"
-                        href="https://github.com/faisalahammad/tiergate/issues"
+                        href="https://github.com/faisalahammad/tiergates/issues"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -314,7 +314,7 @@ const Upgrade: Component = () => {
                   <div class="upgrade-plan-card__cta">
                     <a
                       class="btn btn--primary"
-                      href="https://github.com/faisalahammad/tiergate/issues"
+                      href="https://github.com/faisalahammad/tiergates/issues"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

@@ -539,7 +539,7 @@ describe('Register', () => {
     await vi.waitFor(() => {
       expect(screen.getByText('Choose your plan')).toBeDefined();
     });
-    expect(screen.getByText(/TierGate Cloud is \$19\/month/)).toBeDefined();
+    expect(screen.getByText(/TierGates Cloud is \$19\/month/)).toBeDefined();
   });
 
   it('shows "Create an account" title without context=login (email signup)', async () => {

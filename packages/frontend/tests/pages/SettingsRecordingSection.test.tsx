@@ -49,7 +49,7 @@ describe('SettingsRecordingSection', () => {
     getRecording.mockResolvedValue({ enabled: false });
     const { container } = render(() => <SettingsRecordingSection agentName={() => 'demo'} />);
     await waitFor(() =>
-      expect(container.textContent).toContain('Logs are stored in your TierGate workspace.'),
+      expect(container.textContent).toContain('Logs are stored in your TierGates workspace.'),
     );
     expect(container.textContent).not.toContain('your own database');
   });

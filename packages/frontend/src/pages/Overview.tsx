@@ -411,7 +411,7 @@ const Overview: Component = () => {
   return (
     <div class="container--lg">
       <Title>
-        {agentDisplayName() ?? decodeURIComponent(params.agentName)} Overview - TierGate
+        {agentDisplayName() ?? decodeURIComponent(params.agentName)} Overview - TierGates
       </Title>
       <Meta
         name="description"

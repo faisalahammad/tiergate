@@ -33,7 +33,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/faisalahammad/tiergate
+  IMAGE: ghcr.io/faisalahammad/tiergates
 
 jobs:
   validate:
@@ -170,7 +170,7 @@ jobs:
         with:
           images: |
             ${{ env.IMAGE }}
-            name=faisalahammad/tiergate,enable=${{ env.DOCKERHUB_TOKEN != '' }}
+            name=faisalahammad/tiergates,enable=${{ env.DOCKERHUB_TOKEN != '' }}
           flavor: |
             latest=true
           tags: |

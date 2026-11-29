@@ -1,7 +1,7 @@
 import { For, Show, createSignal, type Component } from 'solid-js';
 
 export const SELF_HOSTING_GUIDE_URL =
-  'https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md';
+  'https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md';
 
 /* ── Plan data ───────────────────────────────────────── */
 
@@ -79,7 +79,7 @@ const PlanPicker: Component<PlanPickerProps> = (props) => {
     },
     {
       id: 'pro',
-      name: 'TierGate Cloud',
+      name: 'TierGates Cloud',
       price: props.proPrice ?? FALLBACK_PRO_PRICE,
       period: '/month',
       desc: 'The gateway hosted and run by us. No server to install, update or watch.',
@@ -168,7 +168,7 @@ const PlanPicker: Component<PlanPickerProps> = (props) => {
           fallback={
             <a
               class="auth-form__submit plan-picker__cta"
-              href="https://github.com/faisalahammad/tiergate/issues"
+              href="https://github.com/faisalahammad/tiergates/issues"
               target="_blank"
               rel="noopener noreferrer"
             >

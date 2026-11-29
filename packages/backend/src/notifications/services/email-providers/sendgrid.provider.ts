@@ -13,7 +13,7 @@ export class SendGridProvider implements EmailProvider {
 
   constructor(config: EmailProviderConfig) {
     this.apiKey = config.apiKey;
-    this.defaultFrom = config.fromEmail ?? 'noreply@tiergate.local';
+    this.defaultFrom = config.fromEmail ?? 'noreply@tiergates.local';
   }
 
   async send(opts: SendEmailOptions): Promise<boolean> {

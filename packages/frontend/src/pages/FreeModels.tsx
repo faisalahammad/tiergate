@@ -141,10 +141,10 @@ const FreeModels: Component = () => {
 
   return (
     <div class="container--lg">
-      <Title>Free Models - TierGate</Title>
+      <Title>Free Models - TierGates</Title>
       <Meta
         name="description"
-        content="Free LLM models you can use with TierGate. No credit card required."
+        content="Free LLM models you can use with TierGates. No credit card required."
       />
       <div class="page-header">
         <div>

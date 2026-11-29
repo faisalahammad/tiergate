@@ -577,7 +577,7 @@ describe('EmailProviderConfigService', () => {
       );
       expect(mockSend).toHaveBeenCalledWith(
         expect.objectContaining({
-          from: 'TierGate <noreply@mg.example.com>',
+          from: 'TierGates <noreply@mg.example.com>',
         }),
       );
     });

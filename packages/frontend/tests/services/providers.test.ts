@@ -490,10 +490,10 @@ describe('PROVIDERS', () => {
   it('exposes Gemini Free as a managed free provider', () => {
     const provider = PROVIDERS.find((entry) => entry.id === 'gemini-free')!;
     expect(provider.name).toBe('Gemini Free');
-    expect(provider.subtitle).toBe('Free Gemini models via TierGate');
+    expect(provider.subtitle).toBe('Free Gemini models via TierGates');
     expect(provider.keyPlaceholder).toBe('sk-...');
     expect(getRoutingProviderApiKeyUrl('gemini-free')).toBe(
-      'https://github.com/faisalahammad/tiergate/issues',
+      'https://github.com/faisalahammad/tiergates/issues',
     );
   });
 

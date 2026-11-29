@@ -98,7 +98,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(jq -r .version packages/manifest/package.json)
-          TAG="tiergate@${VERSION}"
+          TAG="tiergates@${VERSION}"
 
           # Extract changelog section for this version
           BODY=$(awk -v ver="## ${VERSION}" \
@@ -115,7 +115,7 @@ jobs:
           git push origin "$TAG" 2>/dev/null || true
 
           gh release create "$TAG" \
-            --title "TierGate v${VERSION}" \
+            --title "TierGates v${VERSION}" \
             --notes "${BODY:-No changelog}" \
             --verify-tag
 
@@ -151,7 +151,7 @@ jobs:
 
   # Publishes the management CLI to npm as mnfst-gateway-cli. Gated on the same
   # `should_publish` output as the Docker image, so the CLI version always
-  # matches the TierGate release it shipped with — that is why the package stays
+  # matches the TierGates release it shipped with — that is why the package stays
   # in the `.changeset/config.json` ignore list and has no changeset target of
   # its own.
   publish-npm:

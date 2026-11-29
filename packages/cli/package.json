@@ -1,16 +1,16 @@
 {
   "name": "mnfst-gateway-cli",
   "version": "6.24.0",
-  "description": "TierGate gateway management CLI (mnfst) — configure agents, providers, and routing from the terminal",
+  "description": "TierGates gateway management CLI (mnfst) — configure agents, providers, and routing from the terminal",
   "license": "MIT",
-  "homepage": "https://github.com/faisalahammad/tiergate/blob/main/packages/cli/README.md",
+  "homepage": "https://github.com/faisalahammad/tiergates/blob/main/packages/cli/README.md",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/faisalahammad/tiergate.git",
+    "url": "git+https://github.com/faisalahammad/tiergates.git",
     "directory": "packages/cli"
   },
   "bugs": {
-    "url": "https://github.com/faisalahammad/tiergate/issues"
+    "url": "https://github.com/faisalahammad/tiergates/issues"
   },
   "keywords": [
     "manifest",

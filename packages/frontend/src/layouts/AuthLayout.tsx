@@ -5,10 +5,10 @@ const AuthLayout: ParentComponent = (props) => {
     <div class="auth-layout">
       <div class="auth-card">
         <div class="auth-logo">
-          <a href="https://github.com/faisalahammad/tiergate" class="auth-logo__link">
+          <a href="https://github.com/faisalahammad/tiergates" class="auth-logo__link">
             <img
               src="/logotype-white.svg"
-              alt="TierGate"
+              alt="TierGates"
               class="auth-logo__img auth-logo__img--light"
             />
             <img src="/logotype-dark.svg" alt="" class="auth-logo__img auth-logo__img--dark" />

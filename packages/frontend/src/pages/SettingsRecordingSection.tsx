@@ -43,7 +43,7 @@ const SettingsRecordingSection: Component<{ agentName: () => string }> = (props)
               {selfHosted.state === 'ready' &&
                 (selfHosted()
                   ? 'On this self-hosted install, logs stay in your own database and never leave this server.'
-                  : 'Logs are stored in your TierGate workspace.')}
+                  : 'Logs are stored in your TierGates workspace.')}
             </span>
           </div>
           <div class="settings-card__control settings-card__control--end">

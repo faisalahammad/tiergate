@@ -1,9 +1,9 @@
 {
-  "title": "TierGate",
-  "description": "Deploy TierGate on Google Cloud Run with Cloud SQL and durable Cloud Storage request recordings.",
-  "logo": "https://raw.githubusercontent.com/faisalahammad/tiergate/main/site/logo.svg",
+  "title": "TierGates",
+  "description": "Deploy TierGates on Google Cloud Run with Cloud SQL and durable Cloud Storage request recordings.",
+  "logo": "https://raw.githubusercontent.com/faisalahammad/tiergates/main/site/logo.svg",
   "duration": 15,
-  "documentationLink": "https://github.com/faisalahammad/tiergate#readme",
+  "documentationLink": "https://github.com/faisalahammad/tiergates#readme",
   "variables": [
     {
       "name": "project_id",
@@ -24,9 +24,9 @@
     },
     {
       "name": "image_url",
-      "prompt": "TierGate image",
+      "prompt": "TierGates image",
       "type": "string",
-      "default": "ghcr.io/faisalahammad/tiergate:6"
+      "default": "ghcr.io/faisalahammad/tiergates:6"
     },
     {
       "name": "database_tier",

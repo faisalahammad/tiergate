@@ -1,1 +1,1 @@
-FROM ghcr.io/faisalahammad/tiergate:6
+FROM ghcr.io/faisalahammad/tiergates:1
