@@ -1,5 +1,20 @@
 # tiergate
 
+## 1.1.0
+
+### Minor Changes
+
+- cbd7555: Remove the plan picker from onboarding. Finishing or skipping setup now opens the dashboard, and signed-in users are no longer sent to a plan screen.
+- 655ea7a: Rename the product to TierGates. The image is now `ghcr.io/faisalahammad/tiergates`; existing installs must change the image name to receive updates. The website is https://tiergates.com.
+- 7f840fe: Remove all billing. TierGates no longer has paid plans, Stripe integration, monthly request limits, billing emails or the Upgrade page, and every dashboard time range is available. The `STRIPE_*` and `PLAN_*` environment variables no longer change request limits or prices, and error `M204` is retired. Existing database tables and columns are kept.
+
+  **Before you upgrade an install that charged users:** Stripe keeps renewing subscriptions, and TierGates can no longer manage them or receive webhooks. Cancel or pause every active subscription in Stripe, then delete the webhook endpoint. Installs that never enabled billing need no action.
+
+### Patch Changes
+
+- 40c70fa: Fix the default image tag in the AWS and GCP deploy templates. They now use `ghcr.io/faisalahammad/tiergates:1` instead of `:6`, which is never published.
+- 1688fe7: Remove the Gemini Free managed provider and the `CREDITS_*` settings. Existing Gemini Free connections stop working: disconnect them and connect the Google provider with your own API key.
+
 ## 1.0.0
 
 ### Major Changes
