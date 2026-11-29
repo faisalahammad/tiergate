@@ -857,11 +857,11 @@ const ConnectionDetail: Component = () => {
                     </span>
                   </div>
                 </div>
-                <div
+                <A
                   class="overview-stat-card"
-                  style="cursor: pointer;"
+                  style="text-decoration: none;"
                   title="View the requests holding these succeeded attempts"
-                  onClick={() => navigate(requestsLink('&attempts=has_succeeded'))}
+                  href={requestsLink('&attempts=has_succeeded')}
                 >
                   <span class="overview-stat-card__label">Succeeded attempts</span>
                   <div class="overview-stat-card__value-row">
@@ -870,12 +870,12 @@ const ConnectionDetail: Component = () => {
                     </span>
                     {viewMore()}
                   </div>
-                </div>
-                <div
+                </A>
+                <A
                   class="overview-stat-card"
-                  style="cursor: pointer;"
+                  style="text-decoration: none;"
                   title="View the requests holding these failed attempts"
-                  onClick={() => navigate(requestsLink('&attempts=has_failed'))}
+                  href={requestsLink('&attempts=has_failed')}
                 >
                   <span class="overview-stat-card__label">Failed attempts</span>
                   <div class="overview-stat-card__value-row">
@@ -884,12 +884,12 @@ const ConnectionDetail: Component = () => {
                     </span>
                     {viewMore()}
                   </div>
-                </div>
-                <div
+                </A>
+                <A
                   class="overview-stat-card"
-                  style="cursor: pointer;"
+                  style="text-decoration: none;"
                   title="View the requests where this connection ran a fallback retry"
-                  onClick={() => navigate(requestsLink('&trigger=fallback'))}
+                  href={requestsLink('&trigger=fallback')}
                 >
                   <span class="overview-stat-card__label">Fallback retries</span>
                   <div class="overview-stat-card__value-row">
@@ -903,12 +903,12 @@ const ConnectionDetail: Component = () => {
                     </Show>
                     {viewMore()}
                   </div>
-                </div>
-                <div
+                </A>
+                <A
                   class="overview-stat-card"
-                  style="cursor: pointer;"
+                  style="text-decoration: none;"
                   title="View the requests where this connection ran an autofixed attempt"
-                  onClick={() => navigate(requestsLink('&trigger=autofix'))}
+                  href={requestsLink('&trigger=autofix')}
                 >
                   <span class="overview-stat-card__label">Autofixed attempts</span>
                   <div class="overview-stat-card__value-row">
@@ -922,7 +922,7 @@ const ConnectionDetail: Component = () => {
                     </Show>
                     {viewMore()}
                   </div>
-                </div>
+                </A>
               </div>
 
               {/* Chart */}
