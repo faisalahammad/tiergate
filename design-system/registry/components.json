@@ -307,28 +307,10 @@
         "agents.css"
       ]
     },
-    "account-email-footer": {
-      "classes": [
-        "account-email-footer"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "account-email-toggle": {
-      "classes": [
-        "account-email-toggle--disabled"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
     "account-modal": {
       "classes": [
         "account-modal",
-        "account-modal--standalone",
-        "account-modal__inner",
-        "account-modal__inner--upgrade"
+        "account-modal__inner"
       ],
       "files": [
         "agents.css"
@@ -734,37 +716,6 @@
         "data.css"
       ]
     },
-    "billing-footer": {
-      "classes": [
-        "billing-footer",
-        "billing-footer__actions",
-        "billing-footer__link",
-        "billing-footer__note"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "billing-stat": {
-      "classes": [
-        "billing-stat",
-        "billing-stat__cancel",
-        "billing-stat__label",
-        "billing-stat__meta",
-        "billing-stat__value"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "billing-stats": {
-      "classes": [
-        "billing-stats"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
     "breadcrumb": {
       "classes": [
         "breadcrumb"
@@ -784,7 +735,6 @@
         "btn--sm"
       ],
       "files": [
-        "agents.css",
         "controls.css",
         "data.css",
         "layout.css",
@@ -1481,7 +1431,6 @@
         "header__logo-img--light",
         "header__mode-badge",
         "header__mode-badge--dev",
-        "header__pro-badge",
         "header__right",
         "header__separator",
         "header__star-separator"
@@ -2449,14 +2398,6 @@
         "wizard.css"
       ]
     },
-    "plan-banners": {
-      "classes": [
-        "plan-banners"
-      ],
-      "files": [
-        "modals.css"
-      ]
-    },
     "platform-icon": {
       "classes": [
         "platform-icon"
@@ -2628,14 +2569,6 @@
       ],
       "files": [
         "playground.css"
-      ]
-    },
-    "pro-range-badge": {
-      "classes": [
-        "pro-range-badge"
-      ],
-      "files": [
-        "custom-select.css"
       ]
     },
     "provider-auth-badge": {
@@ -3554,32 +3487,6 @@
         "theme.css"
       ]
     },
-    "sidebar-upgrade": {
-      "classes": [
-        "sidebar-upgrade"
-      ],
-      "files": [
-        "modals.css"
-      ]
-    },
-    "sidebar-usage": {
-      "classes": [
-        "sidebar-usage",
-        "sidebar-usage__alert",
-        "sidebar-usage__bar",
-        "sidebar-usage__count",
-        "sidebar-usage__count--danger",
-        "sidebar-usage__fill",
-        "sidebar-usage__fill--danger",
-        "sidebar-usage__fill--warning",
-        "sidebar-usage__header",
-        "sidebar-usage__month",
-        "sidebar-usage__title"
-      ],
-      "files": [
-        "modals.css"
-      ]
-    },
     "skeleton": {
       "classes": [
         "skeleton",
@@ -3714,19 +3621,6 @@
       ],
       "files": [
         "routing-providers.css"
-      ]
-    },
-    "subscription-required-modal": {
-      "classes": [
-        "subscription-required-modal",
-        "subscription-required-modal__actions",
-        "subscription-required-modal__body",
-        "subscription-required-modal__later",
-        "subscription-required-modal__text",
-        "subscription-required-modal__title"
-      ],
-      "files": [
-        "modals.css"
       ]
     },
     "summary-card": {
@@ -3965,107 +3859,6 @@
         "cards.css",
         "charts.css",
         "theme.css"
-      ]
-    },
-    "upgrade-back": {
-      "classes": [
-        "upgrade-back"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-limit-notice": {
-      "classes": [
-        "upgrade-limit-notice"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-page-header": {
-      "classes": [
-        "upgrade-page-header",
-        "upgrade-page-header--centered",
-        "upgrade-page-header__copy"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-plan-card": {
-      "classes": [
-        "upgrade-plan-card",
-        "upgrade-plan-card--pro",
-        "upgrade-plan-card__amount",
-        "upgrade-plan-card__amount--custom",
-        "upgrade-plan-card__badge",
-        "upgrade-plan-card__body",
-        "upgrade-plan-card__cta",
-        "upgrade-plan-card__desc",
-        "upgrade-plan-card__divider",
-        "upgrade-plan-card__features",
-        "upgrade-plan-card__features-intro",
-        "upgrade-plan-card__footer",
-        "upgrade-plan-card__header",
-        "upgrade-plan-card__no-commitment",
-        "upgrade-plan-card__period",
-        "upgrade-plan-card__price",
-        "upgrade-plan-card__usage"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-plan-grid": {
-      "classes": [
-        "upgrade-plan-grid"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-pro-current": {
-      "classes": [
-        "upgrade-pro-current",
-        "upgrade-pro-current__card",
-        "upgrade-pro-current__status"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "upgrade-success-modal": {
-      "classes": [
-        "upgrade-success-modal",
-        "upgrade-success-modal__body",
-        "upgrade-success-modal__done",
-        "upgrade-success-modal__features",
-        "upgrade-success-modal__icon",
-        "upgrade-success-modal__subtitle",
-        "upgrade-success-modal__title"
-      ],
-      "files": [
-        "modals.css"
-      ]
-    },
-    "upgrade-terms": {
-      "classes": [
-        "upgrade-terms"
-      ],
-      "files": [
-        "agents.css"
-      ]
-    },
-    "usage-limit-banner": {
-      "classes": [
-        "usage-limit-banner",
-        "usage-limit-banner__actions",
-        "usage-limit-banner__btn",
-        "usage-limit-banner__text"
-      ],
-      "files": [
-        "modals.css"
       ]
     },
     "version-indicator": {
@@ -5018,8 +4811,8 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 310,
-    "classes": 1665,
+    "blocks": 291,
+    "classes": 1592,
     "canonicalRules": 46,
     "ghostRules": 46
   }

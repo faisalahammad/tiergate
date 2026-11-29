@@ -27,11 +27,11 @@ describe('auth redirect helpers', () => {
     expect(getAuthDestination({ redirect: '/messages', plan: 'pro' })).toBe('/messages');
   });
 
-  it('falls back to upgrade for pro intent', () => {
-    expect(getAuthDestination({ plan: 'pro' })).toBe('/upgrade');
+  it('ignores a leftover plan parameter', () => {
+    expect(getAuthDestination({ plan: 'pro' })).toBe('/');
   });
 
-  it('falls back to home without safe redirect or pro intent', () => {
+  it('falls back to home without a safe redirect', () => {
     expect(getAuthDestination({ redirect: 'https://evil.test' })).toBe('/');
   });
 
@@ -65,13 +65,6 @@ describe('auth redirect helpers', () => {
     expect(appendSearch('/login', '?plan=pro')).toBe('/login?plan=pro');
     expect(appendSearch('/login', 'plan=pro')).toBe('/login?plan=pro');
     expect(appendSearch('/login')).toBe('/login');
-  });
-
-  it('builds social callback URLs for pro intent', () => {
-    expect(buildSocialAuthUrls({ plan: 'pro' })).toEqual({
-      callbackURL: '/upgrade',
-      errorCallbackURL: '/login?plan=pro&oauth=failed',
-    });
   });
 
   it('preserves safe redirects in social error callbacks', () => {

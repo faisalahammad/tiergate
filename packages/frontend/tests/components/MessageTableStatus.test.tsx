@@ -34,19 +34,6 @@ function renderStatus(row: Partial<MessageRow>) {
 }
 
 describe('MessageTable status labels', () => {
-  it('labels billing plan request-limit blocks as plan limits', () => {
-    renderStatus({
-      error_origin: 'policy',
-      error_class: 'plan_request_limit_exceeded',
-      routing_reason: 'plan_request_limit_exceeded',
-      error_http_status: 402,
-    });
-
-    const link = screen.getByText('Failed') as HTMLAnchorElement;
-    expect(link.getAttribute('href')).toBe('/upgrade?reason=requests');
-    expect(link.getAttribute('title')).toBe('Free plan request limit reached - upgrade to Pro');
-  });
-
   it('keeps other TierGates policy failures labelled as custom limits', () => {
     renderStatus({
       error_origin: 'policy',

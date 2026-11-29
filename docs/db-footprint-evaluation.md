@@ -183,6 +183,8 @@ How the C figures were estimated:
 - **Disk only comes back after a rebuild.** Plain `VACUUM` makes the space reusable instead. Deleting 76% of the heap absorbs about 6 months of inserts at 1.4M attempts/month, so the volume stops growing rather than shrinking. Indexes can be compacted without locks using `REINDEX CONCURRENTLY`.
 - `VACUUM FULL` takes ACCESS EXCLUSIVE. That blocks the awaited `requests` INSERT on the proxy path for the whole rewrite, about 10–30 min for agent_messages **[E]**, so it would need a maintenance window. Monthly partitioning (§4) is the clean long-term path.
 
+Billing and plan limits were removed after this evaluation, so the plan rows below are historical.
+
 **Product check for C** (from the code map):
 
 | Area                                                  | What it reads today                                                                                                  |

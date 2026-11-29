@@ -76,9 +76,9 @@ TierGates adds a code such as `[🦚 TierGates M100]` to every error it produces
 
 ## M204
 
-**Subscription required**
+**Retired**
 
-> TierGates Cloud needs a Pro subscription to route requests. Subscribe here: {upgradeUrl}
+Older versions used this code when a request limit blocked a request. TierGates no longer raises it.
 
 ## M300
 

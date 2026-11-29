@@ -254,7 +254,7 @@ export function createProxyBodyMiddleware({
  * handler reads without one.
  */
 export function createAuthBodyMiddleware(watch: BodyWatcher): express.RequestHandler {
-  // Text, not raw: Better Auth takes a string body as it is (Stripe signs it).
+  // Text, not raw: Better Auth takes a string body as it is.
   const parse = express.text({ type: () => true, limit: API_BODY_LIMIT, inflate: false });
 
   return (req, res, next) => {
