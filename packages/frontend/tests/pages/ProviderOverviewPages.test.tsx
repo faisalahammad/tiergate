@@ -1731,7 +1731,7 @@ describe('ConnectionDetail (analytics)', () => {
 
     expect(await screen.findByText('11 models')).toBeDefined();
     expect(screen.getByRole('dialog')).toBe(dialog);
-    expect(apiMocks.refreshConnectionModels).toHaveBeenCalledWith();
+    expect(apiMocks.refreshConnectionModels).toHaveBeenCalledWith('conn-openai');
     expect(toastMock.success).toHaveBeenCalledWith('Models refreshed');
   });
 
