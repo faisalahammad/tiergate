@@ -3,7 +3,7 @@ import { resolve } from 'path';
 
 export const TELEMETRY_SCHEMA_VERSION = 1;
 export const TELEMETRY_DOCS_URL =
-  'https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md#telemetry';
+  'https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md#telemetry';
 
 export interface TelemetryConfig {
   enabled: boolean;

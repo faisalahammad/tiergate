@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/faisalahammad/tiergate/main/site/logo.svg" alt="TierGate" height="53" title="TierGate"/>
+  <img src="https://raw.githubusercontent.com/faisalahammad/tiergates/main/site/logo.svg" alt="TierGates" height="53" title="TierGates"/>
 </p>
 <p align="center">
-  <a href="https://github.com/faisalahammad/tiergate/pkgs/container/tiergate">Container image</a>
+  <a href="https://github.com/faisalahammad/tiergates/pkgs/container/tiergates">Container image</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/faisalahammad/tiergate">GitHub</a>
+  <a href="https://github.com/faisalahammad/tiergates">GitHub</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/faisalahammad/tiergate/blob/main/LICENSE">MIT license</a>
+  <a href="https://github.com/faisalahammad/tiergates/blob/main/LICENSE">MIT license</a>
 </p>
 
-## What is TierGate Gateway?
+## What is TierGates Gateway?
 
-TierGate Gateway is an open-source LLM gateway for agents and apps. It sits between your agents and your LLM providers (OpenAI, Anthropic, Gemini, local models, and 300+ more) and gives you complete control over routing decisions. Define custom routing rules, set fallbacks when models fail, enable self-healing with Autofix, and track everything from one dashboard.
+TierGates Gateway is an open-source LLM gateway for agents and apps. It sits between your agents and your LLM providers (OpenAI, Anthropic, Gemini, local models, and 300+ more) and gives you complete control over routing decisions. Define custom routing rules, set fallbacks when models fail, enable self-healing with Autofix, and track everything from one dashboard.
 
 - **Custom routing rules**: route by model, header, complexity, or task type
 - **Automatic fallbacks**: if a model fails, the next one picks up instantly
@@ -24,7 +24,7 @@ TierGate Gateway is an open-source LLM gateway for agents and apps. It sits betw
 ## Table of contents
 
 - [Supported providers](#supported-providers)
-- [TierGate vs OpenRouter](#tiergate-vs-openrouter)
+- [TierGates vs OpenRouter](#tiergates-vs-openrouter)
 - [Installation](#installation)
   - [Option 1: Quickstart install script (recommended)](#option-1-quickstart-install-script-recommended)
   - [Option 2: Docker Compose (manual)](#option-2-docker-compose-manual)
@@ -44,15 +44,15 @@ TierGate Gateway is an open-source LLM gateway for agents and apps. It sits betw
 
 Works with 300+ models across OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, Mistral, Qwen, MiniMax, Kimi, Amazon Nova, Z.ai, OpenRouter, Ollama, and any provider with an OpenAI-compatible API. Connect with an API key, or reuse an existing paid subscription (ChatGPT Plus/Pro, Claude Max/Pro, Kimi Coding Plan, GLM Coding Plan, etc.) where supported.
 
-## TierGate vs OpenRouter
+## TierGates vs OpenRouter
 
-|              | TierGate                                          | OpenRouter                                          |
-| ------------ | ------------------------------------------------- | --------------------------------------------------- |
-| Architecture | Your TierGate instance forwards to your providers | Cloud proxy. All traffic goes through their servers |
-| Cost         | Free                                              | 5% fee on every API call                            |
-| Source code  | MIT, fully open                                   | Proprietary                                         |
-| Data privacy | Self-hosted, no middleman                         | Prompts and responses pass through a third party    |
-| Transparency | Open scoring. You see why a model was chosen      | No visibility into routing decisions                |
+|              | TierGates                                          | OpenRouter                                          |
+| ------------ | -------------------------------------------------- | --------------------------------------------------- |
+| Architecture | Your TierGates instance forwards to your providers | Cloud proxy. All traffic goes through their servers |
+| Cost         | Free                                               | 5% fee on every API call                            |
+| Source code  | MIT, fully open                                    | Proprietary                                         |
+| Data privacy | Self-hosted, no middleman                          | Prompts and responses pass through a third party    |
+| Transparency | Open scoring. You see why a model was chosen       | No visibility into routing decisions                |
 
 ---
 
@@ -67,7 +67,7 @@ Three paths, ordered from fastest to most hands-on. All three end in the same pl
 One command. The installer downloads the compose file, generates the secrets, and brings up the stack. First boot pulls the app image and Postgres, so give it up to a couple of minutes.
 
 ```bash
-bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh)
+bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh)
 ```
 
 <details>
@@ -76,7 +76,7 @@ bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/d
 Download the script:
 
 ```bash
-curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh
+curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh
 ```
 
 Review it (optional):
@@ -104,8 +104,8 @@ Same underlying flow as the install script, but you drive it yourself so you can
 1. Download the compose file and the env template into the same directory:
 
 ```bash
-curl -O https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/docker-compose.yml
-curl -O https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/.env.example
+curl -O https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/docker-compose.yml
+curl -O https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/.env.example
 cp .env.example .env
 ```
 
@@ -117,7 +117,7 @@ openssl rand -hex 32
 ```
 
 `MANIFEST_ENCRYPTION_KEY` encrypts the provider API keys, OAuth tokens and
-request recordings TierGate stores; the rest of the database is not encrypted
+request recordings TierGates stores; the rest of the database is not encrypted
 by it. Left unset it falls back to `BETTER_AUTH_SECRET`, which means one leaked
 session-signing secret also decrypts every stored credential and recording.
 Set it before first boot.
@@ -160,7 +160,7 @@ docker run -d \
   -e DATABASE_URL=postgresql://user:pass@host:5432/manifest \
   -e BETTER_AUTH_SECRET=$(openssl rand -hex 32) \
   -e BETTER_AUTH_URL=http://localhost:2099 \
-  ghcr.io/faisalahammad/tiergate
+  ghcr.io/faisalahammad/tiergates
 ```
 
 </details>
@@ -176,7 +176,7 @@ docker run -d `
   -e DATABASE_URL=postgresql://user:pass@host:5432/manifest `
   -e BETTER_AUTH_SECRET=$secret `
   -e BETTER_AUTH_URL=http://localhost:2099 `
-  ghcr.io/faisalahammad/tiergate
+  ghcr.io/faisalahammad/tiergates
 ```
 
 </details>
@@ -192,7 +192,7 @@ docker run -d ^
   -e DATABASE_URL=postgresql://user:pass@host:5432/manifest ^
   -e BETTER_AUTH_SECRET=<your-64-char-secret> ^
   -e BETTER_AUTH_URL=http://localhost:2099 ^
-  ghcr.io/faisalahammad/tiergate
+  ghcr.io/faisalahammad/tiergates
 ```
 
 </details>
@@ -206,7 +206,7 @@ Signing up leaves you with an empty instance. Three steps to a routed request:
 1. **Connect a provider.** In the sidebar, **Providers → Usage-based** to paste
    an API key (OpenAI, Anthropic, Gemini, …), **Subscriptions** to reuse a plan
    you already pay for, or **Local** for Ollama / LM Studio / llama.cpp.
-   TierGate discovers the available models as soon as the connection is saved.
+   TierGates discovers the available models as soon as the connection is saved.
 
 2. **Copy your agent's key.** Each agent has its own key, shown when you create
    it and under the agent's **Settings**. It starts with `mnfst_`.
@@ -222,12 +222,12 @@ curl -X POST http://localhost:2099/v1/chat/completions \
   -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-`"model": "auto"` asks TierGate to route. Any other model name is treated as an
+`"model": "auto"` asks TierGates to route. Any other model name is treated as an
 explicit choice and falls back to your routing config if it matches nothing.
 
-Errors from TierGate itself carry an `M###` code, a plain-English cause, and a
+Errors from TierGates itself carry an `M###` code, a plain-English cause, and a
 link to the matching page under
-[docs/errors.md](https://github.com/faisalahammad/tiergate/blob/main/docs/errors.md) — including
+[docs/errors.md](https://github.com/faisalahammad/tiergates/blob/main/docs/errors.md) — including
 `M100` (no provider connected yet) and `M003`/`M005` (bad or unknown key), the
 three you are most likely to hit on a fresh install.
 
@@ -236,8 +236,8 @@ three you are most likely to hit on a fresh install.
 Published images are signed with cosign keyless signing (Sigstore). Verify before pulling:
 
 ```bash
-cosign verify ghcr.io/faisalahammad/tiergate:<version> \
-  --certificate-identity-regexp="^https://github.com/faisalahammad/tiergate/" \
+cosign verify ghcr.io/faisalahammad/tiergates:<version> \
+  --certificate-identity-regexp="^https://github.com/faisalahammad/tiergates/" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com"
 ```
 
@@ -293,16 +293,16 @@ Images are built for both `linux/amd64` and `linux/arm64`.
 
 ## Upgrading
 
-TierGate ships a new image on every release. To upgrade an existing compose install:
+TierGates ships a new image on every release. To upgrade an existing compose install:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-Database migrations run automatically on boot, no manual steps. Your data in the `pgdata` volume is preserved across upgrades. Pin to a specific major version (e.g. `ghcr.io/faisalahammad/tiergate:1`) in `docker-compose.yml` if you want control over when major upgrades happen.
+Database migrations run automatically on boot, no manual steps. Your data in the `pgdata` volume is preserved across upgrades. Pin to a specific major version (e.g. `ghcr.io/faisalahammad/tiergates:1`) in `docker-compose.yml` if you want control over when major upgrades happen.
 
-The dashboard checks GitHub once a day for the latest release and shows a "new version available" badge linking to the [releases](https://github.com/faisalahammad/tiergate/releases). The check only reads the public release list and sends nothing about your install. To turn it off (for example on an air-gapped host), set `MANIFEST_UPDATE_CHECK_DISABLED=1` in `.env`.
+The dashboard checks GitHub once a day for the latest release and shows a "new version available" badge linking to the [releases](https://github.com/faisalahammad/tiergates/releases). The check only reads the public release list and sends nothing about your install. To turn it off (for example on an air-gapped host), set `MANIFEST_UPDATE_CHECK_DISABLED=1` in `.env`.
 
 ## Backup & persistence
 
@@ -331,7 +331,7 @@ docker compose down -v    # ⚠  destroys all data
 
 ## Connecting local LLM servers
 
-The self-hosted TierGate container can reach any OpenAI-compatible server running on your host via `host.docker.internal:<port>`. This works on Docker Desktop (macOS/Windows) out of the box, and on Linux with Docker Engine 20.10 or later.
+The self-hosted TierGates container can reach any OpenAI-compatible server running on your host via `host.docker.internal:<port>`. This works on Docker Desktop (macOS/Windows) out of the box, and on Linux with Docker Engine 20.10 or later.
 
 Because the container detects self-hosted mode automatically (via `/.dockerenv`), it lets you add custom providers with `http://` and private/loopback URLs — cloud-metadata endpoints (169.254.169.254, etc.) stay blocked.
 
@@ -344,19 +344,19 @@ ollama pull llama3.1:8b
 ```
 
 2. In the dashboard, go to Providers → API Keys → click the **Ollama** tile.
-3. TierGate reaches Ollama at `http://host.docker.internal:11434` and syncs the available models.
+3. TierGates reaches Ollama at `http://host.docker.internal:11434` and syncs the available models.
 
 ### LM Studio
 
-1. Install LM Studio from https://lmstudio.ai, load at least one chat model, and start the local server. **Bind to `0.0.0.0`** so the TierGate container can reach it:
+1. Install LM Studio from https://lmstudio.ai, load at least one chat model, and start the local server. **Bind to `0.0.0.0`** so the TierGates container can reach it:
    - GUI: Developer tab → enable "Serve on Local Network" (LM Studio persists this across restarts).
    - CLI: `lms server start --bind 0.0.0.0 --port 1234 --cors`
 2. Providers → API Keys → click the **LM Studio** tile.
-3. TierGate probes `http://host.docker.internal:1234/v1`, discovers your loaded models, and connects them in one click.
+3. TierGates probes `http://host.docker.internal:1234/v1`, discovers your loaded models, and connects them in one click.
 
 ### llama.cpp
 
-1. Build `llama-server` from the [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) repo (or grab a release binary), then start it with a GGUF model bound to `0.0.0.0` so the TierGate container can reach it:
+1. Build `llama-server` from the [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) repo (or grab a release binary), then start it with a GGUF model bound to `0.0.0.0` so the TierGates container can reach it:
 
    ```bash
    ./llama-server -m models/llama-3.1-8b-instruct.Q4_K_M.gguf --host 0.0.0.0 --port 8080
@@ -365,7 +365,7 @@ ollama pull llama3.1:8b
    `llama-server` only listens on `0.0.0.0` if you pass `--host 0.0.0.0`; the default bind isn't reachable from Docker.
 
 2. Providers → API Keys → click the **llama.cpp** tile.
-3. TierGate probes `http://host.docker.internal:8080/v1`, lists the model your server loaded, and connects it in one click. Pre-b3800 builds that don't expose `/v1/models` get a hint to upgrade or fall back to **Add custom provider**.
+3. TierGates probes `http://host.docker.internal:8080/v1`, lists the model your server loaded, and connects it in one click. Pre-b3800 builds that don't expose `/v1/models` get a hint to upgrade or fall back to **Add custom provider**.
 
 ### Any other OpenAI-compatible server
 
@@ -381,13 +381,13 @@ If Ollama runs on a different host on your LAN, set `OLLAMA_HOST` in `.env` to t
 
 ### Podman / rootless containers
 
-Podman doesn't ship `/.dockerenv` or `host.docker.internal`. TierGate still
+Podman doesn't ship `/.dockerenv` or `host.docker.internal`. TierGates still
 auto-detects Podman via `/run/.containerenv` and treats the install as
 self-hosted, but the canonical hostname for reaching the host from inside
 a Podman container is `host.containers.internal` (Podman 4+ exposes this
 by default; older versions need `--add-host=host.containers.internal:host-gateway`).
-If you run TierGate as one Podman service and your LLM server (llama.cpp,
-Ollama, etc.) as another, point TierGate at the service name on the shared
+If you run TierGates as one Podman service and your LLM server (llama.cpp,
+Ollama, etc.) as another, point TierGates at the service name on the shared
 network — e.g. `http://llamacpp:8080/v1` — and **Add custom provider** will
 accept it as long as `MANIFEST_MODE=selfhosted` (the bundled compose file
 sets this automatically).
@@ -416,11 +416,11 @@ not knobs here: the image is a production artifact, and the demo-data seeder
 refuses to run under `NODE_ENV=production` regardless of `SEED_DATA`. Use the
 first-run setup wizard to create your admin account.
 
-Every variable is listed in [`docker-compose.yml`](https://github.com/faisalahammad/tiergate/blob/main/docker/docker-compose.yml).
+Every variable is listed in [`docker-compose.yml`](https://github.com/faisalahammad/tiergates/blob/main/docker/docker-compose.yml).
 
 ## Anonymous usage telemetry
 
-TierGate sends no usage report unless you point it at a collector you run. Set
+TierGates sends no usage report unless you point it at a collector you run. Set
 `TELEMETRY_ENDPOINT` and `MANIFEST_TELEMETRY_DISABLED=0` in `.env`, then restart.
 The report is aggregates only: a random install UUID, the version, and counters
 grouped by provider, routing tier, auth type, agent platform, OS and arch. No
@@ -431,7 +431,7 @@ prompts, message contents, API keys or user data.
 Autofix is off. To use it, set `AUTOFIX_GLOBAL_ENABLED=true`, then turn it on
 per agent. The repair runs on a service operated by Manifest, the upstream
 project. When it is on, Autofix calls announce your install's random anonymous ID,
-the TierGate version, and the agent platform from a fixed list; custom platform
+the TierGates version, and the agent platform from a fixed list; custom platform
 names are sent as `other`. There is no registration step and no credential: the
 ID is announced, not issued, and the healing service records it the first time
 it sees it.
@@ -474,10 +474,10 @@ both announce a new one. Your install will look like a new install to both.
 
 ## Links
 
-- [GitHub](https://github.com/faisalahammad/tiergate)
-- [Self-hosting guide](https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md)
-- [Issues](https://github.com/faisalahammad/tiergate/issues)
+- [GitHub](https://github.com/faisalahammad/tiergates)
+- [Self-hosting guide](https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md)
+- [Issues](https://github.com/faisalahammad/tiergates/issues)
 
 ## License
 
-[MIT](https://github.com/faisalahammad/tiergate/blob/main/LICENSE)
+[MIT](https://github.com/faisalahammad/tiergates/blob/main/LICENSE)

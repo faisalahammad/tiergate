@@ -1,15 +1,15 @@
-# Self-hosting TierGate with Docker
+# Self-hosting TierGates with Docker
 
-This guide shows how to run TierGate on a VPS (Oracle Cloud, Hetzner, DigitalOcean, any Linux server) or on your own computer. Everything runs in Docker: one container for TierGate and one for PostgreSQL.
+This guide shows how to run TierGates on a VPS (Oracle Cloud, Hetzner, DigitalOcean, any Linux server) or on your own computer. Everything runs in Docker: one container for TierGates and one for PostgreSQL.
 
 - [1. What you need](#1-what-you-need)
 - [2. Install Docker](#2-install-docker)
-- [3. Install TierGate](#3-install-tiergate)
+- [3. Install TierGates](#3-install-tiergates)
 - [4. Create the admin account](#4-create-the-admin-account)
 - [5. Connect a provider and an agent](#5-connect-a-provider-and-an-agent)
 - [6. Put it on a domain with HTTPS (VPS)](#6-put-it-on-a-domain-with-https-vps)
 - [7. Upgrade](#upgrade)
-- [8. Move from Manifest to TierGate](#8-move-from-manifest-to-tiergate)
+- [8. Move from Manifest to TierGates](#8-move-from-manifest-to-tiergates)
 - [9. Back up and restore](#9-back-up-and-restore)
 - [10. Build the image yourself](#10-build-the-image-yourself)
 - [11. Troubleshooting](#11-troubleshooting)
@@ -19,7 +19,7 @@ This guide shows how to run TierGate on a VPS (Oracle Cloud, Hetzner, DigitalOce
 | | Minimum |
 | --- | --- |
 | CPU | 1 vCPU (amd64 or arm64, so Oracle Ampere works) |
-| Memory | 1 GB free for TierGate, plus about 256 MB for PostgreSQL |
+| Memory | 1 GB free for TierGates, plus about 256 MB for PostgreSQL |
 | Disk | 5 GB free. Request logs grow over time |
 | Software | Docker Engine 20.10+ with the Compose plugin, `curl`, `openssl` |
 | Network | Outbound HTTPS to your LLM providers. For a VPS with a domain: ports 80 and 443 open |
@@ -50,14 +50,14 @@ docker run --rm hello-world
 docker compose version
 ```
 
-## 3. Install TierGate
+## 3. Install TierGates
 
 ### Option A: the installer (recommended)
 
 The installer downloads `docker-compose.yml`, writes a `.env` file with random secrets, and starts the stack. Read it first if you like:
 
 ```bash
-curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh
+curl -sSLO https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh
 ```
 
 ```bash
@@ -74,23 +74,23 @@ Useful flags:
 
 | Flag | What it does |
 | --- | --- |
-| `--dir /opt/tiergate` | Install somewhere other than `~/manifest` |
+| `--dir /opt/tiergates` | Install somewhere other than `~/manifest` |
 | `--port 8080` | Serve the dashboard on another port (default `2099`) |
 | `--yes` | Skip the confirmation prompt |
 | `--upgrade` | Replace only the compose file on an existing install, keep `.env` |
 
-The default folder is `~/manifest`, so the installer can find and upgrade older TierGate installs. The name of the folder does not matter.
+The default folder is `~/manifest`, so the installer can find and upgrade older TierGates installs. The name of the folder does not matter.
 
 ### Option B: by hand with Docker Compose
 
 1. Make a folder and download the compose file:
 
    ```bash
-   mkdir -p ~/tiergate && cd ~/tiergate
+   mkdir -p ~/tiergates && cd ~/tiergates
    ```
 
    ```bash
-   curl -sSLf https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/docker-compose.yml -o docker-compose.yml
+   curl -sSLf https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/docker-compose.yml -o docker-compose.yml
    ```
 
 2. Create `.env` with two random secrets:
@@ -113,7 +113,7 @@ The default folder is `~/manifest`, so the installer can find and upgrade older 
    docker compose ps
    ```
 
-> The environment variables still use the `MANIFEST_` prefix. TierGate keeps them on purpose, so existing installs keep working.
+> The environment variables still use the `MANIFEST_` prefix. TierGates keeps them on purpose, so existing installs keep working.
 
 ## 4. Create the admin account
 
@@ -134,7 +134,7 @@ The dashboard only listens on `127.0.0.1` by default, so nobody on the internet 
 
 1. Go to **Providers** and connect at least one provider: an API key (OpenAI, Anthropic, OpenRouter...), a subscription, or a local server such as Ollama.
 2. Go to **Harnesses** and create one for your agent (OpenClaw, Claude Code, OpenCode, n8n, your own app...). Copy its key. It starts with `mnfst_`.
-3. Point your agent at TierGate as an OpenAI-compatible provider:
+3. Point your agent at TierGates as an OpenAI-compatible provider:
 
    | Setting | Value |
    | --- | --- |
@@ -150,7 +150,7 @@ The dashboard only listens on `127.0.0.1` by default, so nobody on the internet 
 
 5. Open the harness, go to **Routing**, and turn on **Route by complexity**. Pick models for the Simple, Standard, Complex and Reasoning tiers. The **Task-specific** tab lets you give coding, web browsing and other task types their own models.
 
-**Local models (Ollama, LM Studio):** run the server on the host, make it listen on `0.0.0.0`, and use `http://host.docker.internal:<port>/v1` as its URL in TierGate. For Ollama the default is already `http://host.docker.internal:11434`.
+**Local models (Ollama, LM Studio):** run the server on the host, make it listen on `0.0.0.0`, and use `http://host.docker.internal:<port>/v1` as its URL in TierGates. For Ollama the default is already `http://host.docker.internal:11434`.
 
 ## 6. Put it on a domain with HTTPS (VPS)
 
@@ -190,7 +190,7 @@ Skip this on your own computer.
 
    If `apt` can not find the package, follow the [official Caddy install steps](https://caddyserver.com/docs/install#debian-ubuntu-raspbian).
 
-4. **Tell Caddy to forward the domain to TierGate.** Replace the content of `/etc/caddy/Caddyfile` with:
+4. **Tell Caddy to forward the domain to TierGates.** Replace the content of `/etc/caddy/Caddyfile` with:
 
    ```
    ai.example.com {
@@ -202,7 +202,7 @@ Skip this on your own computer.
    sudo systemctl reload caddy
    ```
 
-5. **Tell TierGate its public URL.** Add this line to the `.env` file of your install:
+5. **Tell TierGates its public URL.** Add this line to the `.env` file of your install:
 
    ```env
    BETTER_AUTH_URL=https://ai.example.com
@@ -238,7 +238,7 @@ Database migrations run by themselves when the new version starts.
 To get the latest compose file too, run the installer with `--upgrade`. It backs up the old compose file and keeps `.env`:
 
 ```bash
-bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh) --upgrade
+bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh) --upgrade
 ```
 
 To pin a version instead of `latest`, add it to `.env`, then pull and start again:
@@ -247,9 +247,9 @@ To pin a version instead of `latest`, add it to `.env`, then pull and start agai
 MANIFEST_VERSION=1.0.0
 ```
 
-## 8. Move from Manifest to TierGate
+## 8. Move from Manifest to TierGates
 
-TierGate uses the same database, the same `.env` variables and the same Compose project name (`mnfst`) as Manifest. Your users, harnesses, keys, provider connections and request history carry over.
+TierGates uses the same database, the same `.env` variables and the same Compose project name (`mnfst`) as Manifest. Your users, harnesses, keys, provider connections and request history carry over.
 
 1. Go to the folder of your Manifest install (usually `~/manifest`).
 2. Back up the database and `.env`:
@@ -262,13 +262,13 @@ TierGate uses the same database, the same `.env` variables and the same Compose 
    cp .env .env.backup
    ```
 
-3. Replace the compose file with the TierGate one. Your `.env` stays as it is:
+3. Replace the compose file with the TierGates one. Your `.env` stays as it is:
 
    ```bash
-   bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh) --upgrade --dir "$PWD"
+   bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh) --upgrade --dir "$PWD"
    ```
 
-4. Check the image line now says `ghcr.io/faisalahammad/tiergate`:
+4. Check the image line now says `ghcr.io/faisalahammad/tiergates`:
 
    ```bash
    grep image: docker-compose.yml
@@ -280,7 +280,7 @@ TierGate uses the same database, the same `.env` variables and the same Compose 
    docker compose logs -f manifest
    ```
 
-Keep the same `.env`. A new `BETTER_AUTH_SECRET` or `MANIFEST_ENCRYPTION_KEY` makes the stored provider keys unreadable. Do not install TierGate in a second folder next to Manifest on the same server: both use the Compose project name `mnfst` and would fight over the same containers.
+Keep the same `.env`. A new `BETTER_AUTH_SECRET` or `MANIFEST_ENCRYPTION_KEY` makes the stored provider keys unreadable. Do not install TierGates in a second folder next to Manifest on the same server: both use the Compose project name `mnfst` and would fight over the same containers.
 
 ## 9. Back up and restore
 
@@ -289,7 +289,7 @@ All data lives in the PostgreSQL volume. Request recordings live in the `recordi
 **Back up** (run from the install folder):
 
 ```bash
-docker compose exec -T postgres pg_dump -U manifest manifest | gzip > tiergate-$(date +%F).sql.gz
+docker compose exec -T postgres pg_dump -U manifest manifest | gzip > tiergates-$(date +%F).sql.gz
 ```
 
 Also keep a copy of `.env`. Without it, the backup can not decrypt the stored provider keys.
@@ -297,14 +297,14 @@ Also keep a copy of `.env`. Without it, the backup can not decrypt the stored pr
 To run it every night at 3:00, add this line with `crontab -e` (change the folder):
 
 ```
-0 3 * * * cd /home/ubuntu/manifest && docker compose exec -T postgres pg_dump -U manifest manifest | gzip > backups/tiergate-$(date +\%F).sql.gz
+0 3 * * * cd /home/ubuntu/manifest && docker compose exec -T postgres pg_dump -U manifest manifest | gzip > backups/tiergates-$(date +\%F).sql.gz
 ```
 
 Create the `backups` folder first with `mkdir -p backups`.
 
 **Restore** into a fresh install that uses the same `.env`:
 
-1. Stop TierGate, keep PostgreSQL running:
+1. Stop TierGates, keep PostgreSQL running:
 
    ```bash
    docker compose stop manifest
@@ -317,10 +317,10 @@ Create the `backups` folder first with `mkdir -p backups`.
    ```
 
    ```bash
-   gunzip -c tiergate-2026-11-26.sql.gz | docker compose exec -T postgres psql -U manifest manifest
+   gunzip -c tiergates-2026-11-26.sql.gz | docker compose exec -T postgres psql -U manifest manifest
    ```
 
-3. Start TierGate again:
+3. Start TierGates again:
 
    ```bash
    docker compose start manifest
@@ -333,11 +333,11 @@ The `DROP DATABASE` step deletes everything in the current database. Only run it
 Use this to run your own changes, or before the first image is published.
 
 ```bash
-git clone https://github.com/faisalahammad/tiergate.git && cd tiergate
+git clone https://github.com/faisalahammad/tiergates.git && cd tiergates
 ```
 
 ```bash
-docker build -f docker/Dockerfile -t ghcr.io/faisalahammad/tiergate:local .
+docker build -f docker/Dockerfile -t ghcr.io/faisalahammad/tiergates:local .
 ```
 
 Then, in the `.env` of your install, set:
@@ -369,7 +369,7 @@ Compose uses the local image because the tag matches.
 
 ## 12. Telemetry and Autofix
 
-Both are off. TierGate sends nothing to anyone unless you turn it on.
+Both are off. TierGates sends nothing to anyone unless you turn it on.
 
 **Telemetry** sends daily usage counts (no prompts, keys or emails) to a collector you run. Set both lines in `.env`:
 
@@ -392,4 +392,4 @@ Then enable it per harness under **Settings**.
 
 ## 13. MCP server
 
-TierGate serves a remote MCP server at `/api/v1/mcp`, for example `https://ai.example.com/api/v1/mcp`. Add that URL to your MCP client and sign in when it asks. It needs an HTTPS `BETTER_AUTH_URL` (plain HTTP works only on `localhost`). Set `MCP_ENABLED=false` to turn it off.
+TierGates serves a remote MCP server at `/api/v1/mcp`, for example `https://ai.example.com/api/v1/mcp`. Add that URL to your MCP client and sign in when it asks. It needs an HTTPS `BETTER_AUTH_URL` (plain HTTP works only on `localhost`). Set `MCP_ENABLED=false` to turn it off.

@@ -120,10 +120,10 @@ describe('formatErrorOrigin', () => {
   it('labels Manifest-side origins distinctly from provider/transport', () => {
     expect(formatErrorOrigin('provider')).toBe('Provider');
     expect(formatErrorOrigin('transport')).toBe('Transport');
-    expect(formatErrorOrigin('config')).toBe('TierGate · Setup');
-    expect(formatErrorOrigin('policy')).toBe('TierGate · Limit');
-    expect(formatErrorOrigin('internal')).toBe('TierGate · Internal');
-    expect(formatErrorOrigin('request')).toBe('TierGate · Bad request');
+    expect(formatErrorOrigin('config')).toBe('TierGates · Setup');
+    expect(formatErrorOrigin('policy')).toBe('TierGates · Limit');
+    expect(formatErrorOrigin('internal')).toBe('TierGates · Internal');
+    expect(formatErrorOrigin('request')).toBe('TierGates · Bad request');
   });
   it('returns null for a missing origin', () => {
     expect(formatErrorOrigin(null)).toBeNull();

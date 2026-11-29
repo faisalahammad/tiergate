@@ -79,9 +79,9 @@ function subscriptionCopy(props: SubscriptionPlanEmailProps): {
 } {
   if (props.kind === 'plan_changed') {
     return {
-      preview: `Your TierGate plan changed to ${props.planName}`,
+      preview: `Your TierGates plan changed to ${props.planName}`,
       badge: '',
-      heading: `Your plan is now TierGate ${props.planName}`,
+      heading: `Your plan is now TierGates ${props.planName}`,
       body: (
         <>
           {greeting(props.userName)} your plan has been updated
@@ -99,7 +99,7 @@ function subscriptionCopy(props: SubscriptionPlanEmailProps): {
         '365 days dashboard retention',
         'Basic support (platform issues, billing, licence activation)',
       ],
-      cta: 'Open TierGate',
+      cta: 'Open TierGates',
     };
   }
 
@@ -107,8 +107,8 @@ function subscriptionCopy(props: SubscriptionPlanEmailProps): {
     const end = formatDate(props.periodEnd);
     return {
       preview: end
-        ? `Your TierGate ${props.planName} plan is scheduled to end on ${end}`
-        : `Your TierGate ${props.planName} plan is scheduled to end`,
+        ? `Your TierGates ${props.planName} plan is scheduled to end on ${end}`
+        : `Your TierGates ${props.planName} plan is scheduled to end`,
       badge: '',
       heading: `${props.planName} cancellation confirmed`,
       body: 'multi',
@@ -132,9 +132,9 @@ function subscriptionCopy(props: SubscriptionPlanEmailProps): {
   }
 
   return {
-    preview: `Your TierGate ${props.planName} plan is active`,
+    preview: `Your TierGates ${props.planName} plan is active`,
     badge: '',
-    heading: `Welcome to TierGate ${props.planName}`,
+    heading: `Welcome to TierGates ${props.planName}`,
     body: (
       <>
         {greeting(props.userName)} your <strong>{props.planName}</strong> plan is active. The whole
@@ -146,7 +146,7 @@ function subscriptionCopy(props: SubscriptionPlanEmailProps): {
       '365 days dashboard retention',
       'Basic support (platform issues, billing, licence activation)',
     ],
-    cta: 'Open TierGate',
+    cta: 'Open TierGates',
   };
 }
 
@@ -163,7 +163,13 @@ export function SubscriptionPlanEmail(props: SubscriptionPlanEmailProps) {
       <Body style={body}>
         <Container style={container}>
           <Section style={logoSection}>
-            <Img src={logoUrl} alt="TierGate LLM Gateway" width="174" height="32" style={logoImg} />
+            <Img
+              src={logoUrl}
+              alt="TierGates LLM Gateway"
+              width="174"
+              height="32"
+              style={logoImg}
+            />
           </Section>
 
           <Section style={card}>
@@ -200,7 +206,7 @@ export function SubscriptionPlanEmail(props: SubscriptionPlanEmailProps) {
               {copy.ctaSecondary && (
                 <Button
                   style={buttonSecondary}
-                  href="https://github.com/faisalahammad/tiergate/issues"
+                  href="https://github.com/faisalahammad/tiergates/issues"
                 >
                   {copy.ctaSecondary}
                 </Button>
@@ -208,7 +214,7 @@ export function SubscriptionPlanEmail(props: SubscriptionPlanEmailProps) {
             </Section>
 
             <Text style={hint}>
-              This email confirms a TierGate plan change only. Stripe may send payment receipts
+              This email confirms a TierGates plan change only. Stripe may send payment receipts
               separately.
             </Text>
           </Section>
@@ -234,13 +240,19 @@ export function PlanUsageEmail(props: PlanUsageEmailProps) {
       <Head />
       <Preview>
         {isLimit
-          ? `Your TierGate workspace reached ${formatCount(props.limit)} monthly requests`
-          : `Your TierGate workspace used ${percentage}% of monthly requests`}
+          ? `Your TierGates workspace reached ${formatCount(props.limit)} monthly requests`
+          : `Your TierGates workspace used ${percentage}% of monthly requests`}
       </Preview>
       <Body style={body}>
         <Container style={container}>
           <Section style={logoSection}>
-            <Img src={logoUrl} alt="TierGate LLM Gateway" width="174" height="32" style={logoImg} />
+            <Img
+              src={logoUrl}
+              alt="TierGates LLM Gateway"
+              width="174"
+              height="32"
+              style={logoImg}
+            />
           </Section>
 
           <Section style={card}>
@@ -287,9 +299,9 @@ function Footer(props: { preferencesUrl: string }) {
             Manage email preferences
           </Link>
           {' · '}
-          TierGate ·{' '}
-          <Link href="https://github.com/faisalahammad/tiergate" style={footerLink}>
-            github.com/faisalahammad/tiergate
+          TierGates ·{' '}
+          <Link href="https://github.com/faisalahammad/tiergates" style={footerLink}>
+            github.com/faisalahammad/tiergates
           </Link>
         </Text>
       </Section>

@@ -2052,7 +2052,7 @@ describe('Routing page', () => {
   });
 
   describe('agent with no complexity or task-specific config', () => {
-    // TierGate keeps complexity and task-specific routing visible for every
+    // TierGates keeps complexity and task-specific routing visible for every
     // harness, so even an agent that never configured them gets the tabs.
     beforeEach(() => {
       mockGetComplexityStatus.mockResolvedValue({ enabled: false });

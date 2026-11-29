@@ -11,10 +11,10 @@ import {
 describe('MANIFEST_ERRORS registry', () => {
   it('exposes the public docs base URL', () => {
     expect(MANIFEST_ERRORS_DOCS_BASE).toBe(
-      'https://github.com/faisalahammad/tiergate/blob/main/docs/errors.md',
+      'https://github.com/faisalahammad/tiergates/blob/main/docs/errors.md',
     );
     expect(formatManifestError('M100')).toContain(
-      'https://github.com/faisalahammad/tiergate/blob/main/docs/errors.md#m100',
+      'https://github.com/faisalahammad/tiergates/blob/main/docs/errors.md#m100',
     );
   });
 
@@ -39,13 +39,14 @@ describe('MANIFEST_ERRORS registry', () => {
   });
 });
 
-describe('TierGate prefix', () => {
-  it('writes the TierGate prefix', () => {
-    expect(formatManifestError('M300')).toMatch(/^\[🦚 TierGate M300\]/);
+describe('TierGates prefix', () => {
+  it('writes the TierGates prefix', () => {
+    expect(formatManifestError('M300')).toMatch(/^\[🦚 TierGates M300\]/);
   });
 
   it('still reads rows stored with the Manifest prefix', () => {
     expect(extractManifestErrorCode('[🦚 Manifest M100] x')).toBe('M100');
+    expect(extractManifestErrorCode('[🦚 TierGates M100] x')).toBe('M100');
     expect(extractManifestErrorCode('[🦚 TierGate M100] x')).toBe('M100');
   });
 });
@@ -53,10 +54,10 @@ describe('TierGate prefix', () => {
 describe('formatManifestError', () => {
   it('wraps a static template with the peacock prefix and docs URL', () => {
     const out = formatManifestError('M001');
-    expect(out).toContain('[🦚 TierGate M001]');
+    expect(out).toContain('[🦚 TierGates M001]');
     expect(out).toContain('Missing the Authorization header');
     expect(out).toContain(
-      'https://github.com/faisalahammad/tiergate/blob/main/docs/errors.md#m001',
+      'https://github.com/faisalahammad/tiergates/blob/main/docs/errors.md#m001',
     );
   });
 
@@ -79,7 +80,7 @@ describe('formatManifestError', () => {
 
   it('renders M101 as a missing default model, not missing providers (#2942)', () => {
     const out = formatManifestError('M101', { dashboardUrl: 'https://dash.example/routing' });
-    expect(out).toContain('[🦚 TierGate M101]');
+    expect(out).toContain('[🦚 TierGates M101]');
     expect(out).toContain('This harness has no model to route to yet. Pick a default model here');
     expect(out).toContain('https://dash.example/routing');
   });
@@ -89,7 +90,7 @@ describe('formatManifestError', () => {
       provider: 'openai',
       dashboardUrl: 'https://dash.example/routing',
     });
-    expect(out).toContain('[🦚 TierGate M102]');
+    expect(out).toContain('[🦚 TierGates M102]');
     expect(out).toContain('openai subscription credentials could not be refreshed');
     expect(out).toContain('https://dash.example/routing');
   });
@@ -103,7 +104,7 @@ describe('formatManifestError', () => {
   it('produces a stable output for every registered code', () => {
     for (const code of Object.keys(MANIFEST_ERRORS) as ManifestErrorCode[]) {
       const out = formatManifestError(code);
-      expect(out.startsWith(`[🦚 TierGate ${code}]`)).toBe(true);
+      expect(out.startsWith(`[🦚 TierGates ${code}]`)).toBe(true);
       expect(out.endsWith(`See ${MANIFEST_ERRORS_DOCS_BASE}#${code.toLowerCase()}`)).toBe(true);
     }
   });
@@ -115,11 +116,11 @@ describe('extractManifestErrorCode', () => {
     expect(extractManifestErrorCode(undefined)).toBeNull();
     expect(extractManifestErrorCode('')).toBeNull();
     expect(extractManifestErrorCode('upstream 500')).toBeNull();
-    expect(extractManifestErrorCode('[TierGate M999] unknown')).toBeNull();
+    expect(extractManifestErrorCode('[TierGates M999] unknown')).toBeNull();
     // A provider body that echoes the code text without the peacock must NOT
     // be mistaken for a Manifest error (guards against provider-error mislabeling).
-    expect(extractManifestErrorCode('[TierGate M100] echoed by an upstream')).toBeNull();
-    expect(extractManifestErrorCode('provider said: TierGate M102 somewhere')).toBeNull();
+    expect(extractManifestErrorCode('[TierGates M100] echoed by an upstream')).toBeNull();
+    expect(extractManifestErrorCode('provider said: TierGates M102 somewhere')).toBeNull();
   });
 
   it('extracts the code from a formatted peacock message', () => {
@@ -127,7 +128,9 @@ describe('extractManifestErrorCode', () => {
       'M102',
     );
     expect(
-      extractManifestErrorCode('[🦚 TierGate M100] No openai API key yet. Add one here: https://x'),
+      extractManifestErrorCode(
+        '[🦚 TierGates M100] No openai API key yet. Add one here: https://x',
+      ),
     ).toBe('M100');
   });
 

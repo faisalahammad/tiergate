@@ -165,10 +165,10 @@ const Register: Component = () => {
 
   return (
     <>
-      <Title>Sign Up - TierGate</Title>
+      <Title>Sign Up - TierGates</Title>
       <Meta
         name="description"
-        content="Create a TierGate account to start monitoring your AI harnesses."
+        content="Create a TierGates account to start monitoring your AI harnesses."
       />
       <Show
         when={!emailSent()}
@@ -220,7 +220,7 @@ const Register: Component = () => {
                     <div class="auth-header">
                       <h1 class="auth-header__title">Sign-up is turned off</h1>
                       <p class="auth-header__subtitle">
-                        The admin of this TierGate install is not accepting new accounts. Ask them
+                        The admin of this TierGates install is not accepting new accounts. Ask them
                         to turn sign-up back on.
                       </p>
                     </div>
@@ -332,7 +332,7 @@ const Register: Component = () => {
             </h1>
             <p class="auth-header__subtitle">
               {searchParams.context === 'login'
-                ? 'TierGate Cloud is $19/month. The self-hosted gateway is free.'
+                ? 'TierGates Cloud is $19/month. The self-hosted gateway is free.'
                 : "Monitor your AI harnesses' costs and usage"}
             </p>
           </div>

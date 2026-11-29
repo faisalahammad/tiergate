@@ -26,12 +26,18 @@ export function VerifyEmailEmail(props: VerifyEmailProps) {
   return (
     <Html>
       <Head />
-      <Preview>Verify your email address to get started with TierGate</Preview>
+      <Preview>Verify your email address to get started with TierGates</Preview>
       <Body style={body}>
         <Container style={container}>
           {/* Logo */}
           <Section style={logoSection}>
-            <Img src={logoUrl} alt="TierGate LLM Gateway" width="174" height="32" style={logoImg} />
+            <Img
+              src={logoUrl}
+              alt="TierGates LLM Gateway"
+              width="174"
+              height="32"
+              style={logoImg}
+            />
           </Section>
 
           {/* Main content */}
@@ -65,9 +71,9 @@ export function VerifyEmailEmail(props: VerifyEmailProps) {
           <Hr style={divider} />
           <Section style={footer}>
             <Text style={footerMuted}>
-              TierGate ·{' '}
-              <Link href="https://github.com/faisalahammad/tiergate" style={footerLink}>
-                github.com/faisalahammad/tiergate
+              TierGates ·{' '}
+              <Link href="https://github.com/faisalahammad/tiergates" style={footerLink}>
+                github.com/faisalahammad/tiergates
               </Link>
             </Text>
           </Section>

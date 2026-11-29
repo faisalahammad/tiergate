@@ -1,6 +1,6 @@
-name: TierGate
+name: TierGates
 description:
-  TierGate is an open-source model router for AI agents and apps. Connect
+  TierGates is an open-source model router for AI agents and apps. Connect
   OpenAI-compatible clients to one endpoint, route requests across your own
   provider API keys, subscriptions, local models, and custom providers, and keep
   usage data in your own infrastructure.
@@ -13,16 +13,16 @@ changeLog:
   - date: 2026-08-06
     description: Persist compressed request recordings in a dedicated app volume
   - date: 2026-07-08
-    description: Initial TierGate template
+    description: Initial TierGates template
 links:
   - label: Website
-    url: https://github.com/faisalahammad/tiergate
+    url: https://github.com/faisalahammad/tiergates
   - label: Documentation
-    url: https://github.com/faisalahammad/tiergate#readme
+    url: https://github.com/faisalahammad/tiergates#readme
   - label: GitHub
-    url: https://github.com/faisalahammad/tiergate
+    url: https://github.com/faisalahammad/tiergates
   - label: Docker Hub
-    url: https://github.com/faisalahammad/tiergate/pkgs/container/tiergate
+    url: https://github.com/faisalahammad/tiergates/pkgs/container/tiergates
 contributors:
   - name: Guillaume Gay
     url: https://github.com/guillaumegay13
@@ -40,7 +40,7 @@ schema:
     appServiceImage:
       type: string
       title: App Service Image
-      default: ghcr.io/faisalahammad/tiergate:1
+      default: ghcr.io/faisalahammad/tiergates:1
     databaseServiceName:
       type: string
       title: Database Service Name
@@ -59,11 +59,11 @@ schema:
 benefits:
   - title: One endpoint for AI agents
     description:
-      TierGate exposes an OpenAI-compatible endpoint that AI agents and apps can
+      TierGates exposes an OpenAI-compatible endpoint that AI agents and apps can
       use while you keep control of provider credentials and routing.
   - title: Self-hosted data path
     description:
-      Run TierGate and PostgreSQL on your own server through Easypanel instead
+      Run TierGates and PostgreSQL on your own server through Easypanel instead
       of sending prompts, responses, and usage data through a hosted proxy.
   - title: Bring your own providers
     description:
@@ -72,19 +72,19 @@ benefits:
 features:
   - title: OpenAI-compatible API
     description:
-      Point compatible clients at TierGate and route requests through your
+      Point compatible clients at TierGates and route requests through your
       configured providers.
   - title: PostgreSQL persistence
     description:
-      The template provisions a PostgreSQL service for TierGate data and stores
+      The template provisions a PostgreSQL service for TierGates data and stores
       provider credentials with a generated encryption key.
   - title: Request recording persistence
     description:
       Compressed request recordings are stored in a dedicated persistent volume
-      mounted by the TierGate app service.
+      mounted by the TierGates app service.
   - title: Usage tracking
     description:
-      Track routed requests, spend, and provider behavior from the TierGate
+      Track routed requests, spend, and provider behavior from the TierGates
       dashboard.
 tags:
   - AI

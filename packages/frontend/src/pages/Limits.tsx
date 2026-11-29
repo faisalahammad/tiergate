@@ -172,7 +172,7 @@ const Limits: Component = () => {
 
   return (
     <div class="container--lg">
-      <Title>{agentDisplayName() ?? agentName()} Limits - TierGate</Title>
+      <Title>{agentDisplayName() ?? agentName()} Limits - TierGates</Title>
       <Meta
         name="description"
         content={`Configure limits and alerts for ${agentDisplayName() ?? agentName()}.`}

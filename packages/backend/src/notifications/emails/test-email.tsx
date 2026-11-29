@@ -27,7 +27,13 @@ export function TestEmail(props: TestEmailProps = {}) {
         <Container style={container}>
           {/* Logo */}
           <Section style={logoSection}>
-            <Img src={logoUrl} alt="TierGate LLM Gateway" width="174" height="32" style={logoImg} />
+            <Img
+              src={logoUrl}
+              alt="TierGates LLM Gateway"
+              width="174"
+              height="32"
+              style={logoImg}
+            />
           </Section>
 
           {/* Main content */}
@@ -38,7 +44,7 @@ export function TestEmail(props: TestEmailProps = {}) {
 
             <Text style={heading}>Email is working</Text>
             <Text style={paragraph}>
-              This is a test email from TierGate. If you're reading this, your email provider
+              This is a test email from TierGates. If you're reading this, your email provider
               configuration is working correctly.
             </Text>
             <Text style={paragraph}>
@@ -49,11 +55,11 @@ export function TestEmail(props: TestEmailProps = {}) {
           {/* Footer */}
           <Hr style={divider} />
           <Section style={footer}>
-            <Text style={footerNote}>This is a one-time test email sent from TierGate.</Text>
+            <Text style={footerNote}>This is a one-time test email sent from TierGates.</Text>
             <Text style={footerMuted}>
-              TierGate ·{' '}
-              <Link href="https://github.com/faisalahammad/tiergate" style={footerLink}>
-                github.com/faisalahammad/tiergate
+              TierGates ·{' '}
+              <Link href="https://github.com/faisalahammad/tiergates" style={footerLink}>
+                github.com/faisalahammad/tiergates
               </Link>
             </Text>
           </Section>

@@ -1,10 +1,10 @@
-# TierGate on Dokploy. Paste this into a Docker Compose service, then set
+# TierGates on Dokploy. Paste this into a Docker Compose service, then set
 # BETTER_AUTH_SECRET, MANIFEST_ENCRYPTION_KEY, POSTGRES_PASSWORD and
 # BETTER_AUTH_URL in the Environment tab. Add the domain in the Domains tab
 # (service: tiergate, port: 2099). Dokploy's Traefik handles HTTPS.
 services:
   tiergate:
-    image: ghcr.io/faisalahammad/tiergate:${MANIFEST_VERSION:-latest}
+    image: ghcr.io/faisalahammad/tiergates:${MANIFEST_VERSION:-latest}
     restart: unless-stopped
     expose:
       - "2099"

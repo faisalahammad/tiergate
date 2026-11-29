@@ -1,4 +1,4 @@
-# Managed by TierGate's installer. Keep local settings in `.env` or
+# Managed by TierGates' installer. Keep local settings in `.env` or
 # `docker-compose.override.yml` so upgrades can replace this file safely.
 # manifest-compose-version: 1
 #
@@ -11,8 +11,8 @@
 # booting. The install script does this automatically.
 #
 # Connecting local LLM servers (Ollama, LM Studio, or any OpenAI-compatible server):
-# Install your server on the host, bind it to 0.0.0.0, and point TierGate
-# at `http://host.docker.internal:<port>/v1`. TierGate auto-allows private
+# Install your server on the host, bind it to 0.0.0.0, and point TierGates
+# at `http://host.docker.internal:<port>/v1`. TierGates auto-allows private
 # and http URLs in the self-hosted version. See DOCKER_README.md for the
 # full flow — no `--profile` flag is needed. Requires Docker Engine 20.10+.
 #
@@ -40,12 +40,12 @@
 # basename. Without this, the project name would be inherited from the
 # directory (commonly `manifest`) and would silently collide with any
 # other Docker project the user happens to have called `manifest` —
-# including older TierGate installs moved to a different path.
+# including older TierGates installs moved to a different path.
 name: mnfst
 
 services:
   manifest:
-    image: ghcr.io/faisalahammad/tiergate:${MANIFEST_VERSION:-latest}
+    image: ghcr.io/faisalahammad/tiergates:${MANIFEST_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "${HOST_BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-${PORT:-2099}}:${PORT:-2099}"
@@ -124,7 +124,7 @@ services:
       - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET:-}
       # Provider OAuth client overrides (optional). Only needed if you have
       # registered your own OAuth app with these providers instead of using
-      # the defaults shipped with TierGate.
+      # the defaults shipped with TierGates.
       - OPENAI_OAUTH_CLIENT_ID=${OPENAI_OAUTH_CLIENT_ID:-}
       - MINIMAX_OAUTH_CLIENT_ID=${MINIMAX_OAUTH_CLIENT_ID:-}
       # Programmatic API access via the X-API-Key header. Optional — the
@@ -170,7 +170,7 @@ services:
       - AGENT_USAGE_DAILY_BATCH_SIZE=${AGENT_USAGE_DAILY_BATCH_SIZE:-}
       - AGENT_USAGE_DAILY_RUN_BUDGET_MS=${AGENT_USAGE_DAILY_RUN_BUDGET_MS:-}
       # Update check (opt-out). Once a day the dashboard asks GitHub for the
-      # latest TierGate release so it can show a "new version available"
+      # latest TierGates release so it can show a "new version available"
       # badge. Set MANIFEST_UPDATE_CHECK_DISABLED=1 on air-gapped installs.
       - MANIFEST_UPDATE_CHECK_DISABLED=${MANIFEST_UPDATE_CHECK_DISABLED:-0}
     depends_on:

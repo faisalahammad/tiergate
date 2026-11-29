@@ -462,7 +462,7 @@ const Routing: Component = () => {
 
   return (
     <div class="container--lg">
-      <Title>{agentDisplayName() ?? agentName()} Routing - TierGate</Title>
+      <Title>{agentDisplayName() ?? agentName()} Routing - TierGates</Title>
       <Meta
         name="description"
         content={`Configure model routing for ${agentDisplayName() ?? agentName()}.`}

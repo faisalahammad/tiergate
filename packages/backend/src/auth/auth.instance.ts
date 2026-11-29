@@ -229,7 +229,7 @@ function buildMcpPlugins() {
       scopes: [...MCP_SCOPES, 'offline_access'],
       resources: mcpResources.map((identifier) => ({
         identifier,
-        name: 'TierGate MCP',
+        name: 'TierGates MCP',
         // Short-lived bearer tokens; the refresh token (offline_access) is
         // how an editor stays connected across a session.
         accessTokenTtl: 15 * 60,

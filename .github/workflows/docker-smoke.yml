@@ -42,14 +42,14 @@ jobs:
 
       - uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
 
-      - name: Build local image as ghcr.io/faisalahammad/tiergate:latest
+      - name: Build local image as ghcr.io/faisalahammad/tiergates:latest
         uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: docker/Dockerfile
           push: false
           load: true
-          tags: ghcr.io/faisalahammad/tiergate:latest
+          tags: ghcr.io/faisalahammad/tiergates:latest
           platforms: linux/amd64
           cache-from: type=gha,scope=smoke-amd64
           cache-to: type=gha,mode=max,scope=smoke-amd64
@@ -87,7 +87,7 @@ jobs:
         run: |
           docker compose config --format json > /tmp/compose.json
           jq -e '
-            .services.manifest.image == "ghcr.io/faisalahammad/tiergate:6" and
+            .services.manifest.image == "ghcr.io/faisalahammad/tiergates:6" and
             .services.manifest.ports[0].host_ip == "0.0.0.0" and
             .services.manifest.ports[0].published == "28080" and
             .services.manifest.environment.REQUEST_RECORDING_RETENTION_DAYS == "42" and
@@ -176,7 +176,7 @@ jobs:
         run: |
           curl -sSf http://127.0.0.1:2099/ -o /tmp/index.html
           test -s /tmp/index.html
-          grep -q '<title>TierGate</title>' /tmp/index.html
+          grep -q '<title>TierGates</title>' /tmp/index.html
 
       - name: Verify public error pages are gated off by default
         run: |
@@ -186,7 +186,7 @@ jobs:
             exit 1
           fi
 
-      - name: Verify recording survives TierGate container recreation
+      - name: Verify recording survives TierGates container recreation
         working-directory: docker
         run: |
           base_url=http://127.0.0.1:2099
@@ -272,7 +272,7 @@ jobs:
             -e RECORDING_PROMPT="$prompt" \
             -v manifest_request_recordings:/recordings:ro \
             --entrypoint /nodejs/bin/node \
-            ghcr.io/faisalahammad/tiergate:latest \
+            ghcr.io/faisalahammad/tiergates:latest \
             -e "const fs=require('fs');const b=fs.readFileSync('/recordings/'+process.env.RECORDING_KEY);if(b.subarray(0,4).toString('ascii')!=='MRE1')process.exit(1);if(b.includes(process.env.RECORDING_PROMPT))process.exit(2)"
 
           docker compose up -d --force-recreate --no-deps manifest
@@ -345,24 +345,24 @@ jobs:
 
       - name: Pull the published baseline image
         run: |
-          baseline=ghcr.io/faisalahammad/tiergate:latest
+          baseline=ghcr.io/faisalahammad/tiergates:latest
           if ! docker pull "$baseline"; then
-            # Until a TierGate image can be pulled, test the other real upgrade
+            # Until a TierGates image can be pulled, test the other real upgrade
             # path: from the upstream release this fork started from.
             baseline=manifestdotbuild/manifest:6.29.4
-            echo "::warning::TierGate image not pullable, upgrading from $baseline instead"
+            echo "::warning::TierGates image not pullable, upgrading from $baseline instead"
             docker pull "$baseline"
           fi
-          docker tag "$baseline" ghcr.io/faisalahammad/tiergate:published-baseline
+          docker tag "$baseline" ghcr.io/faisalahammad/tiergates:published-baseline
 
-      - name: Build the PR image as ghcr.io/faisalahammad/tiergate:pr-candidate
+      - name: Build the PR image as ghcr.io/faisalahammad/tiergates:pr-candidate
         uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: docker/Dockerfile
           push: false
           load: true
-          tags: ghcr.io/faisalahammad/tiergate:pr-candidate
+          tags: ghcr.io/faisalahammad/tiergates:pr-candidate
           platforms: linux/amd64
           cache-from: type=gha,scope=smoke-amd64
           cache-to: type=gha,mode=max,scope=smoke-amd64
@@ -495,14 +495,14 @@ jobs:
 
       - uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
 
-      - name: Build local image as ghcr.io/faisalahammad/tiergate:latest
+      - name: Build local image as ghcr.io/faisalahammad/tiergates:latest
         uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: docker/Dockerfile
           push: false
           load: true
-          tags: ghcr.io/faisalahammad/tiergate:latest
+          tags: ghcr.io/faisalahammad/tiergates:latest
           platforms: linux/amd64
           cache-from: type=gha,scope=smoke-amd64
           cache-to: type=gha,mode=max,scope=smoke-amd64
@@ -617,7 +617,7 @@ jobs:
           docker run --rm --user 65532:65532 \
             -v manifest_request_recordings:/data/request-recordings \
             --entrypoint /nodejs/bin/node \
-            ghcr.io/faisalahammad/tiergate:latest \
+            ghcr.io/faisalahammad/tiergates:latest \
             -e "const fs=require('fs');const p='/data/request-recordings/.write-test';fs.writeFileSync(p,'ok');fs.unlinkSync(p)"
 
           curl -sSf http://127.0.0.1:2099/api/v1/health | grep -q '"status":"healthy"'

@@ -250,7 +250,7 @@ describe('StatusCell merged pill', () => {
     const { container } = renderCell(
       baseRow({
         status: 'error',
-        error_message: '[🦚 TierGate M300] `messages` array is required.',
+        error_message: '[🦚 TierGates M300] `messages` array is required.',
         error_origin: 'request',
         error_class: 'invalid_request',
       }),
@@ -300,7 +300,7 @@ describe('StatusCell merged pill', () => {
     expect(badge.className).not.toContain('status-badge--error');
   });
 
-  it("merges a TierGate limit into one red 'Failed' pill linking to its agent's limits", () => {
+  it("merges a TierGates limit into one red 'Failed' pill linking to its agent's limits", () => {
     const { container } = renderCell(
       baseRow({
         agent_name: 'billing-bot',
@@ -318,7 +318,7 @@ describe('StatusCell merged pill', () => {
     expect(container.querySelectorAll('a').length).toBe(1);
   });
 
-  it('renders a TierGate limit with no agent as the pill without a link', () => {
+  it('renders a TierGates limit with no agent as the pill without a link', () => {
     const { container } = renderCell(
       baseRow({
         agent_name: null,

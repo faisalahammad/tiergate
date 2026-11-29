@@ -1,6 +1,6 @@
-# TierGate CLI
+# TierGates CLI
 
-`mnfst` manages a TierGate gateway from your terminal. Use it to create agents, connect AI providers, configure model routing, and inspect requests. The dashboard calls agents **Harnesses**; CLI commands use `agent`.
+`mnfst` manages a TierGates gateway from your terminal. Use it to create agents, connect AI providers, configure model routing, and inspect requests. The dashboard calls agents **Harnesses**; CLI commands use `agent`.
 
 The npm package is `mnfst-gateway-cli`. The command it installs is `mnfst`. Node.js 20 or later is required.
 
@@ -19,7 +19,7 @@ npx mnfst-gateway-cli --help
 
 ## Quick start
 
-Sign in to your TierGate server with `mnfst login --url https://your-host`, then create an agent and connect a provider:
+Sign in to your TierGates server with `mnfst login --url https://your-host`, then create an agent and connect a provider:
 
 ```bash
 mnfst login
@@ -81,4 +81,4 @@ The CLI records and sends nothing unless you set `MANIFEST_CLI_TELEMETRY_ENDPOIN
 
 ## Documentation
 
-See the [CLI documentation](https://github.com/faisalahammad/tiergate/blob/main/packages/cli/README.md) for more examples and the [GitHub repository](https://github.com/faisalahammad/tiergate) for source and issues.
+See the [CLI documentation](https://github.com/faisalahammad/tiergates/blob/main/packages/cli/README.md) for more examples and the [GitHub repository](https://github.com/faisalahammad/tiergates) for source and issues.

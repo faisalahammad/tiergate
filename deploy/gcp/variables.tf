@@ -1,5 +1,5 @@
 variable "project_id" {
-  description = "Google Cloud project ID to deploy TierGate into."
+  description = "Google Cloud project ID to deploy TierGates into."
   type        = string
 }
 
@@ -21,9 +21,9 @@ variable "service_name" {
 }
 
 variable "image_url" {
-  description = "TierGate container image to deploy."
+  description = "TierGates container image to deploy."
   type        = string
-  default     = "ghcr.io/faisalahammad/tiergate:6"
+  default     = "ghcr.io/faisalahammad/tiergates:6"
 }
 
 variable "database_tier" {

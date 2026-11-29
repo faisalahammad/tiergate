@@ -1,10 +1,10 @@
 output "service_url" {
-  description = "TierGate Cloud Run URL."
+  description = "TierGates Cloud Run URL."
   value       = google_cloud_run_v2_service.manifest.uri
 }
 
 output "health_check_url" {
-  description = "TierGate health check URL."
+  description = "TierGates health check URL."
   value       = "${google_cloud_run_v2_service.manifest.uri}/api/v1/health"
 }
 

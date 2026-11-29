@@ -1,6 +1,6 @@
 # Easypanel Template
 
-This directory contains the TierGate template files intended for the upstream
+This directory contains the TierGates template files intended for the upstream
 [`easypanel-io/templates`](https://github.com/easypanel-io/templates)
 repository.
 
@@ -13,8 +13,8 @@ templates/manifest/meta.yaml
 
 The template provisions:
 
-- TierGate app service from `ghcr.io/faisalahammad/tiergate:1`.
+- TierGates app service from `ghcr.io/faisalahammad/tiergates:1`.
 - PostgreSQL 16 service.
 - Persistent app volume for compressed request recordings.
-- Generated database password, Better Auth secret, and TierGate encryption key.
+- Generated database password, Better Auth secret, and TierGates encryption key.
 - HTTPS domain proxy on port `2099`.

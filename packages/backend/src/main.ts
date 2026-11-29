@@ -44,7 +44,7 @@ export async function bootstrap() {
 
   const app = await NestFactory.create(AppModule, {
     bodyParser: false,
-    logger: new ConsoleLogger({ prefix: 'TierGate' }),
+    logger: new ConsoleLogger({ prefix: 'TierGates' }),
   });
   app.enableShutdownHooks();
   app.useGlobalFilters(new SpaFallbackFilter(process.env['BETTER_AUTH_URL']));

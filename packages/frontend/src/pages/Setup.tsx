@@ -60,11 +60,11 @@ const Setup: Component = () => {
 
   return (
     <>
-      <Title>Set up TierGate</Title>
-      <Meta name="description" content="Create the admin account for your TierGate instance." />
+      <Title>Set up TierGates</Title>
+      <Meta name="description" content="Create the admin account for your TierGates instance." />
       <Show when={!checking()} fallback={<div class="auth-header__subtitle">Loading...</div>}>
         <div class="auth-header">
-          <h1 class="auth-header__title">Welcome to TierGate</h1>
+          <h1 class="auth-header__title">Welcome to TierGates</h1>
           <p class="auth-header__subtitle">Create the admin account for your instance</p>
         </div>
         <form class="auth-form" onSubmit={handleSubmit}>

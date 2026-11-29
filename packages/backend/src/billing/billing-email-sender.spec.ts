@@ -44,10 +44,11 @@ describe('billing-email-sender', () => {
     it('capitalizes "pro"', () => expect(formatPlanName('pro')).toBe('Pro'));
     it('capitalizes "Pro"', () => expect(formatPlanName('Pro')).toBe('Pro'));
     it('capitalizes "free"', () => expect(formatPlanName('free')).toBe('Free'));
-    it('returns TierGate for null', () => expect(formatPlanName(null)).toBe('TierGate'));
-    it('returns TierGate for undefined', () => expect(formatPlanName(undefined)).toBe('TierGate'));
-    it('returns TierGate for empty string', () => expect(formatPlanName('')).toBe('TierGate'));
-    it('returns TierGate for whitespace', () => expect(formatPlanName('  ')).toBe('TierGate'));
+    it('returns TierGates for null', () => expect(formatPlanName(null)).toBe('TierGates'));
+    it('returns TierGates for undefined', () =>
+      expect(formatPlanName(undefined)).toBe('TierGates'));
+    it('returns TierGates for empty string', () => expect(formatPlanName('')).toBe('TierGates'));
+    it('returns TierGates for whitespace', () => expect(formatPlanName('  ')).toBe('TierGates'));
     it('capitalizes first letter of unknown plans', () =>
       expect(formatPlanName('starter')).toBe('Starter'));
   });
@@ -68,11 +69,11 @@ describe('billing-email-sender', () => {
     });
 
     it('falls back to the default address', () => {
-      expect(getBillingEmailFrom()).toBe('noreply@tiergate.local');
+      expect(getBillingEmailFrom()).toBe('noreply@tiergates.local');
     });
 
     it('falls back when explicit is null', () => {
-      expect(getBillingEmailFrom(null)).toBe('noreply@tiergate.local');
+      expect(getBillingEmailFrom(null)).toBe('noreply@tiergates.local');
     });
   });
 
@@ -102,19 +103,19 @@ describe('billing-email-sender', () => {
   describe('subscriptionEmailSubject', () => {
     it('returns a plan_changed subject', () => {
       expect(subscriptionEmailSubject('plan_changed', 'Pro')).toBe(
-        'Your TierGate plan changed to Pro',
+        'Your TierGates plan changed to Pro',
       );
     });
 
     it('returns a cancellation_confirmed subject', () => {
       expect(subscriptionEmailSubject('cancellation_confirmed', 'Pro')).toBe(
-        'Your TierGate Pro cancellation is scheduled',
+        'Your TierGates Pro cancellation is scheduled',
       );
     });
 
     it('returns a subscription_confirmed subject', () => {
       expect(subscriptionEmailSubject('subscription_confirmed', 'Pro')).toBe(
-        'Your TierGate Pro plan is active',
+        'Your TierGates Pro plan is active',
       );
     });
   });
@@ -122,13 +123,13 @@ describe('billing-email-sender', () => {
   describe('usageEmailSubject', () => {
     it('returns the limit-reached subject', () => {
       expect(usageEmailSubject('requests_limit_reached')).toBe(
-        'Your TierGate monthly request limit has been reached',
+        'Your TierGates monthly request limit has been reached',
       );
     });
 
     it('returns the warning subject', () => {
       expect(usageEmailSubject('requests_warning')).toBe(
-        'Your TierGate workspace has used 80% of monthly requests',
+        'Your TierGates workspace has used 80% of monthly requests',
       );
     });
   });
@@ -150,10 +151,10 @@ describe('billing-email-sender', () => {
       expect(SubscriptionPlanEmail).toHaveBeenCalledWith(props);
       expect(sendEmail).toHaveBeenCalledWith({
         to: 'ada@example.com',
-        subject: 'Your TierGate Pro plan is active',
+        subject: 'Your TierGates Pro plan is active',
         html: '<html>rendered</html>',
         text: 'plain text',
-        from: 'TierGate <noreply@tiergate.local>',
+        from: 'TierGates <noreply@tiergates.local>',
       });
     });
 
@@ -171,7 +172,7 @@ describe('billing-email-sender', () => {
 
       expect(sendEmail).toHaveBeenCalledWith(
         expect.objectContaining({
-          from: 'TierGate <custom@manifest.build>',
+          from: 'TierGates <custom@manifest.build>',
         }),
       );
     });
@@ -193,10 +194,10 @@ describe('billing-email-sender', () => {
       expect(PlanUsageEmail).toHaveBeenCalledWith(props);
       expect(sendEmail).toHaveBeenCalledWith({
         to: 'ada@example.com',
-        subject: 'Your TierGate monthly request limit has been reached',
+        subject: 'Your TierGates monthly request limit has been reached',
         html: '<html>rendered</html>',
         text: 'plain text',
-        from: 'TierGate <noreply@tiergate.local>',
+        from: 'TierGates <noreply@tiergates.local>',
       });
     });
 
@@ -213,8 +214,8 @@ describe('billing-email-sender', () => {
 
       expect(sendEmail).toHaveBeenCalledWith(
         expect.objectContaining({
-          from: 'TierGate <custom@manifest.build>',
-          subject: 'Your TierGate workspace has used 80% of monthly requests',
+          from: 'TierGates <custom@manifest.build>',
+          subject: 'Your TierGates workspace has used 80% of monthly requests',
         }),
       );
     });

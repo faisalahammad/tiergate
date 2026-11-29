@@ -42,14 +42,14 @@ describe('Help', () => {
     const links = screen.getAllByRole('link');
     const contactLink = links.find((l) => l.textContent?.includes('Contact'));
     expect(contactLink?.getAttribute('href')).toBe(
-      'https://github.com/faisalahammad/tiergate/issues',
+      'https://github.com/faisalahammad/tiergates/issues',
     );
   });
 
   it('renders Title metadata', () => {
     const { container } = render(() => <Help />);
     const title = container.querySelector('title');
-    expect(title?.textContent).toContain('Help & Support - TierGate');
+    expect(title?.textContent).toContain('Help & Support - TierGates');
   });
 
   it('renders breadcrumb prompt text', () => {

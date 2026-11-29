@@ -8,9 +8,9 @@ import { readManifestVersion, UNKNOWN_VERSION } from '../telemetry/telemetry.con
  * the newest and count how far behind an install is (capped at 100).
  */
 export const RELEASES_PAGE_SIZE = 100;
-export const RELEASES_URL = `https://api.github.com/repos/faisalahammad/tiergate/releases?per_page=${RELEASES_PAGE_SIZE}`;
+export const RELEASES_URL = `https://api.github.com/repos/faisalahammad/tiergates/releases?per_page=${RELEASES_PAGE_SIZE}`;
 export const UPGRADE_DOCS_URL =
-  'https://github.com/faisalahammad/tiergate/blob/main/docs/self-hosting.md#upgrade';
+  'https://github.com/faisalahammad/tiergates/blob/main/docs/self-hosting.md#upgrade';
 export const UPGRADE_COMMAND = 'docker compose pull && docker compose up -d';
 
 export interface VersionCheckConfig {
@@ -36,7 +36,7 @@ export function buildVersionCheckConfig(env: NodeJS.ProcessEnv = process.env): V
 }
 
 const STRICT_SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
-const RELEASE_TAG = /^tiergate@(\d+\.\d+\.\d+)$/;
+const RELEASE_TAG = /^tiergates@(\d+\.\d+\.\d+)$/;
 
 /**
  * Numeric three-part compare. Changesets only ever emits strict `X.Y.Z`, so
@@ -53,7 +53,7 @@ export function compareVersions(a: string, b: string): number | null {
   return 0;
 }
 
-/** `tiergate@1.0.0` → `1.0.0`; anything else → null. */
+/** `tiergates@1.0.0` → `1.0.0`; anything else → null. */
 export function parseReleaseTag(tag: unknown): string | null {
   if (typeof tag !== 'string') return null;
   const match = RELEASE_TAG.exec(tag);
@@ -99,5 +99,5 @@ export function changelogUrlFor(version: string): string {
 }
 
 export function githubReleaseUrlFor(version: string): string {
-  return `https://github.com/faisalahammad/tiergate/releases/tag/${encodeURIComponent(`tiergate@${version}`)}`;
+  return `https://github.com/faisalahammad/tiergates/releases/tag/${encodeURIComponent(`tiergates@${version}`)}`;
 }

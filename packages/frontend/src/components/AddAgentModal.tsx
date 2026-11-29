@@ -259,7 +259,7 @@ const AddAgentModal: Component<{ open: boolean; onClose: () => void }> = (props)
                       {selfHosted.state === 'ready' &&
                         (selfHosted()
                           ? 'Logs stay in your own database.'
-                          : 'Logs are stored in your TierGate workspace.')}
+                          : 'Logs are stored in your TierGates workspace.')}
                     </div>
                   </div>
                   <div class="model-params__row-control">

@@ -46,22 +46,22 @@ const SetupStepAddProvider: Component<Props> = (props) => {
     <div>
       <h3 class="setup-step__heading">
         {props.platform === 'hermes'
-          ? 'Connect your Hermes harness to TierGate'
+          ? 'Connect your Hermes harness to TierGates'
           : props.platform === 'openclaw'
-            ? 'Connect your OpenClaw harness to TierGate'
+            ? 'Connect your OpenClaw harness to TierGates'
             : props.platform === 'nanobot'
-              ? 'Connect your Nanobot harness to TierGate'
+              ? 'Connect your Nanobot harness to TierGates'
               : props.platform === 'craft'
-                ? 'Connect your Craft harness to TierGate'
+                ? 'Connect your Craft harness to TierGates'
                 : props.platform === 'n8n'
-                  ? 'Connect n8n to TierGate'
+                  ? 'Connect n8n to TierGates'
                   : props.platform === 'claude-code'
-                    ? 'Connect Claude Code to TierGate'
+                    ? 'Connect Claude Code to TierGates'
                     : props.platform === 'opencode'
-                      ? 'Connect OpenCode to TierGate'
+                      ? 'Connect OpenCode to TierGates'
                       : props.platform === 'codex'
-                        ? 'Connect Codex to TierGate'
-                        : 'Connect your harness to TierGate'}
+                        ? 'Connect Codex to TierGates'
+                        : 'Connect your harness to TierGates'}
       </h3>
 
       {/* Platform-filtered mode: show only relevant content */}
@@ -111,7 +111,7 @@ const SetupStepAddProvider: Component<Props> = (props) => {
       {/* Default / "other": show full tabbed UI */}
       <Show when={!isFiltered()}>
         <p class="setup-step__desc">
-          Point your harness at the TierGate endpoint using the model{' '}
+          Point your harness at the TierGates endpoint using the model{' '}
           <code class="setup-model-hint__code">auto</code>
         </p>
 

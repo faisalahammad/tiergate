@@ -65,12 +65,12 @@ const InstanceSettings: Component = () => {
 
   return (
     <div class="container--sm">
-      <Title>Instance settings - TierGate</Title>
+      <Title>Instance settings - TierGates</Title>
       <div class="page-header">
         <div>
           <h1 class="page-header__title">Instance settings</h1>
           <p class="page-header__subtitle">
-            Settings for this whole TierGate install. Only the super admin can see this page.
+            Settings for this whole TierGates install. Only the super admin can see this page.
           </p>
         </div>
       </div>
@@ -79,8 +79,8 @@ const InstanceSettings: Component = () => {
         <div class="panel">
           <div class="panel__title">Not available</div>
           <p class="integration-panel__desc" style="margin-bottom: 0;">
-            Only the super admin of a self-hosted TierGate install can manage instance settings. The
-            super admin is the first person who signed up.
+            Only the super admin of a self-hosted TierGates install can manage instance settings.
+            The super admin is the first person who signed up.
           </p>
         </div>
       </Show>

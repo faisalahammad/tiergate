@@ -72,7 +72,7 @@ const UNLINKED_ATTEMPT_PLAN: PurgePlan = {
 };
 
 /**
- * Deletes TierGate Requests and their Provider Attempts older than the window
+ * Deletes TierGates Requests and their Provider Attempts older than the window
  * the super admin picked on the Instance settings page. Self-hosted only: the
  * setting does not exist on Cloud, and nothing is deleted while it is unset.
  *

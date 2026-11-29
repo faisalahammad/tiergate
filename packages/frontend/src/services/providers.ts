@@ -300,7 +300,7 @@ const PROVIDER_UI: Record<string, ProviderUIOverlay> = {
   },
   'gemini-free': {
     initial: 'GF',
-    subtitle: 'Free Gemini models via TierGate',
+    subtitle: 'Free Gemini models via TierGates',
     models: [],
   },
   kiro: {

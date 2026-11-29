@@ -15,7 +15,7 @@ export class BillingEmailService {
   constructor(private readonly configService: ConfigService) {
     this.fromEmail =
       this.configService.get<string>('app.emailFrom') ||
-      this.configService.get<string>('app.notificationFromEmail', 'noreply@tiergate.local');
+      this.configService.get<string>('app.notificationFromEmail', 'noreply@tiergates.local');
   }
 
   getAppUrl(): string {

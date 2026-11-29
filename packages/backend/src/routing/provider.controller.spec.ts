@@ -545,7 +545,7 @@ describe('ProviderController', () => {
           provider: 'ollama',
           authType: 'local',
         }),
-      ).rejects.toThrow('Built-in local providers are only available in self-hosted TierGate');
+      ).rejects.toThrow('Built-in local providers are only available in self-hosted TierGates');
 
       expect(mockOllamaSync.sync).not.toHaveBeenCalled();
       expect(mockProviderService.upsertProvider).not.toHaveBeenCalled();

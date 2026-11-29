@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="packages/frontend/public/logotype-dark.svg">
-    <img src="packages/frontend/public/logotype-white.svg" alt="TierGate" height="53" title="TierGate"/>
+    <img src="packages/frontend/public/logotype-white.svg" alt="TierGates" height="53" title="TierGates"/>
   </picture>
 </p>
 
 <h3 align="center">One OpenAI-compatible endpoint.<br>Every request goes to the cheapest model that can handle it.</h3>
 
 <p align="center">
-  <a href="https://github.com/faisalahammad/tiergate/actions/workflows/ci.yml"><img src="https://github.com/faisalahammad/tiergate/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/faisalahammad/tiergates/actions/workflows/ci.yml"><img src="https://github.com/faisalahammad/tiergates/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="docs/self-hosting.md"><img src="https://img.shields.io/badge/self--hosted-Docker-2496ED?logo=docker&logoColor=white" alt="Self-hosted with Docker"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="Pull requests welcome"></a>
@@ -19,18 +19,18 @@
   <a href="#whats-new"><b>What's new</b></a> ·
   <a href="#providers"><b>Providers</b></a> ·
   <a href="docs/self-hosting.md"><b>Self-hosting guide</b></a> ·
-  <a href="https://faisalahammad.github.io/tiergate/"><b>Setup site</b></a>
+  <a href="https://tiergates.com/"><b>Setup site</b></a>
 </p>
 
 ---
 
-## What is TierGate?
+## What is TierGates?
 
-TierGate is an open-source, self-hosted LLM gateway for AI agents and apps. You connect your API keys, subscriptions and local models once. Your agent sends `"model": "auto"` to one endpoint, and TierGate picks the model.
+TierGates is an open-source, self-hosted LLM gateway for AI agents and apps. You connect your API keys, subscriptions and local models once. Your agent sends `"model": "auto"` to one endpoint, and TierGates picks the model.
 
 ```mermaid
 flowchart LR
-    A["Your agent or app<br/>model: auto"] --> B{"TierGate<br/>picks a route"}
+    A["Your agent or app<br/>model: auto"] --> B{"TierGates<br/>picks a route"}
     B --> C["Custom (header) tier"]
     B --> D["Task-specific tier"]
     B --> E["Complexity or default tier"]
@@ -60,7 +60,7 @@ flowchart LR
 - 📊 **Cost tracking, notifications and limits** per agent
 - 🧰 **Three ways to manage it:** dashboard, `mnfst` [CLI](packages/cli/README.md) and [remote MCP server](docs/self-hosting.md#13-mcp-server)
 
-TierGate is a fork of [Manifest LLM Gateway](https://github.com/mnfst/llm-gateway), maintained on its own. It keeps complexity and task-specific routing turned on for every agent, while upstream is retiring them.
+TierGates is a fork of [Manifest LLM Gateway](https://github.com/mnfst/llm-gateway), maintained on its own. It keeps complexity and task-specific routing turned on for every agent, while upstream is retiring them.
 
 ## Quick start
 
@@ -70,24 +70,24 @@ No coding needed. You only need Docker, and the installer does the rest.
 2. **Paste this command into a terminal and press Enter.** When it asks `Proceed? [y/N]`, type `y`.
 
    ```bash
-   bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergate/main/docker/install.sh)
+   bash <(curl -sSL https://raw.githubusercontent.com/faisalahammad/tiergates/main/docker/install.sh)
    ```
 
-3. **Wait a couple of minutes.** The first run downloads TierGate and its database. This is normal.
+3. **Wait a couple of minutes.** The first run downloads TierGates and its database. This is normal.
 4. **Open [http://localhost:2099](http://localhost:2099)** and create your account. The first account becomes the admin.
 
 Files are kept in `~/manifest`. For upgrades and backups, see the [self-hosting guide](docs/self-hosting.md).
 
-TierGate ships as a multi-arch (amd64 and arm64) Docker image: `ghcr.io/faisalahammad/tiergate`.
+TierGates ships as a multi-arch (amd64 and arm64) Docker image: `ghcr.io/faisalahammad/tiergates`.
 
 ### Deploy to a cloud host
 
-No server of your own? These buttons set up TierGate on a hosting company. Each one needs an account there, and it may cost money.
+No server of your own? These buttons set up TierGates on a hosting company. Each one needs an account there, and it may cost money.
 
 <p>
-  <a href="https://render.com/deploy?repo=https://github.com/faisalahammad/tiergate"><img src="https://img.shields.io/badge/Deploy%20on-Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Deploy on Render"></a>
-  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/faisalahammad/tiergate/tree/main"><img src="https://img.shields.io/badge/Deploy%20on-DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white" alt="Deploy on DigitalOcean"></a>
-  <a href="https://www.heroku.com/deploy?template=https://github.com/faisalahammad/tiergate"><img src="https://img.shields.io/badge/Deploy%20on-Heroku-430098?style=for-the-badge" alt="Deploy on Heroku"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/faisalahammad/tiergates"><img src="https://img.shields.io/badge/Deploy%20on-Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Deploy on Render"></a>
+  <a href="https://cloud.digitalocean.com/apps/new?repo=https://github.com/faisalahammad/tiergates/tree/main"><img src="https://img.shields.io/badge/Deploy%20on-DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white" alt="Deploy on DigitalOcean"></a>
+  <a href="https://www.heroku.com/deploy?template=https://github.com/faisalahammad/tiergates"><img src="https://img.shields.io/badge/Deploy%20on-Heroku-430098?style=for-the-badge" alt="Deploy on Heroku"></a>
 </p>
 
 | Host         | Before you click                                                                                                                                |
@@ -101,14 +101,14 @@ Create your account as soon as the app is live. The first account becomes the ad
 | Guide                                                                        | Use it for                                        |
 | ---------------------------------------------------------------------------- | ------------------------------------------------- |
 | [Self-hosting guide](docs/self-hosting.md)                                   | VPS or your own machine, HTTPS, backups, upgrades |
-| [Setup site](https://faisalahammad.github.io/tiergate/)                      | Docker, VPS, Dokploy and Coolify on one page      |
+| [Setup site](https://tiergates.com/)                                         | Docker, VPS, Dokploy and Coolify on one page      |
 | [Build the image yourself](docs/self-hosting.md#10-build-the-image-yourself) | Run your own build from source                    |
 | [Docker reference](docker/DOCKER_README.md)                                  | Image settings and environment variables          |
-| [Move from Manifest](docs/self-hosting.md#8-move-from-manifest-to-tiergate)  | Keep your users, keys and history                 |
+| [Move from Manifest](docs/self-hosting.md#8-move-from-manifest-to-tiergates) | Keep your users, keys and history                 |
 
 ## Providers
 
-TierGate connects to **300+ models through 36 built-in provider connections** plus any custom OpenAI/Anthropic-compatible endpoint. Bring your own API key, reuse one of **18 subscription flows**, or run models locally. Everything is routed through the same OpenAI-compatible endpoint.
+TierGates connects to **300+ models through 36 built-in provider connections** plus any custom OpenAI/Anthropic-compatible endpoint. Bring your own API key, reuse one of **18 subscription flows**, or run models locally. Everything is routed through the same OpenAI-compatible endpoint.
 
 Provider catalogs are discovered dynamically when credentials are connected. The model names below are examples, not full catalogs.
 
@@ -165,4 +165,4 @@ Found a security problem? Please report it privately as described in [SECURITY.m
 
 ## License
 
-[MIT](LICENSE). TierGate is based on Manifest LLM Gateway, which is also MIT licensed. The original copyright notice is kept in [LICENSE](LICENSE).
+[MIT](LICENSE). TierGates is based on Manifest LLM Gateway, which is also MIT licensed. The original copyright notice is kept in [LICENSE](LICENSE).

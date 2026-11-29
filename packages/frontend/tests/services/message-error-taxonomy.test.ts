@@ -33,7 +33,7 @@ describe('isPlanRequestLimitMessage', () => {
     ).toBe(false);
   });
 
-  it('does not treat provider billing errors as TierGate plan quota', () => {
+  it('does not treat provider billing errors as TierGates plan quota', () => {
     expect(
       isPlanRequestLimitMessage({
         error_origin: 'provider',

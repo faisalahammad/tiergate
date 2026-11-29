@@ -31,6 +31,6 @@ describe('AuthLayout', () => {
     ));
     const link = container.querySelector('.auth-logo__link') as HTMLAnchorElement;
     expect(link).toBeDefined();
-    expect(link.getAttribute('href')).toBe('https://github.com/faisalahammad/tiergate');
+    expect(link.getAttribute('href')).toBe('https://github.com/faisalahammad/tiergates');
   });
 });

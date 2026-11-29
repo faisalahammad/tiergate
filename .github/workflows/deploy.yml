@@ -25,7 +25,7 @@ env:
 
 jobs:
   deploy:
-    # Manifest Cloud only. Forks such as TierGate have no access to this GCP project.
+    # Manifest Cloud only. Forks such as TierGates have no access to this GCP project.
     if: github.repository_owner == 'mnfst'
     runs-on: ubuntu-latest
     steps:

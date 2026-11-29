@@ -317,7 +317,7 @@ describe('AddAgentModal', () => {
     renderOpen();
     expect(screen.getByText('Enable logs')).toBeTruthy();
     await vi.waitFor(() =>
-      expect(document.body.textContent).toContain('Logs are stored in your TierGate workspace.'),
+      expect(document.body.textContent).toContain('Logs are stored in your TierGates workspace.'),
     );
   });
 

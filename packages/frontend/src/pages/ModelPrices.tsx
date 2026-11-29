@@ -182,7 +182,7 @@ const ModelPrices: Component = () => {
 
   return (
     <div class="container--full">
-      <Title>Model Prices - TierGate</Title>
+      <Title>Model Prices - TierGates</Title>
       <Meta
         name="description"
         content="Compare per-token pricing across all major LLM providers."
