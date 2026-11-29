@@ -7,7 +7,3 @@ export function requestQuotaResetAtMs(): number {
   const parsed = Date.parse(raw);
   return Number.isFinite(parsed) ? parsed : Date.parse(DEFAULT_REQUEST_QUOTA_RESET_AT);
 }
-
-export function requestQuotaWindowStartMs(monthStartMs: number): number {
-  return Math.max(monthStartMs, requestQuotaResetAtMs());
-}

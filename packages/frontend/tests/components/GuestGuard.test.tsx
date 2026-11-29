@@ -80,22 +80,6 @@ describe('GuestGuard', () => {
     });
   });
 
-  it('redirects authenticated pro-intent guests to upgrade', async () => {
-    mockSessionData = {
-      data: { user: { id: 'u1', name: 'Test' } },
-      isPending: false,
-    };
-    mockSearchParams = { plan: 'pro' };
-    render(() => (
-      <GuestGuard>
-        <span>Guest content</span>
-      </GuestGuard>
-    ));
-    await vi.waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/upgrade', { replace: true });
-    });
-  });
-
   it('redirects authenticated guests to a safe return path first', async () => {
     mockSessionData = {
       data: { user: { id: 'u1', name: 'Test' } },

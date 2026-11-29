@@ -1,7 +1,6 @@
 import { A, useLocation } from '@solidjs/router';
 import { Show, createSignal, createResource, type Component } from 'solid-js';
 import { getAdminStatus } from '../services/api/admin.js';
-import { getBillingStatus } from '../services/api/billing.js';
 import { checkIsSelfHosted, checkMcpEnabled } from '../services/setup-status.js';
 import AddAgentModal from './AddAgentModal.jsx';
 
@@ -41,19 +40,6 @@ const Sidebar: Component<SidebarProps> = (props) => {
       return { isSuperAdmin: false };
     }
   });
-  const [billing] = createResource(async () => {
-    try {
-      return await getBillingStatus();
-    } catch {
-      return null;
-    }
-  });
-  const showUpgrade = () => billing()?.enabled && billing()?.plan === 'free';
-  // A tenant without a subscription has a limit of 0 since the Cloud Free plan
-  // ended: there is no allowance to meter, only the upgrade link stays.
-  const hasAllowance = () => (billing()?.requests.limit ?? 0) > 0;
-  const requestLimitLabel = () => (billing()?.requests.limit ?? 0).toLocaleString('en-US');
-
   const handleNav = () => {
     props.onNavigate?.();
     window.dispatchEvent(new CustomEvent('sidebar-navigate'));
@@ -193,68 +179,6 @@ const Sidebar: Component<SidebarProps> = (props) => {
       </Show>
 
       <div class="sidebar__spacer" />
-
-      <Show when={!selfHosted() && showUpgrade()}>
-        <Show when={hasAllowance()}>
-          <div class="sidebar-usage">
-            <span class="sidebar-usage__title">
-              {new Date().toLocaleDateString('en-US', { month: 'long' })} usage
-            </span>
-            <span
-              class="sidebar-usage__count"
-              classList={{
-                'sidebar-usage__count--danger':
-                  (billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1) >= 0.8,
-              }}
-            >
-              {billing()!.requests.used != null
-                ? billing()!.requests.used!.toLocaleString('en-US')
-                : '0'}
-              {' / '}
-              {billing()!.requests.limit != null
-                ? billing()!.requests.limit!.toLocaleString('en-US')
-                : '0'}
-              {' requests'}
-            </span>
-            <div class="sidebar-usage__bar">
-              <div
-                class="sidebar-usage__fill"
-                classList={{
-                  'sidebar-usage__fill--warning':
-                    (billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1) >= 0.5 &&
-                    (billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1) < 0.8,
-                  'sidebar-usage__fill--danger':
-                    (billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1) >= 0.8,
-                }}
-                style={{
-                  width: `${Math.min(100, ((billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1)) * 100)}%`,
-                }}
-              />
-            </div>
-            <Show when={(billing()!.requests.used ?? 0) / (billing()!.requests.limit ?? 1) >= 0.8}>
-              <p class="sidebar-usage__alert">
-                {(billing()!.requests.used ?? 0) >= (billing()!.requests.limit ?? 1)
-                  ? "You've reached your monthly limit. Requests are being blocked."
-                  : `You're limited to ${requestLimitLabel()} requests this month. Upgrade for unlimited.`}
-              </p>
-            </Show>
-          </div>
-        </Show>
-        <A href="/upgrade" class="sidebar-upgrade" onClick={handleNav}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2m0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8" />
-            <path d="m8 12 1.41 1.41L11 11.83V17h2v-5.17l1.59 1.59L16 12l-4-4z" />
-          </svg>
-          Upgrade plan
-        </A>
-      </Show>
 
       {/* Create-harness modal, opened by the + button next to the Harnesses nav link */}
       <AddAgentModal open={addModalOpen()} onClose={() => setAddModalOpen(false)} />

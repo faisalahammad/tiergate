@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@solidjs/testing-library';
 
 const mockNavigate = vi.fn();
-const mockGetBillingPlan = vi.fn().mockResolvedValue({ enabled: false, plan: 'free' });
 let mockLocation = { pathname: '/', search: '' };
 let mockSessionData: any = {
   data: { user: { id: 'u1', name: 'Test' } },
@@ -20,19 +19,12 @@ vi.mock('../../src/services/auth-client.js', () => ({
   },
 }));
 
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingPlan: (...args: unknown[]) => mockGetBillingPlan(...args),
-}));
-
 import AuthGuard from '../../src/components/AuthGuard';
-import { resetPlanStore } from '../../src/services/plan-store';
 
 describe('AuthGuard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
-    resetPlanStore();
-    mockGetBillingPlan.mockResolvedValue({ enabled: false, plan: 'free' });
     mockSessionData = {
       data: { user: { id: 'u1', name: 'Test' } },
       isPending: false,
@@ -58,45 +50,6 @@ describe('AuthGuard', () => {
       </AuthGuard>
     ));
     expect(await screen.findByText('Protected content')).toBeDefined();
-  });
-
-  it('never sends a signed-in user to a plan screen after onboarding', async () => {
-    localStorage.setItem('manifest_onboarding_done_u1', '1');
-    mockGetBillingPlan.mockResolvedValue({ enabled: true, plan: 'free' });
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    expect(await screen.findByText('Protected content')).toBeDefined();
-    // The plan store still resolves at bootstrap because range locks read it.
-    expect(mockGetBillingPlan).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('fails open when the plan cannot be loaded', async () => {
-    mockGetBillingPlan.mockRejectedValue(new Error('network'));
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-
-    expect(await screen.findByText('Protected content')).toBeDefined();
-  });
-
-  it('starts resolving the plan while the session is still pending', async () => {
-    // The plan lookup only needs the cookie jar, not the resolved session, so
-    // it must not wait behind the session probe: in production that probe is
-    // ~0.5 s and the plan another 0.3–0.9 s, paid serially before any page.
-    mockSessionData = { data: null, isPending: true };
-    render(() => (
-      <AuthGuard>
-        <span>Protected content</span>
-      </AuthGuard>
-    ));
-    await vi.waitFor(() => expect(mockGetBillingPlan).toHaveBeenCalledTimes(1));
   });
 
   it('shows loading state when session is pending', () => {
@@ -133,14 +86,14 @@ describe('AuthGuard', () => {
 
   it('preserves the protected path and query when redirecting to login', async () => {
     mockSessionData = { data: null, isPending: false };
-    mockLocation = { pathname: '/upgrade', search: '?reason=requests' };
+    mockLocation = { pathname: '/messages', search: '?status=failed' };
     render(() => (
       <AuthGuard>
         <span>Protected content</span>
       </AuthGuard>
     ));
     await vi.waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/login?redirect=%2Fupgrade%3Freason%3Drequests', {
+      expect(mockNavigate).toHaveBeenCalledWith('/login?redirect=%2Fmessages%3Fstatus%3Dfailed', {
         replace: true,
       });
     });

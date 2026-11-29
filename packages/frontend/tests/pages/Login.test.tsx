@@ -240,7 +240,7 @@ describe('Login', () => {
     });
   });
 
-  it('redirects to upgrade after successful pro-intent login', async () => {
+  it('uses a safe redirect after successful login', async () => {
     const locationSpy = vi.spyOn(window, 'location', 'get').mockReturnValue({
       ...window.location,
       href: '',
@@ -248,7 +248,7 @@ describe('Login', () => {
     const hrefSetter = vi.fn();
     Object.defineProperty(window.location, 'href', { set: hrefSetter, configurable: true });
 
-    mockSearchParams = { plan: 'pro' };
+    mockSearchParams = { redirect: '/messages?status=failed' };
     mockSignInEmail.mockResolvedValue({ error: null });
     const { container } = render(() => <Login />);
     fireEvent.input(container.querySelector('input[type="email"]')!, {
@@ -259,32 +259,7 @@ describe('Login', () => {
     });
     fireEvent.submit(container.querySelector('form')!);
     await vi.waitFor(() => {
-      expect(hrefSetter).toHaveBeenCalledWith('/upgrade');
-    });
-
-    locationSpy.mockRestore();
-  });
-
-  it('uses a safe redirect before pro intent after successful login', async () => {
-    const locationSpy = vi.spyOn(window, 'location', 'get').mockReturnValue({
-      ...window.location,
-      href: '',
-    });
-    const hrefSetter = vi.fn();
-    Object.defineProperty(window.location, 'href', { set: hrefSetter, configurable: true });
-
-    mockSearchParams = { redirect: '/upgrade?reason=requests', plan: 'pro' };
-    mockSignInEmail.mockResolvedValue({ error: null });
-    const { container } = render(() => <Login />);
-    fireEvent.input(container.querySelector('input[type="email"]')!, {
-      target: { value: 't@t.com' },
-    });
-    fireEvent.input(container.querySelector('input[type="password"]')!, {
-      target: { value: 'password123' },
-    });
-    fireEvent.submit(container.querySelector('form')!);
-    await vi.waitFor(() => {
-      expect(hrefSetter).toHaveBeenCalledWith('/upgrade?reason=requests');
+      expect(hrefSetter).toHaveBeenCalledWith('/messages?status=failed');
     });
 
     locationSpy.mockRestore();
@@ -312,35 +287,6 @@ describe('Login', () => {
       expect(hrefSetter).toHaveBeenCalledWith(`/api/auth/oauth2/authorize${mockLocationSearch}`);
     });
     locationSpy.mockRestore();
-  });
-
-  it('resends unverified pro logins with an upgrade callback', async () => {
-    mockSearchParams = { plan: 'pro' };
-    mockSignInEmail.mockResolvedValue({
-      error: { message: 'Email is not verified', code: 'EMAIL_NOT_VERIFIED' },
-    });
-    mockSendVerificationEmail.mockResolvedValue({ error: null });
-    const { container } = render(() => <Login />);
-    fireEvent.input(container.querySelector('input[type="email"]')!, {
-      target: { value: 'user@test.com' },
-    });
-    fireEvent.input(container.querySelector('input[type="password"]')!, {
-      target: { value: 'pass' },
-    });
-    fireEvent.submit(container.querySelector('form')!);
-    await vi.waitFor(() => {
-      expect(container.textContent).toContain('Send verification email');
-    });
-    const resendBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Send verification email'),
-    )!;
-    fireEvent.click(resendBtn);
-    await vi.waitFor(() => {
-      expect(mockSendVerificationEmail).toHaveBeenCalledWith({
-        email: 'user@test.com',
-        callbackURL: '/upgrade',
-      });
-    });
   });
 
   it('shows default error when authError has no message', async () => {

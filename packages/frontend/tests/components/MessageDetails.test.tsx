@@ -114,30 +114,6 @@ describe('MessageDetails', () => {
     });
   });
 
-  it('links request-limit 402 errors to the upgrade page', async () => {
-    mockGetMessageDetails.mockResolvedValue({
-      message: {
-        ...detailsResponse.message,
-        status: 'error',
-        error_message: 'Request limit reached',
-        error_http_status: 402,
-        error_origin: 'policy',
-        error_class: 'plan_request_limit_exceeded',
-        routing_reason: 'plan_request_limit_exceeded',
-        superseded: false,
-      },
-    });
-
-    const { container } = render(() => <MessageDetails messageId="msg-1" />);
-
-    await vi.waitFor(() => {
-      expect(container.textContent).toContain('Upgrade to Pro for unlimited requests.');
-      expect(container.textContent).toContain('Plan request limit');
-      const link = screen.getByText('Upgrade plan').closest('a');
-      expect(link?.getAttribute('href')).toBe('/upgrade?reason=requests');
-    });
-  });
-
   it('surfaces a TierGates config error as origin/type, not a provider fault', async () => {
     mockGetMessageDetails.mockResolvedValue({
       message: {

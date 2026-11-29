@@ -3,7 +3,6 @@ import { render, screen, fireEvent } from '@solidjs/testing-library';
 
 const mockSignOut = vi.fn().mockResolvedValue(undefined);
 const mockNavigate = vi.fn();
-const mockGetBillingStatus = vi.fn().mockResolvedValue({ enabled: false, plan: 'free' });
 const mockLocationReplace = vi.fn();
 let mockPathname = '/';
 
@@ -55,10 +54,6 @@ vi.mock('../../src/services/setup-status.js', () => ({
   checkIsSelfHosted: () => mockCheckIsSelfHosted(),
 }));
 
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingStatus: (...args: unknown[]) => mockGetBillingStatus(...args),
-}));
-
 vi.mock('../../src/components/NotificationBell.jsx', () => ({
   default: () => null,
 }));
@@ -76,8 +71,6 @@ beforeEach(() => {
   mockPathname = '/';
   mockAgentName = null;
   mockAgentDisplayName = null;
-  mockGetBillingStatus.mockReset();
-  mockGetBillingStatus.mockResolvedValue({ enabled: false, plan: 'free' });
   mockLocationReplace.mockReset();
   mockCheckIsSelfHosted.mockReset();
   mockCheckIsSelfHosted.mockResolvedValue(false);

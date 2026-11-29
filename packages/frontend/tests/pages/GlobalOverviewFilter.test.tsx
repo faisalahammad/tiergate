@@ -18,7 +18,6 @@ const apiMocks = vi.hoisted(() => ({
   getRecentRequests: vi.fn(),
   getOverviewAgentUsage: vi.fn(),
   getOverviewProviderUsage: vi.fn(),
-  getBillingStatus: vi.fn(),
   navigate: vi.fn(),
 }));
 
@@ -128,10 +127,6 @@ vi.mock('../../src/services/api/analytics.js', () => ({
     ]),
   getPerModelReliability: () => Promise.resolve([]),
   getErrorBreakdown: () => Promise.resolve({ by_class: {}, by_origin: {}, auto_fixed: 0 }),
-}));
-
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingStatus: (...args: unknown[]) => apiMocks.getBillingStatus(...args),
 }));
 
 vi.mock('../../src/services/auth-client.js', () => ({
@@ -358,14 +353,6 @@ beforeEach(() => {
   apiMocks.getRecentRequests.mockResolvedValue({ items: [] });
   apiMocks.getOverviewAgentUsage.mockResolvedValue(providerUsageTimeseries);
   apiMocks.getOverviewProviderUsage.mockResolvedValue(providerUsageTimeseries);
-  apiMocks.getBillingStatus.mockResolvedValue({
-    enabled: false,
-    plan: 'free',
-    priceMonthly: { amount: null, currency: null, interval: null },
-    requests: { used: null, limit: null, periodEnd: null },
-    cancelAtPeriodEnd: false,
-    subscriptionPeriodEnd: null,
-  });
 });
 
 afterEach(() => {
@@ -497,25 +484,5 @@ describe('GlobalOverview filter onUnselectAll', () => {
         '/messages?connections=conn-openai&range=7d&attempts=has_failed',
       );
     });
-  });
-
-  it('opens the Pro success modal when upgraded=1 is present', async () => {
-    const replaceState = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {});
-    mockSearchParams = { upgraded: '1' };
-
-    try {
-      render(() => <GlobalOverview />);
-
-      await waitFor(() =>
-        expect(document.body.textContent).toContain("You're now on the Pro plan"),
-      );
-
-      await waitFor(() => expect(document.querySelector('.modal-backdrop')).not.toBeNull());
-      fireEvent.click(document.querySelector('.modal-backdrop')!);
-
-      expect(replaceState).toHaveBeenCalledWith(null, '', '/overview');
-    } finally {
-      replaceState.mockRestore();
-    }
   });
 });
