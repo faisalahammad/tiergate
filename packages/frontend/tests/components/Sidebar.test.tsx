@@ -31,7 +31,6 @@ vi.mock('@solidjs/router', () => ({
   }),
 }));
 
-const mockGetBillingStatus = vi.fn();
 vi.mock('../../src/services/auth-client.js', () => ({
   authClient: {
     useSession: () => () => ({
@@ -39,10 +38,6 @@ vi.mock('../../src/services/auth-client.js', () => ({
       isPending: false,
     }),
   },
-}));
-
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingStatus: (...args: unknown[]) => mockGetBillingStatus(...args),
 }));
 
 const mockGetAdminStatus = vi.fn();
@@ -91,11 +86,6 @@ beforeEach(() => {
   mockPathname = '/overview';
   mockIsSelfHosted = true;
   mockGetAdminStatus.mockResolvedValue({ isSuperAdmin: false });
-  mockGetBillingStatus.mockResolvedValue({
-    enabled: false,
-    plan: 'free',
-    requests: { used: null, limit: null, periodEnd: null },
-  });
 });
 
 describe('Sidebar — global nav links', () => {
@@ -387,86 +377,6 @@ describe('Sidebar — structure and interaction', () => {
   it('does not render the old Feedback section', () => {
     const { container } = render(() => <Sidebar />);
     expect(container.querySelector('a.sidebar__feedback')).toBeNull();
-  });
-});
-
-describe('Sidebar — usage card', () => {
-  beforeEach(() => {
-    // The usage meter only occupies the bottom-left slot in cloud; self-hosted
-    // always shows the Autofix card there.
-    mockIsSelfHosted = false;
-  });
-  afterEach(() => {
-    mockIsSelfHosted = true;
-  });
-
-  it('renders free-plan usage and the near-limit warning state', async () => {
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      requests: { used: 8_500, limit: 10_000, periodEnd: null },
-    });
-
-    const { container } = render(() => <Sidebar />);
-
-    await screen.findByText(/8,500/);
-    expect(container.querySelector('.sidebar-usage__count--danger')).not.toBeNull();
-    expect(container.querySelector('.sidebar-usage__fill--danger')).not.toBeNull();
-    expect(container.textContent).toContain(
-      "You're limited to 10,000 requests this month. Upgrade for unlimited.",
-    );
-    expect(container.querySelector('a[href="/upgrade"]')).not.toBeNull();
-  });
-
-  it('renders the reached-limit warning state', async () => {
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      requests: { used: 10_001, limit: 10_000, periodEnd: null },
-    });
-
-    const { container } = render(() => <Sidebar />);
-
-    await screen.findByText(/10,001/);
-    expect(container.textContent).toContain(
-      "You've reached your monthly limit. Requests are being blocked.",
-    );
-    expect(container.querySelector('.sidebar-usage__fill--danger')).not.toBeNull();
-  });
-
-  it('hides the usage meter but keeps the upgrade link when the tenant has no allowance', async () => {
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      requests: { used: 0, limit: 0, periodEnd: null },
-    });
-
-    const { container } = render(() => <Sidebar />);
-
-    await waitFor(() => expect(container.querySelector('a[href="/upgrade"]')).not.toBeNull());
-    expect(container.querySelector('.sidebar-usage')).toBeNull();
-  });
-
-  it('hides the usage card when the billing fetch fails (fail-soft fallback)', async () => {
-    mockGetBillingStatus.mockRejectedValue(new Error('boom'));
-    const { container } = render(() => <Sidebar />);
-    await waitFor(() => expect(mockGetBillingStatus).toHaveBeenCalled());
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(container.querySelector('.sidebar-usage')).toBeNull();
-  });
-
-  it('renders the warning fill before the danger threshold', async () => {
-    mockGetBillingStatus.mockResolvedValue({
-      enabled: true,
-      plan: 'free',
-      requests: { used: 5_500, limit: 10_000, periodEnd: null },
-    });
-
-    const { container } = render(() => <Sidebar />);
-
-    await screen.findByText(/5,500/);
-    expect(container.querySelector('.sidebar-usage__fill--warning')).not.toBeNull();
-    expect(container.querySelector('.sidebar-usage__fill--danger')).toBeNull();
   });
 });
 

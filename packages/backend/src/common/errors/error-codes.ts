@@ -58,11 +58,6 @@ export const MANIFEST_ERRORS = {
     title: 'Concurrency limit exceeded',
     template: 'Too many concurrent requests. Give it a moment.',
   },
-  M204: {
-    title: 'Subscription required',
-    template:
-      'TierGates Cloud needs a Pro subscription to route requests. Subscribe here: {upgradeUrl}',
-  },
   M300: {
     title: 'Missing messages array',
     template: '`messages` array is required.',

@@ -1,8 +1,5 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
-import {
-  REQUEST_USAGE_CUTOVER_STATE,
-  requestQuotaResetAtMs,
-} from '../../billing/request-quota-window';
+import { REQUEST_USAGE_CUTOVER_STATE, requestQuotaResetAtMs } from '../request-quota-window';
 import { isSelfHosted } from '../../common/utils/detect-self-hosted';
 import { toLocalSqlTimestamp, toSqlTimestamp } from '../../common/utils/postgres-sql';
 

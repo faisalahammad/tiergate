@@ -22,7 +22,6 @@ const apiMocks = vi.hoisted(() => ({
   getRecentRequests: vi.fn(),
   getOverviewAgentUsage: vi.fn(),
   getOverviewProviderUsage: vi.fn(),
-  getBillingStatus: vi.fn(),
   getConnectionDetail: vi.fn(),
   getProviderAnalytics: vi.fn(),
   getPerAgentTimeseries: vi.fn(),
@@ -124,10 +123,6 @@ vi.mock('../../src/services/api/analytics.js', () => ({
   getPerModelReliability: () => Promise.resolve([]),
   getPerAgentReliability: () => Promise.resolve([]),
   getErrorBreakdown: () => Promise.resolve({ by_class: {}, by_origin: {}, auto_fixed: 0 }),
-}));
-
-vi.mock('../../src/services/api/billing.js', () => ({
-  getBillingStatus: (...args: unknown[]) => apiMocks.getBillingStatus(...args),
 }));
 
 vi.mock('../../src/services/providers.js', () => ({
@@ -389,7 +384,6 @@ vi.mock('../../src/services/setup-status.js', () => ({
 
 import GlobalOverview from '../../src/pages/GlobalOverview';
 import ConnectionDetail from '../../src/pages/providers/ConnectionDetail';
-import { resetPlanStore } from '../../src/services/plan-store';
 
 const overviewResponse = {
   summary: {
@@ -727,7 +721,6 @@ function ensureStorageLike(kind: 'localStorage' | 'sessionStorage') {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  resetPlanStore();
   ensureStorageLike('localStorage').clear();
   ensureStorageLike('sessionStorage').clear();
   localStorage.setItem('manifest_global_group', 'provider');
@@ -752,14 +745,6 @@ beforeEach(() => {
   apiMocks.getRecentRequests.mockResolvedValue({ items: overviewResponse.recent_activity });
   apiMocks.getOverviewAgentUsage.mockResolvedValue(agentUsageTimeseries);
   apiMocks.getOverviewProviderUsage.mockResolvedValue(providerUsageTimeseries);
-  apiMocks.getBillingStatus.mockResolvedValue({
-    enabled: false,
-    plan: 'free',
-    priceMonthly: { amount: null, currency: null, interval: null },
-    requests: { used: null, limit: null, periodEnd: null },
-    cancelAtPeriodEnd: false,
-    subscriptionPeriodEnd: null,
-  });
   apiMocks.getConnectionDetail.mockResolvedValue(connectionDetail);
   apiMocks.getProviderAnalytics.mockResolvedValue(connectionAnalytics);
   apiMocks.getPerAgentTimeseries.mockResolvedValue(agentTimeseries);
@@ -864,27 +849,6 @@ describe('GlobalOverview (analytics)', () => {
       .find((tr) => tr);
     fireEvent.click(harnessRow!);
     expect(routerState.navigate).toHaveBeenCalledWith('/harnesses/worker-agent');
-  });
-
-  it('limits Free users to 7-day dashboard ranges and labels longer ranges as Pro-only', async () => {
-    localStorage.setItem('manifest_global_range', '365d');
-    resetPlanStore({ enabled: true, plan: 'free' });
-
-    render(() => <GlobalOverview />);
-
-    await waitFor(() => expect(screen.getByTestId('provider-chart-card')).toBeDefined());
-    await waitFor(() => expect(localStorage.getItem('manifest_global_range')).toBe('7d'));
-    expect(apiMocks.getOverview).toHaveBeenCalledWith('7d', undefined, true);
-
-    const rangeSelect = screen.getByRole('combobox') as HTMLSelectElement;
-    const lockedOptions = Array.from(rangeSelect.options).filter((option) =>
-      ['30d', '90d', '365d'].includes(option.value),
-    );
-    expect(lockedOptions.map((option) => option.disabled)).toEqual([true, true, true]);
-    expect(screen.getByText('Last 30 days · PRO')).toBeDefined();
-
-    fireEvent.change(rangeSelect, { target: { value: '90d' } });
-    expect(localStorage.getItem('manifest_global_range')).toBe('7d');
   });
 
   it('shows custom provider names instead of custom:<uuid> in provider series', async () => {

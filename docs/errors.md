@@ -74,12 +74,6 @@ TierGates adds a code such as `[🦚 TierGates M100]` to every error it produces
 
 > Too many concurrent requests. Give it a moment.
 
-## M204
-
-**Subscription required**
-
-> TierGates Cloud needs a Pro subscription to route requests. Subscribe here: {upgradeUrl}
-
 ## M300
 
 **Missing messages array**

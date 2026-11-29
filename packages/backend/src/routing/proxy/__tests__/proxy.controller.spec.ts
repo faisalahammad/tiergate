@@ -1,5 +1,4 @@
 import { HttpException, Logger } from '@nestjs/common';
-import { FREE_PLAN_REQUESTS_PER_MONTH } from 'manifest-shared';
 import { ManifestError } from '../../../common/errors/manifest-error';
 import { ProxyController } from '../proxy.controller';
 import { ProxyMessageRecorder } from '../proxy-message-recorder';
@@ -150,7 +149,6 @@ describe('ProxyController', () => {
   let providerParamSpecs: { getCapabilities: jest.Mock };
   let modelsDevSync: { lookupModelCapabilities: jest.Mock };
   let recorder: ProxyMessageRecorder;
-  let planService: { assertWithinRequestLimit: jest.Mock };
   let observationReporter: { report: jest.Mock };
   let recordingConfig: { isRecording: jest.Mock };
   let attemptRecording: { available: boolean; save: jest.Mock };
@@ -158,7 +156,6 @@ describe('ProxyController', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     proxyService = { proxyRequest: jest.fn() };
-    planService = { assertWithinRequestLimit: jest.fn().mockResolvedValue(undefined) };
     rateLimiter = {
       checkLimit: jest.fn(),
       checkIpLimit: jest.fn(),
@@ -228,7 +225,6 @@ describe('ProxyController', () => {
       new ThinkingBlockCache(),
       new ReasoningContentCache(),
       modelDiscovery as never,
-      planService as never,
       observationReporter as never,
       providerParamSpecs as never,
       modelsDevSync as never,
@@ -1055,79 +1051,6 @@ describe('ProxyController', () => {
     await controller.chatCompletions(req as never, res as never);
 
     expect(res.status).toHaveBeenCalledWith(200);
-  });
-
-  it('enforces the plan request limit before routing and records a Manifest policy row', async () => {
-    const block = new HttpException(
-      {
-        statusCode: 402,
-        code: 'PLAN_LIMIT_REQUESTS',
-        limit: FREE_PLAN_REQUESTS_PER_MONTH,
-        used: FREE_PLAN_REQUESTS_PER_MONTH,
-      },
-      402,
-    );
-    planService.assertWithinRequestLimit.mockRejectedValueOnce(block);
-    const recordSpy = jest.spyOn(recorder, 'recordManifestBlockedRequest');
-
-    const req = mockRequest({ model: 'auto', messages: [{ role: 'user', content: 'hi' }] });
-    const { res } = mockResponse();
-
-    // The gate runs BEFORE the try/catch, so the 402 propagates to
-    // ProxyExceptionFilter instead of the local handleProxyError.
-    await expect(controller.chatCompletions(req as never, res as never)).rejects.toBe(block);
-    await flushRecorderMicrotasks();
-
-    // Gate ran before rate limiting / routing. The recorded row is classified as
-    // Manifest policy, which PlanService excludes from billable request counts.
-    expect(planService.assertWithinRequestLimit).toHaveBeenCalledWith(req.ingestionContext);
-    expect(rateLimiter.checkLimit).not.toHaveBeenCalled();
-    expect(proxyService.proxyRequest).not.toHaveBeenCalled();
-    expect(recordSpy).toHaveBeenCalledWith(
-      req.ingestionContext,
-      expect.objectContaining({
-        httpStatus: 402,
-        errorMessage: 'TierGates Cloud subscription required',
-        reason: 'plan_request_limit_exceeded',
-        model: 'auto',
-      }),
-    );
-    expect(mockMessageRepo.insert).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: 'failed',
-        error_http_status: 402,
-        routing_reason: 'plan_request_limit_exceeded',
-        error_origin: 'policy',
-        error_class: 'plan_request_limit_exceeded',
-      }),
-    );
-  });
-
-  it('routes a non-402 plan-lookup error through the normal proxy error handler', async () => {
-    // A subscription/tenant lookup failure is Manifest's own bug (M500), not a
-    // provider failure — it must be recorded + normalized, never thrown raw
-    // (which would 500 the caller) and never blamed on the provider.
-    planService.assertWithinRequestLimit.mockRejectedValueOnce(new Error('subscription db down'));
-    const manifestSpy = jest.spyOn(recorder, 'recordManifestBlockedRequest');
-    const providerSpy = jest.spyOn(recorder, 'recordProviderError');
-
-    const req = mockRequest({ messages: [{ role: 'user', content: 'hi' }] });
-    const { res } = mockResponse();
-
-    await controller.chatCompletions(req as never, res as never);
-
-    expect(providerSpy).not.toHaveBeenCalled();
-    expect(manifestSpy).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.objectContaining({
-        errorCode: 'M500',
-        reason: 'manifest_internal_error',
-        httpStatus: 500,
-        // The real internal message, not the friendly text the caller sees.
-        errorMessage: expect.stringContaining('subscription db down'),
-      }),
-    );
-    expect(proxyService.proxyRequest).not.toHaveBeenCalled();
   });
 
   it('should expose /v1/responses and convert chat completions output to Responses format', async () => {

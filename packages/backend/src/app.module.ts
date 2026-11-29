@@ -33,7 +33,6 @@ import { AdminModule } from './admin/admin.module';
 import { FreeModelsModule } from './free-models/free-models.module';
 import { TelemetryModule } from './telemetry/telemetry.module';
 import { WaitlistModule } from './waitlist/waitlist.module';
-import { BillingModule } from './billing/billing.module';
 import { CrmMetricsModule } from './crm-metrics/crm-metrics.module';
 import { McpModule } from './mcp/mcp.module';
 import { mcpAvailability } from './auth/mcp-availability';
@@ -120,7 +119,6 @@ const mcpImports = mcpAvailability().enabled ? [McpModule] : [];
     TelemetryModule,
     BackfillModule,
     WaitlistModule,
-    BillingModule,
     ...mcpImports,
     ...crmMetricsImports,
   ],

@@ -83,17 +83,6 @@ describe('SocialButtons', () => {
     expect(getLastAuthMethod()).toBe('google');
   });
 
-  it('routes pro-intent social auth to upgrade', async () => {
-    mockSearchParams = { plan: 'pro' };
-    render(() => <SocialButtons />);
-    await fireEvent.click(screen.getByText('Continue with Google'));
-    expect(mockSignInSocial).toHaveBeenCalledWith({
-      provider: 'google',
-      callbackURL: '/upgrade',
-      errorCallbackURL: '/login?plan=pro&oauth=failed',
-    });
-  });
-
   it('preserves safe redirect intent for social auth', async () => {
     mockSearchParams = { redirect: '/upgrade?reason=requests' };
     render(() => <SocialButtons />);
