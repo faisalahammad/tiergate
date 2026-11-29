@@ -145,9 +145,8 @@ const ConnectionDetail: Component = () => {
   const [customProviderData] = createResource(
     () => {
       const c = conn();
-      if (!c || !c.provider.startsWith('custom:')) return null;
-      const agentName = (agents() ?? [])[0]?.agent_name;
-      return agentName ? { agentName, providerId: c.provider.replace('custom:', '') } : null;
+      if (!c || !c.provider.startsWith('custom:') || agents.loading) return null;
+      return { agentName: firstAgentName(), providerId: c.provider.slice('custom:'.length) };
     },
     async (p) => {
       if (!p) return null;
@@ -549,7 +548,7 @@ const ConnectionDetail: Component = () => {
     }
   });
 
-  // Only the custom-provider edit form still goes through agent-scoped routes.
+  // Use agent-scoped key management when a harness is available.
   const [agents] = createResource(async () => {
     try {
       const res = await getAgents();
