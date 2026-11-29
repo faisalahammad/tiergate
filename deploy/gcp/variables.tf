@@ -23,7 +23,7 @@ variable "service_name" {
 variable "image_url" {
   description = "TierGates container image to deploy."
   type        = string
-  default     = "ghcr.io/faisalahammad/tiergates:6"
+  default     = "ghcr.io/faisalahammad/tiergates:1"
 }
 
 variable "database_tier" {
