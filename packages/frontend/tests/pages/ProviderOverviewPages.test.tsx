@@ -262,17 +262,12 @@ vi.mock('../../src/components/Select.jsx', () => ({
       value: string;
       disabled?: boolean;
       description?: string;
-      badge?: unknown;
     }>;
   }) => (
     <select value={props.value} onChange={(e) => props.onChange(e.currentTarget.value)}>
       {props.options.map((option) => (
         <option value={option.value} disabled={option.disabled}>
-          {option.description
-            ? `${option.label} · ${option.description}`
-            : option.badge
-              ? `${option.label} · PRO`
-              : option.label}
+          {option.description ? `${option.label} · ${option.description}` : option.label}
         </option>
       ))}
     </select>

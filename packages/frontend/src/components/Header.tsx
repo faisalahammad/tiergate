@@ -1,13 +1,5 @@
 import { A, useLocation, useNavigate } from '@solidjs/router';
-import {
-  Show,
-  createSignal,
-  createEffect,
-  createResource,
-  onCleanup,
-  onMount,
-  type Component,
-} from 'solid-js';
+import { Show, createSignal, createEffect, onCleanup, onMount, type Component } from 'solid-js';
 import { useAgentName } from '../services/routing.js';
 import { authClient } from '../services/auth-client.js';
 import { agentDisplayName } from '../services/agent-display-name.js';

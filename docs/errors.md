@@ -74,6 +74,12 @@ TierGates adds a code such as `[🦚 TierGates M100]` to every error it produces
 
 > Too many concurrent requests. Give it a moment.
 
+## M204
+
+**Retired**
+
+Older versions used this code when a request limit blocked a request. TierGates no longer raises it.
+
 ## M300
 
 **Missing messages array**

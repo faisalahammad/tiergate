@@ -15,7 +15,7 @@ const MANIFEST_ERROR_ORIGIN_SQL_LIST = MANIFEST_ERROR_ORIGINS.map((origin) => `'
  *
  * The deploy migration never scans historical telemetry. It atomically records
  * a cutover while installing the trigger, then active tenants initialize their
- * pre-cutover baseline once through PlanService. Post-cutover attempts update
+ * pre-cutover baseline once (nothing does since billing was removed). Post-cutover attempts update
  * the counter transactionally and merge safely with that lazy baseline.
  */
 export class AddTenantRequestUsage1801300000000 implements MigrationInterface {

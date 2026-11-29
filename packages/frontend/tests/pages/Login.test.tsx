@@ -240,7 +240,7 @@ describe('Login', () => {
     });
   });
 
-  it('uses a safe redirect before pro intent after successful login', async () => {
+  it('uses a safe redirect after successful login', async () => {
     const locationSpy = vi.spyOn(window, 'location', 'get').mockReturnValue({
       ...window.location,
       href: '',
@@ -248,7 +248,7 @@ describe('Login', () => {
     const hrefSetter = vi.fn();
     Object.defineProperty(window.location, 'href', { set: hrefSetter, configurable: true });
 
-    mockSearchParams = { redirect: '/upgrade?reason=requests', plan: 'pro' };
+    mockSearchParams = { redirect: '/messages?status=failed' };
     mockSignInEmail.mockResolvedValue({ error: null });
     const { container } = render(() => <Login />);
     fireEvent.input(container.querySelector('input[type="email"]')!, {
@@ -259,7 +259,7 @@ describe('Login', () => {
     });
     fireEvent.submit(container.querySelector('form')!);
     await vi.waitFor(() => {
-      expect(hrefSetter).toHaveBeenCalledWith('/upgrade?reason=requests');
+      expect(hrefSetter).toHaveBeenCalledWith('/messages?status=failed');
     });
 
     locationSpy.mockRestore();

@@ -196,7 +196,6 @@ vi.mock('../../src/components/Select.jsx', () => ({
       {props.options?.map((o: any) => (
         <option value={o.value} disabled={o.disabled}>
           {o.label}
-          {o.badge ? ' - PRO' : ''}
         </option>
       ))}
     </select>

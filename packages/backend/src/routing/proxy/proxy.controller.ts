@@ -9,7 +9,6 @@ import {
   UseFilters,
   Logger,
   HttpException,
-  HttpStatus,
   Optional,
 } from '@nestjs/common';
 import { Request, Response as ExpressResponse } from 'express';

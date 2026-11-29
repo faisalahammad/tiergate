@@ -1,6 +1,6 @@
 import { Title } from '@solidjs/meta';
 import { toggleScrollFade } from '../services/scroll-fade.js';
-import { A, useNavigate, useSearchParams } from '@solidjs/router';
+import { A, useNavigate } from '@solidjs/router';
 import {
   createResource,
   createSignal,

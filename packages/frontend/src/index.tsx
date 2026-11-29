@@ -139,6 +139,7 @@ render(
           <Route path="/connect-provider" component={ConnectProvider} />
           <Route path="/account" component={Account} />
           <Route path="/instance-settings" component={InstanceSettings} />
+          <Route path="/upgrade" component={() => <Navigate href="/overview" />} />
         </Route>
         <Route path="/cli/auth" component={AuthGuard}>
           <Route path="/" component={CliAuth} />

@@ -1,5 +1,4 @@
 import { createResource, createSignal, For, Show, type JSX } from 'solid-js';
-import { A } from '@solidjs/router';
 import {
   getMessageDetails,
   flagMessageMiscategorized,
@@ -426,7 +425,7 @@ export default function MessageDetails(props: MessageDetailsProps): JSX.Element 
                                   {m.error_class === 'no_provider_key' &&
                                     'No API key is configured for this provider.'}
                                   {m.error_class === 'plan_request_limit_exceeded' &&
-                                    'The TierGates Free plan monthly request quota was reached.'}
+                                    'A request limit from an earlier version blocked this request.'}
                                 </span>
                               </td>
                             </tr>

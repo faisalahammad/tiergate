@@ -8,8 +8,6 @@ export interface SelectOption {
   icon?: JSX.Element;
   disabled?: boolean;
   description?: string;
-  /** Optional badge rendered after the label (e.g. "PRO" tag). */
-  badge?: JSX.Element;
 }
 
 interface SelectProps {
@@ -133,7 +131,6 @@ const Select: Component<SelectProps> = (props) => {
                 <span class="custom-select__option-desc">{opt.description}</span>
               </Show>
             </span>
-            <Show when={opt.badge}>{opt.badge}</Show>
           </button>
         )}
       </For>
