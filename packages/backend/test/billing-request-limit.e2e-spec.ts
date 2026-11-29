@@ -21,11 +21,14 @@ const BILLING_ENV_VARS = [
   'PLAN_LIMIT_FREE_REQUESTS',
 ];
 
+// Above the two sequential 10s waits, so a missing row fails on its assertion.
+jest.setTimeout(30_000);
+
 /** Poll a COUNT query until it reaches `minimum` (the blocked-request rows are
  *  written asynchronously, after the 402 has already been sent). Returns the
  *  last observed count either way so assertions still fail loudly on timeout. */
 async function waitForCount(sql: string, params: unknown[], minimum: number): Promise<number> {
-  const deadline = Date.now() + 1000;
+  const deadline = Date.now() + 10_000;
   let count = 0;
   do {
     const rows = await ds.query(sql, params);
@@ -114,6 +117,10 @@ describe('request limit gate (/v1 proxy)', () => {
           AND error_http_status = 402`,
       [tenantId],
     );
+    const attemptsBefore = await ds.query(
+      `SELECT COUNT(*)::int AS n FROM agent_messages WHERE tenant_id = $1`,
+      [tenantId],
+    );
     const res = await request(app.getHttpServer())
       .post('/v1/chat/completions')
       .set('Authorization', `Bearer ${TEST_OTLP_KEY}`)
@@ -127,6 +134,15 @@ describe('request limit gate (/v1 proxy)', () => {
     expect(await waitForManifestBlockCount(tenantId, blocksBefore[0].n + 1)).toBe(
       blocksBefore[0].n + 1,
     );
+    // The attempt row is inserted after the requests row. Wait for it so it
+    // cannot land inside the next test's before/after counts.
+    expect(
+      await waitForCount(
+        `SELECT COUNT(*)::int AS n FROM agent_messages WHERE tenant_id = $1`,
+        [tenantId],
+        attemptsBefore[0].n + 1,
+      ),
+    ).toBe(attemptsBefore[0].n + 1);
   });
 
   it('records the blocked request as a visible Manifest failure without counting it toward quota', async () => {
