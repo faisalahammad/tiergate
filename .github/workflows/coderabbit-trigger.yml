@@ -3,7 +3,7 @@ name: CodeRabbit trigger
 # CodeRabbit does not auto review public repos with fewer than 10 stars.
 # It needs a user token: comments from the default GITHUB_TOKEN come from a bot.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, ready_for_review]
 
 permissions: {}
