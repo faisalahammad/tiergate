@@ -259,9 +259,10 @@ export async function createTestApp(options: CreateTestAppOptions = {}): Promise
   process.env['NODE_ENV'] = 'test';
   process.env['BETTER_AUTH_SECRET'] =
     process.env['BETTER_AUTH_SECRET'] ?? 'test-secret-for-e2e-at-least-32chars!!';
-  // No e2e run should download a model deprecation catalogue, whatever the shell
-  // exports. A spec that needs one sets the URL and loads a fixture.
-  delete process.env['MODEL_DEPRECATIONS_URL'];
+  // No e2e run should download a model deprecation catalogue. Empty rather than
+  // deleted, so ConfigModule cannot restore it from a local .env file. A spec
+  // that needs one sets the URL and loads a fixture.
+  process.env['MODEL_DEPRECATIONS_URL'] = '';
   const restoreFetch = stubOpenRouterPricingFetch();
 
   try {

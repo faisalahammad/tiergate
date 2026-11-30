@@ -148,6 +148,16 @@ describe('ModelDeprecationCatalogService', () => {
       expect(warnSpy.mock.calls[0][0]).toContain('keeping the previous copy, retrying hourly');
     });
 
+    it('cancels the body of an error answer', async () => {
+      const cancel = jest.fn();
+      fetchSpy.mockResolvedValue(new Response(new ReadableStream({ cancel }), { status: 503 }));
+
+      await expect(service.refreshCatalog()).resolves.toBe(false);
+
+      expect(cancel).toHaveBeenCalledTimes(1);
+      expect(warnSpy.mock.calls[0][0]).toContain('the server answered 503');
+    });
+
     it('says so when the first fetch fails and there is no copy to keep', async () => {
       fetchSpy.mockRejectedValue(new Error('connect ECONNREFUSED'));
 

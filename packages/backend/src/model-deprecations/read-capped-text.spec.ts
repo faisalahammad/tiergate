@@ -41,6 +41,17 @@ describe('readCappedText', () => {
     );
   });
 
+  it('cancels the body it refuses for its declared size', async () => {
+    const cancel = jest.fn();
+    const response = new Response(new ReadableStream({ cancel }), {
+      headers: { 'content-length': '101' },
+    });
+
+    await expect(readCappedText(response, 100)).rejects.toThrow();
+
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
   it('stops reading a stream that grows past the cap', async () => {
     const response = chunked(['a'.repeat(60), 'b'.repeat(60), 'c'.repeat(60)]);
 

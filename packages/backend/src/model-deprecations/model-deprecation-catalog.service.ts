@@ -82,7 +82,10 @@ export class ModelDeprecationCatalogService implements OnModuleInit {
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (response.status === 304) return false;
-    if (!response.ok) throw new Error(`the server answered ${response.status}`);
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`the server answered ${response.status}`);
+    }
 
     const body = await readCappedText(response, MODEL_DEPRECATIONS_MAX_BYTES);
     const catalog = parseModelDeprecationCatalog(JSON.parse(body) as unknown);

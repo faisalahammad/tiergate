@@ -436,8 +436,9 @@ to the database, and no email is sent.
 Manifest, the upstream project, publishes a catalogue at
 `https://manifest.build/models/catalog.json`. If you use it, Manifest sees your
 server's IP address on each request, and the warnings in the dashboard link to
-pages on `manifest.build`. To avoid that, host your own copy and point the
-variable at it.
+pages on `manifest.build`. A copy that you host stops the requests to Manifest,
+but its warnings still link to the `url` fields in the file. Change those fields
+too if the links must not point to `manifest.build`.
 
 ## Anonymous usage telemetry
 

@@ -59,6 +59,16 @@ describe('parseModelDeprecationCatalog', () => {
     expect(catalog.providerSlugByAlias.get('groq')).toBe('groq');
   });
 
+  it('matches a mixed-case slug in lowercase and keeps the slug itself', () => {
+    const catalog = parseModelDeprecationCatalog({
+      version: 1,
+      providers: [{ slug: 'OpenAI', name: 'OpenAI', aliases: [] }],
+      models: [],
+    });
+
+    expect(catalog.providerSlugByAlias.get('openai')).toBe('OpenAI');
+  });
+
   it('lowercases aliases and model keys, and defaults optional fields to null', () => {
     const catalog = parseModelDeprecationCatalog({
       version: 1,

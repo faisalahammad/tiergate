@@ -6,7 +6,10 @@
  */
 export async function readCappedText(response: Response, maxBytes: number): Promise<string> {
   const tooLarge = new Error(`the response is larger than ${maxBytes} bytes`);
-  if (Number(response.headers.get('content-length')) > maxBytes) throw tooLarge;
+  if (Number(response.headers.get('content-length')) > maxBytes) {
+    await response.body?.cancel();
+    throw tooLarge;
+  }
   if (!response.body) return '';
 
   const reader = response.body.getReader();

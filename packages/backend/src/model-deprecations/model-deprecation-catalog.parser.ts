@@ -82,7 +82,7 @@ function indexAliases(providers: ReadonlyMap<string, CatalogProvider>): Map<stri
   const slugByAlias = new Map<string, string>();
   const ambiguous = new Set<string>();
   for (const provider of providers.values()) {
-    for (const alias of new Set([provider.slug, ...provider.aliases])) {
+    for (const alias of new Set([provider.slug.toLowerCase(), ...provider.aliases])) {
       if (slugByAlias.has(alias)) ambiguous.add(alias);
       slugByAlias.set(alias, provider.slug);
     }
