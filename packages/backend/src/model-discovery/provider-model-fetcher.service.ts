@@ -374,6 +374,9 @@ const parseQwenTokenPlan = createModelParser<OpenAIModelEntry>({
 });
 
 const XIAOMI_MIMO_CONTEXT_WINDOWS = new Map<string, number>([
+  ['mimo-v2.6-pro', 1048576],
+  ['mimo-v2.6-flash', 1048576],
+  ['mimo-v2.6-pro-ultraspeed', 1048576],
   ['mimo-v2.5-pro', 1048576],
   ['mimo-v2-pro', 1048576],
   ['mimo-v2.5', 1048576],

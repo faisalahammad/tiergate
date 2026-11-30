@@ -4781,14 +4781,14 @@ describe('ProviderClient', () => {
       await client.forward({
         provider: 'cline-pass',
         apiKey: 'cp-token',
-        model: 'cline-pass/deepseek-v4-flash',
+        model: 'cline-pass/deepseek-v4.1-flash',
         body,
         stream: false,
         authType: 'subscription',
       });
 
       const sentBody = JSON.parse(mockFetch.mock.calls[0][1].body);
-      expect(sentBody.model).toBe('cline-pass/deepseek-v4-flash');
+      expect(sentBody.model).toBe('cline-pass/deepseek-v4.1-flash');
     });
   });
 

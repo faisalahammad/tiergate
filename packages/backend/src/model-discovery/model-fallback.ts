@@ -302,25 +302,12 @@ export function buildFallbackModels(
   return models;
 }
 
-/** The provider's curated subscription model IDs, narrowed by region. */
-function subscriptionModelIds(providerId: string, region?: string | null) {
-  const models = getSubscriptionKnownModels(providerId);
-  // Flash is confirmed for the international M Plan. Do not infer domestic
-  // Coding Plan entitlement; a native discovery response can still advertise it.
-  return providerId.toLowerCase() === 'minimax' && region === 'cn'
-    ? models?.filter((id) => id !== 'MiniMax-M3.1-Flash')
-    : models;
-}
-
 /**
  * Build a curated fallback model list for subscription providers.
  * Model availability comes exclusively from the provider's knownModels list.
  */
-export function buildSubscriptionFallbackModels(
-  providerId: string,
-  region?: string | null,
-): DiscoveredModel[] {
-  const knownModels = subscriptionModelIds(providerId, region);
+export function buildSubscriptionFallbackModels(providerId: string): DiscoveredModel[] {
+  const knownModels = getSubscriptionKnownModels(providerId);
   if (!knownModels) return [];
   const capabilities = getSubscriptionCapabilities(providerId);
   const defaultCtx = capabilities?.maxContextWindow ?? 200000;
@@ -378,9 +365,8 @@ export function reconcileCachedSubscriptionContextWindow(
 export function supplementWithKnownModels(
   raw: DiscoveredModel[],
   providerId: string,
-  region?: string | null,
 ): DiscoveredModel[] {
-  const knownModels = subscriptionModelIds(providerId, region);
+  const knownModels = getSubscriptionKnownModels(providerId);
   if (!knownModels) return raw;
   const matchMode = getSubscriptionKnownModelsMatch(providerId);
 

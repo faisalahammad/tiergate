@@ -90,6 +90,11 @@ describe('inferProviderFromModel', () => {
     expect(inferProviderFromModel('unknown-model')).toBeUndefined();
   });
 
+  it('matches the K3.1 Pro wire ids', () => {
+    expect(inferProviderFromModel('k3.1-pro')).toBe('moonshot');
+    expect(inferProviderFromModel('k3.1-pro-highspeed')).toBe('moonshot');
+  });
+
   it('matches only exact k3 or k3-<suffix>, not unrelated k3-prefixed ids', () => {
     expect(inferProviderFromModel('k3pro')).toBeUndefined();
     expect(inferProviderFromModel('k30')).toBeUndefined();
