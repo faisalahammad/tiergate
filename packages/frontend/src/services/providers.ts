@@ -226,7 +226,7 @@ const PROVIDER_UI: Record<string, ProviderUIOverlay> = {
   },
   'cline-pass': {
     initial: 'CP',
-    subtitle: 'GLM, Kimi, DeepSeek, MiMo, MiniMax, Qwen via ClinePass',
+    subtitle: 'GLM, Kimi, DeepSeek, MiMo, MiniMax, Qwen, Muse via ClinePass',
     supportsSubscription: true,
     subscriptionLabel: 'ClinePass subscription',
     subscriptionAuthMode: 'token',

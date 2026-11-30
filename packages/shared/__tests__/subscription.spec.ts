@@ -414,9 +414,24 @@ describe('getSubscriptionKnownModels', () => {
     ]);
   });
 
-  it('returns known models for cline-pass including Kimi K3', () => {
-    const models = getSubscriptionKnownModels('cline-pass');
-    expect(models).toContain('cline-pass/kimi-k3');
+  it('returns the current ClinePass model ids', () => {
+    expect(getSubscriptionKnownModels('cline-pass')).toEqual([
+      'cline-pass/deepseek-v4.1-flash-1017',
+      'cline-pass/deepseek-v4.1-flash',
+      'cline-pass/deepseek-v4-pro',
+      'cline-pass/glm-5.3-flash',
+      'cline-pass/glm-5.3',
+      'cline-pass/kimi-k3.1-pro',
+      'cline-pass/kimi-k3',
+      'cline-pass/muse-spark-1.3-contributor',
+      'cline-pass/minimax-m3.1-flash',
+      'cline-pass/minimax-m3',
+      'cline-pass/mimo-v2.6-pro',
+      'cline-pass/mimo-v2.6-flash',
+      'cline-pass/qwen3.7-max',
+      'cline-pass/qwen3.7-plus',
+      'cline-pass/qwen3.8-max',
+    ]);
   });
 
   it('returns null known models for ollama-cloud (relies on live /api/tags discovery)', () => {

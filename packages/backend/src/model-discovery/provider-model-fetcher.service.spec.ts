@@ -3383,7 +3383,7 @@ describe('ProviderModelFetcherService', () => {
       expect(result).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
-            id: 'cline-pass/deepseek-v4-flash',
+            id: 'cline-pass/deepseek-v4.1-flash',
             provider: 'cline-pass',
             contextWindow: 200000,
             capabilityReasoning: true,
