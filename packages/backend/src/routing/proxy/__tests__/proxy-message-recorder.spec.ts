@@ -106,6 +106,7 @@ describe('ProxyMessageRecorder', () => {
           authType: 'api_key',
           tenantProviderId: 'connection-1',
           keyLabel: 'Work',
+          direct: true,
         }),
       ).resolves.toBe(true);
       await recorder.completePendingProviderFailure(attempt, 429, 'rate limited', true);
@@ -117,6 +118,8 @@ describe('ProxyMessageRecorder', () => {
           attempt_number: 2,
           status: 'pending',
           auth_type: 'api_key',
+          routing_tier: 'direct',
+          routing_reason: 'direct',
           tenant_provider_id: 'connection-1',
           provider_key_label: 'Work',
           key_failover_index: null,
@@ -232,6 +235,7 @@ describe('ProxyMessageRecorder', () => {
           model: 'gpt-5',
           authType: 'subscription',
           keyLabel: 'Work',
+          direct: true,
         },
         requestDurationMs: 150,
         traceId: 'trace-cancelled',
@@ -246,6 +250,8 @@ describe('ProxyMessageRecorder', () => {
           provider: 'openai',
           model: 'gpt-5',
           auth_type: 'subscription',
+          routing_tier: 'direct',
+          routing_reason: 'direct',
           // A cancelled row has no terminal writer to fill this in, so it has
           // to come from the attempt start.
           provider_key_label: 'Work',

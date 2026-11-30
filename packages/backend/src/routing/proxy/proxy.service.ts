@@ -270,7 +270,7 @@ export class ProxyService {
       signal,
       specificityOverride,
       headers,
-      startProviderAttempt,
+      startProviderAttempt: startAttempt,
     } = opts;
     const requestStartedAt = Date.now();
     const apiMode = opts.apiMode ?? 'chat_completions';
@@ -334,6 +334,10 @@ export class ProxyService {
     // Pass the agentId here as a thin context bag; the storage is already
     // route-scoped, so no per-provider filter is needed downstream.
     const explicitModelOverride = resolved.explicit_model_override === true;
+    const startProviderAttempt: StartProviderAttempt | undefined =
+      explicitModelOverride && startAttempt
+        ? (attempt) => startAttempt({ ...attempt, direct: true })
+        : startAttempt;
     const scopeKey = modelParamsScopeForRouting({
       tier: resolved.tier,
       specificityCategory: resolved.specificity_category,
