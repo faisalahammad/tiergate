@@ -2154,7 +2154,7 @@ describe('ModelDiscoveryService', () => {
       );
     });
 
-    it('leaves Flash out of the curated list for a MiniMax OAuth token on the CN host', async () => {
+    it('lists Flash for a MiniMax OAuth token on the CN host', async () => {
       mockDecrypt.mockReturnValue(
         JSON.stringify({
           t: 'minimax-access',
@@ -2175,7 +2175,7 @@ describe('ModelDiscoveryService', () => {
 
       const ids = result.map((model) => model.id);
       expect(ids).toContain('MiniMax-M3');
-      expect(ids).not.toContain('MiniMax-M3.1-Flash');
+      expect(ids).toContain('MiniMax-M3.1-Flash');
     });
 
     it('routes pasted-token MiniMax CN subscription discovery to the CN host', async () => {
@@ -2571,9 +2571,11 @@ describe('ModelDiscoveryService', () => {
       );
 
       const ids = result.map((m) => m.id);
-      expect(ids).toContain('gpt-5.5');
-      expect(ids).toContain('gpt-5.4');
-      expect(ids).toContain('gpt-5.3-codex-spark');
+      expect(ids).toContain('gpt-6.2-sol');
+      expect(ids).toContain('gpt-5.6-luna');
+      expect(ids).not.toContain('gpt-5.5');
+      expect(ids).not.toContain('gpt-5.4');
+      expect(ids).not.toContain('gpt-5.3-codex-spark');
       expect(ids).not.toContain('gpt-5.2-codex');
       expect(ids).not.toContain('gpt-5.1-codex-max');
       expect(ids).not.toContain('gpt-4o');
@@ -2976,8 +2978,8 @@ describe('ModelDiscoveryService', () => {
 
       const result = supplementWithKnownModels(raw, 'openai');
 
-      // 1 discovered + 11 ChatGPT-account supported knownModels
-      expect(result.length).toBe(12);
+      // 1 discovered + 10 ChatGPT-account supported knownModels
+      expect(result.length).toBe(11);
       expect(result[0].id).toBe('gpt-oss-120b');
       expect(result.map((m) => m.id)).toContain('gpt-6-astra');
       expect(result.map((m) => m.id)).toContain('gpt-6.1-sol');
@@ -2986,10 +2988,9 @@ describe('ModelDiscoveryService', () => {
       expect(result.map((m) => m.id)).toContain('gpt-5.6-sol');
       expect(result.map((m) => m.id)).toContain('gpt-5.6-terra');
       expect(result.map((m) => m.id)).toContain('gpt-5.6-luna');
-      expect(result.map((m) => m.id)).toContain('gpt-5.5');
-      expect(result.map((m) => m.id)).toContain('gpt-5.4');
-      expect(result.map((m) => m.id)).toContain('gpt-5.4-mini');
-      expect(result.map((m) => m.id)).toContain('gpt-5.3-codex-spark');
+      expect(result.map((m) => m.id)).toContain('gpt-6.2-astra');
+      expect(result.map((m) => m.id)).toContain('gpt-6.1-terra');
+      expect(result.map((m) => m.id)).not.toContain('gpt-5.5');
       expect(result.map((m) => m.id)).not.toContain('gpt-5.2-codex');
     });
 
@@ -3039,26 +3040,19 @@ describe('ModelDiscoveryService', () => {
     });
 
     it('should supplement MiniMax known models with documented casing', () => {
-      const raw: DiscoveredModel[] = [
-        makeModel({ id: 'MiniMax-M2.5-highspeed', provider: 'minimax' }),
-      ];
+      const raw: DiscoveredModel[] = [makeModel({ id: 'MiniMax-M3', provider: 'minimax' })];
 
       const result = supplementWithKnownModels(raw, 'minimax');
 
-      expect(result.map((m) => m.id)).toContain('MiniMax-M2.1');
-      expect(result.map((m) => m.id)).toContain('MiniMax-M2');
-      expect(result.map((m) => m.id)).not.toContain('MiniMax-M2.5');
+      expect(result.map((m) => m.id)).toEqual(['MiniMax-M3', 'MiniMax-M3.1-Flash']);
     });
 
-    it('should supplement Z.ai known models including glm-5.1', () => {
-      const raw: DiscoveredModel[] = [makeModel({ id: 'glm-4.7', provider: 'zai' })];
+    it('should supplement Z.ai known models without duplicating discovered ones', () => {
+      const raw: DiscoveredModel[] = [makeModel({ id: 'glm-5.4', provider: 'zai' })];
 
       const result = supplementWithKnownModels(raw, 'zai');
 
-      expect(result.map((m) => m.id)).toContain('glm-5.1');
-      expect(result.map((m) => m.id)).toContain('glm-5-turbo');
-      expect(result.map((m) => m.id)).toContain('glm-4.5-air');
-      expect(result.filter((m) => m.id === 'glm-4.7')).toHaveLength(1);
+      expect(result.map((m) => m.id)).toEqual(['glm-5.4', 'glm-5.3', 'glm-5.3-flash']);
     });
   });
 

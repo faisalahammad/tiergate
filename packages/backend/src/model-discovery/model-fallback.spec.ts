@@ -41,10 +41,7 @@ describe('buildFallbackModels', () => {
       id: 'MiniMax-M3.1-Flash',
       contextWindow: 1000000,
     });
-    expect(buildSubscriptionFallbackModels('minimax', 'cn').map((m) => m.id)).not.toContain(
-      'MiniMax-M3.1-Flash',
-    );
-    expect(supplementWithKnownModels([], 'minimax', 'cn').map((m) => m.id)).not.toContain(
+    expect(supplementWithKnownModels([], 'minimax').map((m) => m.id)).toContain(
       'MiniMax-M3.1-Flash',
     );
   });
@@ -399,6 +396,8 @@ describe('buildSubscriptionFallbackModels', () => {
     const result = buildSubscriptionFallbackModels('moonshot');
 
     expect(result.map((model) => model.id)).toEqual([
+      'k3.1-pro',
+      'k3.1-pro-highspeed',
       'k3',
       'k3-256k',
       'kimi-for-coding',
@@ -407,7 +406,8 @@ describe('buildSubscriptionFallbackModels', () => {
     expect(result.find((model) => model.id === 'k3')?.contextWindow).toBe(1048576);
     // k3-256k must not inherit the 1M window of its k3 prefix sibling.
     expect(result.find((model) => model.id === 'k3-256k')?.contextWindow).toBe(262144);
-    expect(result.find((model) => model.id === 'kimi-for-coding')?.contextWindow).toBe(262144);
+    expect(result.find((model) => model.id === 'k3.1-pro-highspeed')?.contextWindow).toBe(1048576);
+    expect(result.find((model) => model.id === 'kimi-for-coding')?.contextWindow).toBe(1048576);
     expect(result.find((model) => model.id === 'kimi-for-coding-highspeed')?.contextWindow).toBe(
       262144,
     );
@@ -417,13 +417,6 @@ describe('buildSubscriptionFallbackModels', () => {
     expect(buildSubscriptionFallbackModels('minimax').map((model) => model.id)).toEqual([
       'MiniMax-M3.1-Flash',
       'MiniMax-M3',
-      'MiniMax-M2.7',
-      'MiniMax-M2.7-highspeed',
-      'MiniMax-M2.5',
-      'MiniMax-M2.5-highspeed',
-      'MiniMax-M2.1',
-      'MiniMax-M2.1-highspeed',
-      'MiniMax-M2',
     ]);
   });
 });

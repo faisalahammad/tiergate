@@ -94,7 +94,7 @@ describe('getSubscriptionProviderConfig', () => {
     expect(config?.knownModels).toEqual(
       expect.arrayContaining([
         'ark-code-latest',
-        'bytedance-seed-code',
+        'dola-seed-2.0-code',
         'deepseek-v4-flash',
         'deepseek-v4-pro',
       ]),
@@ -130,13 +130,7 @@ describe('getSubscriptionProviderConfig', () => {
       subscriptionTokenPrefix: 'tp-',
       knownModelsMatch: 'exact',
     });
-    expect(config?.knownModels).toEqual([
-      'mimo-v2.5-pro',
-      'mimo-v2-pro',
-      'mimo-v2.5',
-      'mimo-v2-omni',
-      'mimo-v2-flash',
-    ]);
+    expect(config?.knownModels).toEqual(['mimo-v2.6-pro', 'mimo-v2.6-flash']);
   });
 
   it('returns config for Qwen Token Plan', () => {
@@ -360,14 +354,15 @@ describe('getSubscriptionKnownModels', () => {
 
   it('returns known models for copilot', () => {
     const models = getSubscriptionKnownModels('copilot');
-    expect(models).toContain('copilot/claude-opus-4.6');
-    expect(models).toContain('copilot/gpt-5.4');
+    expect(models).toContain('copilot/claude-opus-5.5');
+    expect(models).toContain('copilot/gpt-6.2-sol');
+    expect(models).not.toContain('copilot/gpt-4o');
   });
 
   it('returns known models for BytePlus ModelArk Coding Plan', () => {
     const models = getSubscriptionKnownModels('byteplus');
     expect(models).toEqual(
-      expect.arrayContaining(['ark-code-latest', 'bytedance-seed-code', 'glm-5.1', 'kimi-k2.5']),
+      expect.arrayContaining(['ark-code-latest', 'dola-seed-2.0-code', 'glm-5.3-flash']),
     );
   });
 
@@ -379,11 +374,8 @@ describe('getSubscriptionKnownModels', () => {
     expect(getSubscriptionKnownModels('nous')).toBeNull();
   });
 
-  it('returns known models for minimax including M2.7', () => {
-    const models = getSubscriptionKnownModels('minimax');
-    expect(models).toContain('MiniMax-M2.7');
-    expect(models).toContain('MiniMax-M2.7-highspeed');
-    expect(models).toContain('MiniMax-M2.5');
+  it('returns only the current minimax models', () => {
+    expect(getSubscriptionKnownModels('minimax')).toEqual(['MiniMax-M3.1-Flash', 'MiniMax-M3']);
   });
 
   it('returns the fixed model id for Mistral Vibe', () => {
@@ -392,13 +384,7 @@ describe('getSubscriptionKnownModels', () => {
 
   it('returns known models for Xiaomi MiMo Token Plan', () => {
     const models = getSubscriptionKnownModels('xiaomi');
-    expect(models).toEqual([
-      'mimo-v2.5-pro',
-      'mimo-v2-pro',
-      'mimo-v2.5',
-      'mimo-v2-omni',
-      'mimo-v2-flash',
-    ]);
+    expect(models).toEqual(['mimo-v2.6-pro', 'mimo-v2.6-flash']);
   });
 
   it('returns null known models for Qwen Token Plan (relies on live /v1/models discovery)', () => {
@@ -407,6 +393,8 @@ describe('getSubscriptionKnownModels', () => {
 
   it('returns the fixed model ids for moonshot Kimi Coding Plan', () => {
     expect(getSubscriptionKnownModels('moonshot')).toEqual([
+      'k3.1-pro',
+      'k3.1-pro-highspeed',
       'k3',
       'k3-256k',
       'kimi-for-coding',
@@ -440,10 +428,7 @@ describe('getSubscriptionKnownModels', () => {
   });
 
   it('returns known models for zai', () => {
-    const models = getSubscriptionKnownModels('zai');
-    expect(models).toContain('glm-5.1');
-    expect(models).toContain('glm-5');
-    expect(models).toContain('glm-4.7');
+    expect(getSubscriptionKnownModels('zai')).toEqual(['glm-5.4', 'glm-5.3', 'glm-5.3-flash']);
   });
 
   it('returns null for opencode-go (dynamic catalog, no hardcoded list)', () => {
