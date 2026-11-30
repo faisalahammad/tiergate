@@ -306,7 +306,7 @@ The dashboard checks GitHub once a day for the latest release and shows a "new v
 
 ## Backup & persistence
 
-PostgreSQL state lives in the `mnfst_pgdata` named volume mounted at `/var/lib/postgresql/data` in the `postgres` service. The Compose install also stores local request recordings in the `mnfst_recordings` volume mounted at `/data/request-recordings`; those recordings are not included in a PostgreSQL dump. For ephemeral hosts or multiple instances, configure durable S3-compatible storage instead.
+PostgreSQL state lives in the `manifest_pgdata` named volume mounted at `/var/lib/postgresql/data` in the `postgres` service. The Compose install also stores local request recordings in the `manifest_request_recordings` volume mounted at `/data/request-recordings`; those recordings are not included in a PostgreSQL dump. For ephemeral hosts or multiple instances, configure durable S3-compatible storage instead.
 
 **Back up** (from the host, with the stack running):
 
@@ -325,7 +325,7 @@ docker compose up -d
 To list / remove the volume manually:
 
 ```bash
-docker volume ls | grep -E 'mnfst_(pgdata|recordings)'
+docker volume ls | grep -E 'manifest_(pgdata|request_recordings)'
 docker compose down -v    # ⚠  destroys all data
 ```
 
