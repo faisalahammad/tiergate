@@ -375,7 +375,7 @@ describe('Codex Responses (e2e)', () => {
 
       try {
         const events = await streamResponses((event) => {
-          // Disconnect after Manifest has already forwarded part of the stream.
+          // Disconnect after TierGates has already forwarded part of the stream.
           if (event.event === 'response.created') upstreamResponse?.destroy();
         });
 
