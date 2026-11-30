@@ -151,7 +151,9 @@ describe('LocalServerDetailView', () => {
   });
 
   it('shows the failure state with setup command and a Retry button when probe fails', async () => {
-    mockProbe.mockRejectedValue(new Error('No server is listening on http://localhost:1234/v1/models'));
+    mockProbe.mockRejectedValue(
+      new Error('No server is listening on http://localhost:1234/v1/models'),
+    );
 
     const { container } = render(() => (
       <LocalServerDetailView
@@ -280,9 +282,7 @@ describe('LocalServerDetailView', () => {
 
     // Wait for initial probe to land.
     const toggles = await waitFor(() => {
-      const list = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const list = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (list.length !== 2) throw new Error('waiting');
       return list;
     });
@@ -302,9 +302,7 @@ describe('LocalServerDetailView', () => {
     fireEvent.click(refreshBtn!);
 
     await waitFor(() => {
-      const rows = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const rows = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (rows.length !== 3) throw new Error('waiting for 3 models');
       // alpha was toggled off before refresh and should stay off.
       const labels = rows.map((row) => ({
@@ -336,9 +334,7 @@ describe('LocalServerDetailView', () => {
     ));
 
     const toggles = await waitFor(() => {
-      const list = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const list = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (list.length !== 2) throw new Error('waiting');
       return list;
     });
@@ -406,7 +402,9 @@ describe('LocalServerDetailView', () => {
 
     // Switch to CLI tab to reveal the copy button
     const cliTab = await waitFor(() => {
-      const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'));
+      const tabs = Array.from(
+        container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+      );
       const t = tabs.find((el) => el.textContent?.trim() === 'CLI');
       if (!t) throw new Error('CLI tab not yet rendered');
       return t;
@@ -448,7 +446,9 @@ describe('LocalServerDetailView', () => {
 
     // Switch to CLI tab to reveal the copy button
     const cliTab = await waitFor(() => {
-      const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'));
+      const tabs = Array.from(
+        container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+      );
       const t = tabs.find((el) => el.textContent?.trim() === 'CLI');
       if (!t) throw new Error('CLI tab not yet rendered');
       return t;
@@ -496,8 +496,16 @@ describe('LocalServerDetailView', () => {
       name: 'llama.cpp',
       base_url: 'http://localhost:8080/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
-        { model_name: 'beta', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
+        {
+          model_name: 'beta',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -558,7 +566,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -600,7 +612,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -655,7 +671,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -694,9 +714,7 @@ describe('LocalServerDetailView', () => {
     // Wait for the setup command copy button (inside the setup cmd block, not Docker caveat)
     const copyBtn = await waitFor(() => {
       // The copy button is a button with a title attribute
-      const candidates = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('button[title]'),
-      );
+      const candidates = Array.from(container.querySelectorAll<HTMLButtonElement>('button[title]'));
       const b = candidates.find((el) => el.title === 'Copy' || el.title === 'Copied!');
       if (!b) throw new Error('copy button not yet rendered');
       return b;
@@ -726,9 +744,7 @@ describe('LocalServerDetailView', () => {
     ));
 
     const copyBtn = await waitFor(() => {
-      const candidates = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('button[title]'),
-      );
+      const candidates = Array.from(container.querySelectorAll<HTMLButtonElement>('button[title]'));
       const b = candidates.find((el) => el.title === 'Copy' || el.title === 'Copied!');
       if (!b) throw new Error('copy button not yet rendered');
       return b;
@@ -836,12 +852,127 @@ describe('LocalServerDetailView', () => {
     });
 
     // Switch to CLI tab and verify the bind command is shown.
-    const cliTab = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'))
-      .find((el) => el.textContent?.trim() === 'CLI')!;
+    const cliTab = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+    ).find((el) => el.textContent?.trim() === 'CLI')!;
     fireEvent.click(cliTab);
 
     await waitFor(() => {
-      expect(container.querySelector('.provider-detail__caveat')!.textContent).toContain('--bind 0.0.0.0');
+      expect(container.querySelector('.provider-detail__caveat')!.textContent).toContain(
+        '--bind 0.0.0.0',
+      );
+    });
+  });
+
+  describe('server URL in edit mode', () => {
+    const editData = {
+      id: 'cp-42',
+      name: 'llama.cpp',
+      alias: null,
+      base_url: 'http://localhost:8080/v1',
+      api_kind: 'openai' as const,
+      has_api_key: false,
+      created_at: '2026-01-01T00:00:00Z',
+      models: [{ model_name: 'alpha' }],
+    };
+
+    const renderEdit = () =>
+      render(() => (
+        <LocalServerDetailView
+          agentName="a1"
+          provider={llamacppProv}
+          editData={editData}
+          onConnected={vi.fn()}
+          onBack={vi.fn()}
+        />
+      ));
+
+    const saveButton = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Save changes'),
+      );
+
+    it('checks and saves a changed server URL', async () => {
+      mockProbe.mockResolvedValue({ models: [{ model_name: 'alpha' }] });
+      mockUpdate.mockResolvedValue({});
+      const { container, getByLabelText } = renderEdit();
+      const input = getByLabelText('Server URL') as HTMLInputElement;
+      expect(input.value).toBe('http://localhost:8080/v1');
+      await waitFor(() => expect(saveButton(container)).toBeDefined());
+
+      fireEvent.change(input, { target: { value: ' http://localhost:9090/v1 ' } });
+
+      await waitFor(() => {
+        expect(mockProbe).toHaveBeenLastCalledWith('a1', 'http://localhost:9090/v1');
+        expect(container.textContent).toContain('available at http://localhost:9090/v1');
+        expect(saveButton(container)!.disabled).toBe(false);
+      });
+      fireEvent.click(saveButton(container)!);
+
+      await waitFor(() => {
+        expect(mockUpdate).toHaveBeenCalledWith('a1', 'cp-42', {
+          base_url: 'http://localhost:9090/v1',
+          models: [expect.objectContaining({ model_name: 'alpha' })],
+        });
+      });
+    });
+
+    it('lets the user correct the URL when the saved server is unreachable', async () => {
+      mockProbe
+        .mockRejectedValueOnce(new Error('No server is listening'))
+        .mockResolvedValue({ models: [{ model_name: 'alpha' }] });
+      const { container, getByLabelText } = renderEdit();
+      await waitFor(() => expect(container.textContent).toContain('No server is listening'));
+
+      fireEvent.change(getByLabelText('Server URL'), {
+        target: { value: 'http://localhost:9090/v1' },
+      });
+
+      await waitFor(() => expect(saveButton(container)!.disabled).toBe(false));
+    });
+
+    it('keeps the saved URL when the field is cleared', async () => {
+      mockProbe.mockResolvedValue({ models: [{ model_name: 'alpha' }] });
+      const { getByLabelText } = renderEdit();
+      const input = getByLabelText('Server URL') as HTMLInputElement;
+      await waitFor(() => expect(mockProbe).toHaveBeenCalledTimes(1));
+
+      fireEvent.change(input, { target: { value: '   ' } });
+
+      expect(input.value).toBe('http://localhost:8080/v1');
+      expect(mockProbe).toHaveBeenCalledTimes(1);
+    });
+
+    it('ignores a slow answer from the previous URL', async () => {
+      let answerOld!: (value: { models: { model_name: string }[] }) => void;
+      mockProbe
+        .mockImplementationOnce(() => new Promise((resolve) => (answerOld = resolve)))
+        .mockResolvedValue({ models: [{ model_name: 'alpha' }] });
+      const { container, getByLabelText } = renderEdit();
+      await waitFor(() => expect(mockProbe).toHaveBeenCalledTimes(1));
+
+      fireEvent.change(getByLabelText('Server URL'), {
+        target: { value: 'http://localhost:9090/v1' },
+      });
+      await waitFor(() => expect(saveButton(container)!.disabled).toBe(false));
+      answerOld({ models: [{ model_name: 'other' }] });
+      await Promise.resolve();
+
+      expect(container.querySelectorAll('.provider-toggle__switch--on')).toHaveLength(1);
+      expect(saveButton(container)!.disabled).toBe(false);
+    });
+
+    it('has no URL field when connecting a new server', () => {
+      mockProbe.mockResolvedValue({ models: [] });
+      const { queryByLabelText } = render(() => (
+        <LocalServerDetailView
+          agentName="a1"
+          provider={llamacppProv}
+          onConnected={vi.fn()}
+          onBack={vi.fn()}
+        />
+      ));
+      expect(queryByLabelText('Server URL')).toBeNull();
     });
   });
 });

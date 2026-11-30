@@ -39,10 +39,13 @@ const LocalServerDetailView: Component<Props> = (props) => {
   const hint = (): LocalServerHint | undefined => LOCAL_SERVER_HINTS[props.provider.id];
 
   const [hostResource] = createResource(() => checkLocalLlmHost());
+  // The saved URL is editable: a local server can move to another port.
+  const [editUrl, setEditUrl] = createSignal(props.editData?.base_url ?? '');
+
   // `defaultLocalPort` is the gate that routes the tile click here in
   // the first place (see ProviderApiKeyTab), so it's always defined.
   const resolvedBaseUrl = () => {
-    if (props.editData) return props.editData.base_url;
+    if (props.editData) return editUrl();
     return `http://${hostResource() ?? 'localhost'}:${props.provider.defaultLocalPort!}/v1`;
   };
 
@@ -65,23 +68,26 @@ const LocalServerDetailView: Component<Props> = (props) => {
       try {
         const { models } = await probeCustomProvider(props.agentName, url);
         const names = models.map((m) => m.model_name);
-        setSelected((prev) => {
-          if (!hasSeeded()) {
-            setHasSeeded(true);
-            return new Set(names);
-          }
-          const available = new Set(names);
-          const next = new Set<string>();
-          for (const n of prev) if (available.has(n)) next.add(n);
-          return next;
-        });
+        // A slow answer from a previous URL must not prune the selection.
+        if (url === resolvedBaseUrl()) {
+          setSelected((prev) => {
+            if (!hasSeeded()) {
+              setHasSeeded(true);
+              return new Set(names);
+            }
+            const available = new Set(names);
+            const next = new Set<string>();
+            for (const n of prev) if (available.has(n)) next.add(n);
+            return next;
+          });
+        }
         return {
           models: names,
           baseUrl: url,
           runtimeContexts: new Map(models.map((m) => [m.model_name, m.runtime_context_window])),
         };
       } catch (err) {
-        if (wasConnected) {
+        if (wasConnected && url === resolvedBaseUrl()) {
           toast.error(`${props.provider.name} is no longer reachable`);
         }
         throw err;
@@ -116,7 +122,10 @@ const LocalServerDetailView: Component<Props> = (props) => {
     setConnecting(true);
     try {
       if (props.editData) {
-        await updateCustomProvider(props.agentName, props.editData.id, { models });
+        await updateCustomProvider(props.agentName, props.editData.id, {
+          ...(state.baseUrl !== props.editData.base_url && { base_url: state.baseUrl }),
+          models,
+        });
         toast.success(
           `${props.provider.name} updated (${picked.length} model${picked.length === 1 ? '' : 's'})`,
         );
@@ -201,6 +210,25 @@ const LocalServerDetailView: Component<Props> = (props) => {
       <div class="routing-modal__subtitle" style="margin-bottom: 20px;">
         {props.provider.subtitle}
       </div>
+
+      <Show when={isEdit()}>
+        <div class="provider-detail__field" style="margin-bottom: 16px;">
+          <label class="provider-detail__label" for="local-server-url">
+            Server URL
+          </label>
+          <input
+            id="local-server-url"
+            class="provider-detail__input"
+            type="url"
+            value={editUrl()}
+            onChange={(e) => {
+              const next = e.currentTarget.value.trim();
+              if (next) setEditUrl(next);
+              e.currentTarget.value = next || editUrl();
+            }}
+          />
+        </div>
+      </Show>
 
       <Show
         when={!probe.loading || probe()}
