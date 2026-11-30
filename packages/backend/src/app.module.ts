@@ -27,6 +27,7 @@ import { CommonModule } from './common/common.module';
 import { SseModule } from './sse/sse.module';
 import { GithubModule } from './github/github.module';
 import { VersionModule } from './version/version.module';
+import { ModelDeprecationsModule } from './model-deprecations/model-deprecations.module';
 import { ErrorPagesModule } from './error-pages/error-pages.module';
 import { SetupModule } from './setup/setup.module';
 import { AdminModule } from './admin/admin.module';
@@ -112,6 +113,7 @@ const mcpImports = mcpAvailability().enabled ? [McpModule] : [];
     SseModule,
     GithubModule,
     VersionModule,
+    ModelDeprecationsModule,
     ErrorPagesModule,
     SetupModule,
     AdminModule,

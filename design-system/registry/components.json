@@ -2049,6 +2049,16 @@
         "routing.css"
       ]
     },
+    "model-deprecation-tag": {
+      "classes": [
+        "model-deprecation-tag",
+        "model-deprecation-tag--danger",
+        "model-deprecation-tag--warning"
+      ],
+      "files": [
+        "model-deprecation.css"
+      ]
+    },
     "model-filter": {
       "classes": [
         "model-filter",
@@ -2242,6 +2252,7 @@
         "notif-dropdown__item",
         "notif-dropdown__item--read",
         "notif-dropdown__list",
+        "notif-dropdown__text",
         "notif-dropdown__title"
       ],
       "files": [
@@ -3065,6 +3076,7 @@
         "routing-modal__title"
       ],
       "files": [
+        "model-deprecation.css",
         "routing-modal.css",
         "routing.css"
       ]
@@ -4775,6 +4787,9 @@
     "filter-select.css": [
       "components/FilterSelect.tsx"
     ],
+    "model-deprecation.css": [
+      "components/ModelDeprecationTag.tsx"
+    ],
     "model-filter.css": [
       "components/ModelPricesFilterBar.tsx",
       "pages/MessageLog.tsx"
@@ -4834,8 +4849,8 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 292,
-    "classes": 1592,
+    "blocks": 293,
+    "classes": 1596,
     "canonicalRules": 47,
     "ghostRules": 47
   }

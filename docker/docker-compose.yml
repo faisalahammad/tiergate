@@ -173,6 +173,9 @@ services:
       # latest TierGates release so it can show a "new version available"
       # badge. Set MANIFEST_UPDATE_CHECK_DISABLED=1 on air-gapped installs.
       - MANIFEST_UPDATE_CHECK_DISABLED=${MANIFEST_UPDATE_CHECK_DISABLED:-0}
+      # Model deprecation notes. Off: nothing is fetched unless
+      # MODEL_DEPRECATIONS_URL points at a catalogue JSON file.
+      - MODEL_DEPRECATIONS_URL=${MODEL_DEPRECATIONS_URL:-}
     depends_on:
       postgres:
         condition: service_healthy
