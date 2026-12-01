@@ -199,8 +199,9 @@ export {
 } from './custom-provider-alias';
 export {
   LOG_RETENTION_DAY_OPTIONS,
+  PROXY_LIMIT_BOUNDS,
   TIME_FORMAT_OPTIONS,
   isLogRetentionDays,
 } from './instance-settings';
-export type { TimeFormat } from './instance-settings';
+export type { ProxyLimitKey, TimeFormat } from './instance-settings';
 export type { LogRetentionDays } from './instance-settings';

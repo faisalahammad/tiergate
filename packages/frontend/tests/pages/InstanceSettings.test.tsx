@@ -20,7 +20,15 @@ vi.mock('../../src/services/setup-status.js', () => ({
 import InstanceSettings from '../../src/pages/InstanceSettings';
 import { setTimeFormat, timeFormat } from '../../src/services/time-format';
 
-const saved = { signupEnabled: true, logRetentionDays: null, timeFormat: '24h' };
+const saved = {
+  signupEnabled: true,
+  logRetentionDays: null,
+  timeFormat: '24h',
+  concurrencyMax: null,
+  rateMaxRequests: null,
+  ipRateMaxRequests: null,
+  proxyLimitDefaults: { concurrencyMax: 100, rateMaxRequests: 1000, ipRateMaxRequests: 2000 },
+};
 
 describe('InstanceSettings', () => {
   beforeEach(() => {
@@ -84,8 +92,8 @@ describe('InstanceSettings', () => {
 
   it('saves every changed setting at once and applies the clock', async () => {
     updateInstanceSettings.mockResolvedValue({
+      ...saved,
       signupEnabled: false,
-      logRetentionDays: null,
       timeFormat: '12h',
     });
     const { toggle, clock, button, choose, queryByText } = await ready();
@@ -156,5 +164,77 @@ describe('InstanceSettings', () => {
     const { findByText, queryByRole } = render(() => <InstanceSettings />);
     expect(await findByText('Not available')).toBeDefined();
     expect(queryByRole('switch')).toBeNull();
+  });
+
+  describe('gateway limits', () => {
+    const limitInput = (container: HTMLElement, key: string) =>
+      container.querySelector(`#limit-${key}`) as HTMLInputElement;
+    const type = (el: HTMLInputElement, value: string) => {
+      el.value = value;
+      fireEvent.input(el);
+    };
+
+    it('shows the defaults as placeholders and the note on higher limits', async () => {
+      const { container } = await ready();
+      const concurrency = limitInput(container, 'concurrencyMax');
+      expect(concurrency.value).toBe('');
+      expect(concurrency.placeholder).toBe('100');
+      expect(limitInput(container, 'ipRateMaxRequests').placeholder).toBe('2000');
+      expect(container.textContent).toContain('Leave empty to use the default (1,000).');
+      expect(container.textContent).toContain('What higher limits mean.');
+      expect(container.textContent).toContain('within 10 seconds');
+    });
+
+    it('shows a saved limit', async () => {
+      getInstanceSettings.mockResolvedValue({ ...saved, rateMaxRequests: 5000 });
+      const { container } = await ready();
+      expect(limitInput(container, 'rateMaxRequests').value).toBe('5000');
+    });
+
+    it('warns when raising a limit and saves the number', async () => {
+      updateInstanceSettings.mockResolvedValue({ ...saved, concurrencyMax: 250 });
+      const { container, button, queryByRole } = await ready();
+      const concurrency = limitInput(container, 'concurrencyMax');
+
+      type(concurrency, '50');
+      expect(queryByRole('alert')).toBeNull();
+      type(concurrency, '250');
+      expect(queryByRole('alert')!.textContent).toContain('You are raising M203');
+
+      fireEvent.click(button);
+      expect(updateInstanceSettings).toHaveBeenCalledWith({ concurrencyMax: 250 });
+      await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+      expect(concurrency.value).toBe('250');
+    });
+
+    it('compares a raise with the saved limit, not the default', async () => {
+      getInstanceSettings.mockResolvedValue({ ...saved, concurrencyMax: 300 });
+      const { container, queryByRole } = await ready();
+      type(limitInput(container, 'concurrencyMax'), '200');
+      expect(queryByRole('alert')).toBeNull();
+    });
+
+    it('sends null when a saved limit is cleared', async () => {
+      getInstanceSettings.mockResolvedValue({ ...saved, ipRateMaxRequests: 9000 });
+      updateInstanceSettings.mockResolvedValue(saved);
+      const { container, button } = await ready();
+      type(limitInput(container, 'ipRateMaxRequests'), '');
+      fireEvent.click(button);
+      expect(updateInstanceSettings).toHaveBeenCalledWith({ ipRateMaxRequests: null });
+    });
+
+    it('blocks saving a value out of range or not whole', async () => {
+      const { container, button } = await ready();
+      const concurrency = limitInput(container, 'concurrencyMax');
+      for (const bad of ['0', '10001', '2.5']) {
+        type(concurrency, bad);
+        expect(concurrency.getAttribute('aria-invalid')).toBe('true');
+        expect(container.textContent).toContain('Use a whole number from 1 to 10,000.');
+        expect(button.disabled).toBe(true);
+      }
+      type(concurrency, '20');
+      expect(concurrency.getAttribute('aria-invalid')).toBe('false');
+      expect(button.disabled).toBe(false);
+    });
   });
 });

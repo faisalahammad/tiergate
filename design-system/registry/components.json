@@ -3314,6 +3314,7 @@
         "settings-card__key-value",
         "settings-card__label",
         "settings-card__label-desc",
+        "settings-card__label-desc--error",
         "settings-card__label-desc--meta",
         "settings-card__label-title",
         "settings-card__legal",
@@ -3324,7 +3325,24 @@
         "cards.css",
         "controls.css",
         "modals.css",
-        "notifications.css"
+        "notifications.css",
+        "theme.css"
+      ]
+    },
+    "settings-note": {
+      "classes": [
+        "settings-note"
+      ],
+      "files": [
+        "theme.css"
+      ]
+    },
+    "settings-number": {
+      "classes": [
+        "settings-number"
+      ],
+      "files": [
+        "theme.css"
       ]
     },
     "settings-section": {
@@ -4901,8 +4919,8 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 298,
-    "classes": 1613,
+    "blocks": 300,
+    "classes": 1616,
     "canonicalRules": 47,
     "ghostRules": 47
   }
