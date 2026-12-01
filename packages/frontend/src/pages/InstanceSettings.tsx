@@ -92,7 +92,9 @@ const InstanceSettings: Component = () => {
     const current = (key: ProxyLimitKey) => saved[key] ?? saved.proxyLimitDefaults[key];
     return LIMIT_FIELDS.filter((f) => {
       const next = changes()[f.key];
-      return typeof next === 'number' && next > current(f.key);
+      if (next === undefined) return false;
+      // Clearing a field goes back to the default, which can be higher.
+      return (next ?? saved.proxyLimitDefaults[f.key]) > current(f.key);
     });
   };
 

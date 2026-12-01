@@ -214,6 +214,15 @@ describe('InstanceSettings', () => {
       expect(queryByRole('alert')).toBeNull();
     });
 
+    it('warns when clearing a lowered limit raises it back to the default', async () => {
+      getInstanceSettings.mockResolvedValue({ ...saved, concurrencyMax: 3, rateMaxRequests: 5000 });
+      const { container, queryByRole } = await ready();
+      type(limitInput(container, 'rateMaxRequests'), '');
+      expect(queryByRole('alert')).toBeNull();
+      type(limitInput(container, 'concurrencyMax'), '');
+      expect(queryByRole('alert')!.textContent).toContain('You are raising M203');
+    });
+
     it('sends null when a saved limit is cleared', async () => {
       getInstanceSettings.mockResolvedValue({ ...saved, ipRateMaxRequests: 9000 });
       updateInstanceSettings.mockResolvedValue(saved);

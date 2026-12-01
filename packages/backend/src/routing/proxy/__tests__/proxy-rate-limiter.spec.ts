@@ -557,6 +557,26 @@ describe('ProxyRateLimiter', () => {
       }
     });
 
+    it('skips a refresh while an earlier read is still running', async () => {
+      let finish: (rows: unknown[]) => void = () => undefined;
+      const dataSource = {
+        query: jest.fn().mockReturnValue(new Promise((resolve) => (finish = resolve))),
+      };
+      const l = new ProxyRateLimiter(dataSource as never);
+      try {
+        await l.refreshLimits();
+        expect(dataSource.query).toHaveBeenCalledTimes(1);
+        finish([{ proxy_concurrency_max: 4 }]);
+        await flush();
+        expect(l.currentLimits().concurrencyMax).toBe(4);
+        dataSource.query.mockResolvedValue([{ proxy_concurrency_max: 6 }]);
+        await l.refreshLimits();
+        expect(l.currentLimits().concurrencyMax).toBe(6);
+      } finally {
+        l.onModuleDestroy();
+      }
+    });
+
     it('keeps the last known limits when the read fails', async () => {
       const dataSource = { query: jest.fn().mockRejectedValue(new Error('no column')) };
       const l = new ProxyRateLimiter(dataSource as never);

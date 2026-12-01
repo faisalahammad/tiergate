@@ -57,6 +57,8 @@ export class ProxyRateLimiter implements OnModuleDestroy {
   private limits: ProxyLimits = { ...this.defaults };
   private readonly cleanupTimer: ReturnType<typeof setInterval>;
   private readonly refreshTimer?: ReturnType<typeof setInterval>;
+  // One read at a time, so an older read can never overwrite a newer one.
+  private refreshing = false;
 
   constructor(@Optional() private readonly dataSource?: DataSource) {
     this.cleanupTimer = setInterval(() => this.evictExpired(), CLEANUP_INTERVAL_MS);
@@ -85,6 +87,8 @@ export class ProxyRateLimiter implements OnModuleDestroy {
 
   /** Re-reads the limits saved in Instance settings; NULL falls back to the defaults. */
   async refreshLimits(): Promise<void> {
+    if (this.refreshing) return;
+    this.refreshing = true;
     try {
       const rows = (await this.dataSource!.query(
         `SELECT "proxy_concurrency_max", "proxy_rate_max_requests", "proxy_ip_rate_max_requests" FROM "install_metadata" WHERE "id" = 'singleton'`,
@@ -97,6 +101,8 @@ export class ProxyRateLimiter implements OnModuleDestroy {
       };
     } catch {
       // Keep the last known limits: the columns may not be migrated yet at boot.
+    } finally {
+      this.refreshing = false;
     }
   }
 
