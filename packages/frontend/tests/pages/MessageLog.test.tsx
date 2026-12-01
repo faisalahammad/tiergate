@@ -379,13 +379,12 @@ describe('MessageLog', () => {
     mockGetMessages.mockResolvedValue(messagesData);
     const { container } = render(() => <MessageLog />);
     await vi.waitFor(() => {
-      expect(container.textContent).toContain('Date');
-      expect(container.textContent).toContain('Cost');
-      expect(container.textContent).toContain('Total Tokens');
-      expect(container.textContent).toContain('Model');
-      expect(container.textContent).toContain('Cache');
-      expect(container.textContent).toContain('Latency');
-      expect(container.textContent).toContain('Status');
+      // Wait for rows: the loading skeleton has headers of its own.
+      expect(container.querySelectorAll('tbody tr[id]').length).toBe(2);
+      const headers = container.querySelector('thead')!.textContent;
+      for (const name of ['Status', 'Time', 'Model', 'Tokens', 'Cache', 'Cost', 'Latency']) {
+        expect(headers).toContain(name);
+      }
     });
   });
 

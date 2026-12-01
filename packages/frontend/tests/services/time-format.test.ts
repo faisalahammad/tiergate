@@ -29,7 +29,7 @@ describe('formatClock', () => {
 
   it('drives the shared timestamp formatter', () => {
     setTimeFormat('12h');
-    expect(formatTime('2026-12-01T12:00:00Z')).toMatch(/Dec 1, \d{1,2}:00:00 [AP]M/);
+    expect(formatTime(at(12, 0).toISOString())).toBe('Dec 1, 12:00:00 PM');
   });
 });
 

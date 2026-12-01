@@ -5,18 +5,15 @@ let mockPathname = '/overview';
 
 vi.mock('@solidjs/router', () => ({
   A: (props: any) => {
-    // Access classList to trigger coverage of classList expressions
-    const cl = props.classList;
-    const classes = [props.class || ''];
-    if (cl) {
-      for (const [key, val] of Object.entries(cl)) {
-        if (val) classes.push(key);
-      }
-    }
+    // A function so the class follows signal changes, as the real router does.
+    const classes = () =>
+      [props.class, ...Object.keys(props.classList ?? {}).filter((k) => props.classList[k])]
+        .filter(Boolean)
+        .join(' ');
     return (
       <a
         href={props.href}
-        class={classes.join(' ').trim()}
+        class={classes()}
         aria-current={props['aria-current']}
         onClick={props.onClick}
       >
@@ -158,19 +155,19 @@ describe('Sidebar harness list', () => {
     mockPathname = '/harnesses/mac-mini/routing';
     const { container } = render(() => <Sidebar />);
     await toggle();
-    expect(
-      container.querySelector('a[href="/harnesses/mac-mini"]')!.getAttribute('aria-current'),
-    ).toBe('page');
-    expect(parent(container).getAttribute('aria-current')).toBeNull();
+    const child = () => container.querySelector('a[href="/harnesses/mac-mini"]');
+    expect(child()!.classList.contains('active')).toBe(true);
+    expect(parent(container).classList.contains('active')).toBe(false);
     fireEvent.click(await toggle());
-    expect(parent(container).getAttribute('aria-current')).toBe('page');
+    expect(parent(container).classList.contains('active')).toBe(true);
+    expect(child()).toBeNull();
   });
 
   it.each(['/harnesses', '/harnesses/unlisted'])('keeps the parent active on %s', async (path) => {
     mockPathname = path;
     const { container } = render(() => <Sidebar />);
     await toggle();
-    expect(parent(container).getAttribute('aria-current')).toBe('page');
+    expect(parent(container).classList.contains('active')).toBe(true);
   });
 
   it.each([

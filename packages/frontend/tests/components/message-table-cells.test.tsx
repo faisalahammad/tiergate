@@ -180,29 +180,26 @@ describe('StatusCell failure causes', () => {
     ['request', 'Failed: Bad request'],
     ['mystery', 'Failed'],
   ])('carries the %s cause in the title', (origin, title) => {
-    const { container } = renderCell(baseRow({ status: 'error', error_origin: origin }));
-    expect(container.querySelector('.status-icon')!.getAttribute('title')).toBe(title);
+    const { container, getByRole } = renderCell(baseRow({ status: 'error', error_origin: origin }));
+    expect(getByRole('img', { name: 'Failed' }).getAttribute('title')).toBe(title);
     expect(container.querySelector('a')).toBeNull();
   });
 
   it("links a TierGates limit to its agent's limits", () => {
-    const { container } = renderCell(
+    const { getByRole } = renderCell(
       baseRow({ agent_name: 'billing-bot', status: 'error', error_origin: 'policy' }),
     );
-    const link = container.querySelector('a')!;
+    const link = getByRole('link', { name: 'Failed' });
     expect(link.getAttribute('href')).toContain('/harnesses/billing-bot/limits');
-    expect(link.getAttribute('aria-label')).toBe('Failed');
     expect(link.querySelector('svg')).not.toBeNull();
   });
 
   it('shows a TierGates limit with no agent without a link', () => {
-    const { container } = renderCell(
+    const { container, getByRole } = renderCell(
       baseRow({ agent_name: null, status: 'error', error_origin: 'policy' }),
     );
     expect(container.querySelector('a')).toBeNull();
-    expect(container.querySelector('.status-icon')!.getAttribute('title')).toBe(
-      'Failed: Custom limit',
-    );
+    expect(getByRole('img', { name: 'Failed' }).getAttribute('title')).toBe('Failed: Custom limit');
   });
 });
 

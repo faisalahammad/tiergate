@@ -160,12 +160,12 @@ describe('MessageTable', () => {
     it('renders the time above the date', () => {
       const { container } = render(() => (
         <MessageTable
-          items={[makeRow({ timestamp: '2026-02-16T10:00:00Z' })]}
+          items={[makeRow({ timestamp: new Date(2026, 1, 16, 10).toISOString() })]}
           columns={['date']}
           agentName="agent-1"
         />
       ));
-      expect(container.querySelector('td')!.textContent).toMatch(/\d{2}:00:00Feb 16/);
+      expect(container.querySelector('td')!.textContent).toMatch(/10:00:00Feb 16/);
     });
 
     it('renders a dash for an unreadable timestamp', () => {
