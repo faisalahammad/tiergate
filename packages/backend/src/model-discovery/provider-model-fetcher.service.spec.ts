@@ -3858,4 +3858,45 @@ describe('ProviderModelFetcherService', () => {
 
     expect(fetchSpy).toHaveBeenCalledWith('https://api.minimax.io/v1/models', expect.anything());
   });
+
+  /* ── requireLive: a refresh must not read a failed call as "no models" ── */
+
+  describe('requireLive', () => {
+    const reply = (status: number, body: unknown = {}) =>
+      new Response(JSON.stringify(body), { status });
+    const live = (providerId: string, authType = 'api_key') =>
+      service.fetch(providerId, 'sk-secret', authType, undefined, { requireLive: true });
+
+    it.each(['openai', 'fireworks', 'pioneer', 'kiro', 'opencode-go'])(
+      'rejects when %s refuses the request',
+      async (providerId) => {
+        fetchSpy.mockResolvedValue(reply(401));
+
+        await expect(live(providerId)).rejects.toThrow(`Could not fetch models from ${providerId}`);
+      },
+    );
+
+    it.each(['openai', 'fireworks', 'pioneer', 'kiro', 'opencode-go'])(
+      'rejects without leaking details when %s is unreachable',
+      async (providerId) => {
+        fetchSpy.mockRejectedValue(new Error('connect failed for ?key=sk-secret'));
+
+        const error = await live(providerId).catch((err: Error) => err);
+
+        expect(error).toEqual(new Error(`Could not fetch models from ${providerId}`));
+      },
+    );
+
+    it('keeps the fallback when the provider has no models endpoint', async () => {
+      fetchSpy.mockResolvedValue(reply(404));
+
+      await expect(live('openai')).resolves.toEqual([]);
+    });
+
+    it('still returns an empty list for a refused request when live data is optional', async () => {
+      fetchSpy.mockResolvedValue(reply(401));
+
+      await expect(service.fetch('openai', 'sk-secret', 'api_key')).resolves.toEqual([]);
+    });
+  });
 });
