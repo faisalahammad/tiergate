@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
+import type { TimeFormat } from 'manifest-shared';
 import { InstallMetadata } from '../entities/install-metadata.entity';
 import { isSelfHosted } from '../common/utils/detect-self-hosted';
 import { InstallIdService, SINGLETON_ID } from '../telemetry/install-id.service';
@@ -8,11 +9,13 @@ export interface InstanceSettings {
   signupEnabled: boolean;
   /** Days to keep Requests and Provider Attempts; null keeps them forever. */
   logRetentionDays: number | null;
+  timeFormat: TimeFormat;
 }
 
 export interface InstanceSettingsPatch {
   signupEnabled?: boolean;
   logRetentionDays?: number | null;
+  timeFormat?: TimeFormat;
 }
 
 /**
@@ -60,6 +63,7 @@ export class InstanceSettingsService {
     return {
       signupEnabled: row.signup_enabled !== false,
       logRetentionDays: row.log_retention_days ?? null,
+      timeFormat: row.time_format ?? '24h',
     };
   }
 
@@ -68,6 +72,7 @@ export class InstanceSettingsService {
     const changes: Partial<InstallMetadata> = {};
     if (patch.signupEnabled !== undefined) changes.signup_enabled = patch.signupEnabled;
     if (patch.logRetentionDays !== undefined) changes.log_retention_days = patch.logRetentionDays;
+    if (patch.timeFormat !== undefined) changes.time_format = patch.timeFormat;
     if (Object.keys(changes).length > 0) await this.repo().update(SINGLETON_ID, changes);
     return this.getSettings();
   }

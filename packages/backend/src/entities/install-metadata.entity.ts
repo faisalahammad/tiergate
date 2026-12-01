@@ -1,4 +1,5 @@
 import { Entity, Column, PrimaryColumn } from 'typeorm';
+import type { TimeFormat } from 'manifest-shared';
 import { timestampType, timestampDefault } from '../common/utils/postgres-sql';
 
 /**
@@ -39,4 +40,8 @@ export class InstallMetadata {
   /** Days to keep Requests and Provider Attempts; null keeps them forever. */
   @Column('integer', { nullable: true })
   log_retention_days!: number | null;
+
+  /** Clock the dashboard prints times with. */
+  @Column('varchar', { default: '24h' })
+  time_format!: TimeFormat;
 }

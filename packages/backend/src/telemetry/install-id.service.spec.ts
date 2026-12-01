@@ -20,6 +20,7 @@ describe('InstallIdService', () => {
     super_admin_user_id: null,
     signup_enabled: true,
     log_retention_days: null,
+    time_format: '24h',
   };
 
   beforeEach(async () => {

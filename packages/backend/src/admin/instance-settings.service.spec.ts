@@ -84,14 +84,18 @@ describe('InstanceSettingsService', () => {
       await expect(service.getSettings()).resolves.toEqual({
         signupEnabled: true,
         logRetentionDays: null,
+        timeFormat: '24h',
       });
     });
 
     it('reads stored values', async () => {
-      getOrCreate.mockResolvedValue(row({ signup_enabled: false, log_retention_days: 30 }));
+      getOrCreate.mockResolvedValue(
+        row({ signup_enabled: false, log_retention_days: 30, time_format: '12h' }),
+      );
       await expect(service.getSettings()).resolves.toEqual({
         signupEnabled: false,
         logRetentionDays: 30,
+        timeFormat: '12h',
       });
     });
 
@@ -107,6 +111,10 @@ describe('InstanceSettingsService', () => {
       update.mockClear();
       await service.updateSettings({ logRetentionDays: 7 });
       expect(update).toHaveBeenCalledWith('singleton', { log_retention_days: 7 });
+
+      update.mockClear();
+      await service.updateSettings({ timeFormat: '12h' });
+      expect(update).toHaveBeenCalledWith('singleton', { time_format: '12h' });
     });
 
     it('clears the retention window with null', async () => {
@@ -118,6 +126,7 @@ describe('InstanceSettingsService', () => {
       await expect(service.updateSettings({})).resolves.toEqual({
         signupEnabled: true,
         logRetentionDays: null,
+        timeFormat: '24h',
       });
       expect(update).not.toHaveBeenCalled();
       expect(getOrCreate).toHaveBeenCalledTimes(2);
