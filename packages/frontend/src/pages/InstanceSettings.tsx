@@ -1,6 +1,11 @@
 import { createResource, createSignal, For, Show, type Component } from 'solid-js';
 import { Title } from '@solidjs/meta';
-import { LOG_RETENTION_DAY_OPTIONS, type TimeFormat } from 'manifest-shared';
+import {
+  LOG_RETENTION_DAY_OPTIONS,
+  PROXY_LIMIT_BOUNDS,
+  type ProxyLimitKey,
+  type TimeFormat,
+} from 'manifest-shared';
 import {
   getInstanceSettings,
   updateInstanceSettings,
@@ -11,6 +16,44 @@ import { setTimeFormat } from '../services/time-format.js';
 import { toast } from '../services/toast-store.js';
 
 const FOREVER = 'forever';
+
+interface LimitField {
+  key: ProxyLimitKey;
+  code: string;
+  title: string;
+  desc: string;
+}
+
+const LIMIT_FIELDS: LimitField[] = [
+  {
+    key: 'concurrencyMax',
+    code: 'M203',
+    title: 'Requests in flight at once',
+    desc: 'Shared by every harness of one account. A streaming coding-agent call holds its slot until it ends, often for minutes, so count several slots for each agent you run at the same time, more if it uses subagents.',
+  },
+  {
+    key: 'rateMaxRequests',
+    code: 'M201',
+    title: 'Requests per minute, per account',
+    desc: 'Every request counts, including failed ones and fallbacks.',
+  },
+  {
+    key: 'ipRateMaxRequests',
+    code: 'M202',
+    title: 'Requests per minute, per IP address',
+    desc: 'Catches one machine flooding the gateway, even across accounts.',
+  },
+];
+
+/** Why the typed limit cannot be saved, or null when it can. */
+function limitError(key: ProxyLimitKey, value: number | null): string | null {
+  if (value === null) return null;
+  const { min, max } = PROXY_LIMIT_BOUNDS[key];
+  if (!Number.isInteger(value) || value < min || value > max) {
+    return `Use a whole number from ${min} to ${max.toLocaleString('en-US')}.`;
+  }
+  return null;
+}
 
 function retentionLabel(days: number | null): string {
   if (days === null) return 'Keep forever';
@@ -40,6 +83,20 @@ const InstanceSettings: Component = () => {
     );
   };
   const dirty = () => Object.keys(changes()).length > 0;
+  const invalid = () => LIMIT_FIELDS.some((f) => limitError(f.key, form()?.[f.key] ?? null));
+
+  /** The limits being raised above what they are now. */
+  const raisedLimits = () => {
+    if (!ready()) return [];
+    const saved = settings()!;
+    const current = (key: ProxyLimitKey) => saved[key] ?? saved.proxyLimitDefaults[key];
+    return LIMIT_FIELDS.filter((f) => {
+      const next = changes()[f.key];
+      if (next === undefined) return false;
+      // Clearing a field goes back to the default, which can be higher.
+      return (next ?? saved.proxyLimitDefaults[f.key]) > current(f.key);
+    });
+  };
 
   /** The new, shorter retention window when saving would delete requests. */
   const shorterRetention = () => {
@@ -180,6 +237,94 @@ const InstanceSettings: Component = () => {
             </div>
           </div>
 
+          <h2 class="settings-section__title">Gateway limits</h2>
+          <div class="settings-card">
+            <For each={LIMIT_FIELDS}>
+              {(field) => {
+                const id = `limit-${field.key}`;
+                const fallback = () => settings()?.proxyLimitDefaults[field.key];
+                const error = () => limitError(field.key, form()?.[field.key] ?? null);
+                return (
+                  <div class="settings-card__row">
+                    <div class="settings-card__label">
+                      <label class="settings-card__label-title" for={id}>
+                        {field.title} ({field.code})
+                      </label>
+                      <span class="settings-card__label-desc">{field.desc}</span>
+                      <span class="settings-card__label-desc settings-card__label-desc--meta">
+                        Leave empty to use the default ({fallback()?.toLocaleString('en-US')}).
+                      </span>
+                      <Show when={error()}>
+                        {(message) => (
+                          <span
+                            class="settings-card__label-desc settings-card__label-desc--error"
+                            role="alert"
+                          >
+                            {message()}
+                          </span>
+                        )}
+                      </Show>
+                    </div>
+                    <div class="settings-card__control settings-card__control--end">
+                      <input
+                        id={id}
+                        class="settings-number"
+                        type="number"
+                        inputmode="numeric"
+                        min={PROXY_LIMIT_BOUNDS[field.key].min}
+                        max={PROXY_LIMIT_BOUNDS[field.key].max}
+                        step="1"
+                        placeholder={fallback() === undefined ? '' : String(fallback())}
+                        value={form()?.[field.key] ?? ''}
+                        aria-invalid={error() ? 'true' : 'false'}
+                        disabled={busy()}
+                        onInput={(e) => {
+                          const raw = e.currentTarget.value.trim();
+                          edit({ [field.key]: raw === '' ? null : Number(raw) });
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              }}
+            </For>
+          </div>
+          <div class="settings-note">
+            <strong>What higher limits mean.</strong> These limits protect this server, not just one
+            account. Raise them when your agents get "Too many concurrent requests" or "Too many
+            requests" errors and the server still has room.
+            <ul>
+              <li>
+                More requests at once use more memory. Each one keeps its request and response in
+                memory until it ends, and large agent contexts can be several MB each. Watch the
+                container's memory after raising the in-flight limit.
+              </li>
+              <li>
+                A stuck or looping agent can send far more requests, and run up provider costs,
+                before anything stops it.
+              </li>
+              <li>
+                Your providers have rate limits of their own. Above them you get provider 429 errors
+                instead of TierGates ones.
+              </li>
+              <li>
+                Each server process counts on its own, so with several replicas the real total is
+                the limit times the number of replicas.
+              </li>
+            </ul>
+            Changes apply on every replica within 10 seconds, without a restart.
+          </div>
+
+          <Show when={raisedLimits().length > 0}>
+            <p class="settings-warning" role="alert">
+              You are raising{' '}
+              {raisedLimits()
+                .map((f) => f.code)
+                .join(', ')}
+              . Make sure this server has the memory and your providers have the rate limits for it.
+            </p>
+          </Show>
+
           <Show when={shorterRetention()}>
             {(days) => (
               <p class="settings-warning" role="alert">
@@ -193,7 +338,11 @@ const InstanceSettings: Component = () => {
             <Show when={dirty()}>
               <span class="settings-actions__hint">Unsaved changes</span>
             </Show>
-            <button type="submit" class="btn btn--primary btn--sm" disabled={busy() || !dirty()}>
+            <button
+              type="submit"
+              class="btn btn--primary btn--sm"
+              disabled={busy() || !dirty() || invalid()}
+            >
               {saving() ? 'Saving\u2026' : 'Save changes'}
             </button>
           </div>

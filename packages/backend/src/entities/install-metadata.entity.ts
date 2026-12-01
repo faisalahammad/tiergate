@@ -44,4 +44,14 @@ export class InstallMetadata {
   /** Clock the dashboard prints times with. */
   @Column('varchar', { default: '24h' })
   time_format!: TimeFormat;
+
+  /** Gateway limits saved by the super admin; null uses the env var or built-in default. */
+  @Column('integer', { nullable: true })
+  proxy_concurrency_max!: number | null;
+
+  @Column('integer', { nullable: true })
+  proxy_rate_max_requests!: number | null;
+
+  @Column('integer', { nullable: true })
+  proxy_ip_rate_max_requests!: number | null;
 }
