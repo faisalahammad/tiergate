@@ -40,6 +40,12 @@ vi.mock('../../src/services/auth-client.js', () => ({
   },
 }));
 
+const mockGetAgents = vi.fn();
+vi.mock('../../src/services/api/agents.js', () => ({
+  getAgents: (...args: unknown[]) => mockGetAgents(...args),
+}));
+vi.mock('../../src/services/sse.js', () => ({ agentPing: () => 0 }));
+
 const mockGetAdminStatus = vi.fn();
 vi.mock('../../src/services/api/admin.js', () => ({
   getAdminStatus: (...args: unknown[]) => mockGetAdminStatus(...args),
@@ -86,6 +92,104 @@ beforeEach(() => {
   mockPathname = '/overview';
   mockIsSelfHosted = true;
   mockGetAdminStatus.mockResolvedValue({ isSuperAdmin: false });
+  mockGetAgents.mockResolvedValue({ agents: [] });
+  localStorage.clear();
+});
+
+describe('Sidebar harness list', () => {
+  const agents = [
+    {
+      agent_name: 'open code',
+      display_name: 'OpenCode',
+      agent_platform: 'opencode',
+      agent_category: 'coding',
+    },
+    { agent_name: 'mac-mini' },
+  ];
+  const parent = (c: HTMLElement) => c.querySelector('a[href="/harnesses"]')!;
+  const toggle = () => screen.findByRole('button', { name: 'Show harness list' });
+
+  // Braces matter: a function returned from a hook runs as its teardown.
+  beforeEach(() => {
+    mockGetAgents.mockResolvedValue({ agents });
+  });
+
+  it('links straight to each harness', async () => {
+    const { container } = render(() => <Sidebar />);
+    expect((await toggle()).getAttribute('aria-expanded')).toBe('true');
+    const links = [...container.querySelectorAll('.sidebar__link--sub')];
+    expect(links.map((a) => [a.getAttribute('href'), a.textContent])).toEqual([
+      ['/harnesses/open%20code', 'OpenCode'],
+      ['/harnesses/mac-mini', 'mac-mini'],
+    ]);
+    expect(links[0]!.querySelector('img')).not.toBeNull();
+    expect(links[1]!.querySelector('img')).toBeNull();
+  });
+
+  it('collapses, and remembers it', async () => {
+    const first = render(() => <Sidebar />);
+    fireEvent.click(await toggle());
+    expect(first.container.querySelector('.sidebar__link--sub')).toBeNull();
+    expect(localStorage.getItem('sidebar_harnesses_open')).toBe('0');
+    first.unmount();
+
+    const second = render(() => <Sidebar />);
+    expect((await toggle()).getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(await toggle());
+    expect(second.container.querySelectorAll('.sidebar__link--sub').length).toBe(2);
+    expect(localStorage.getItem('sidebar_harnesses_open')).toBe('1');
+  });
+
+  it('still opens and closes when storage is unavailable', async () => {
+    const get = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('denied');
+    });
+    const set = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('denied');
+    });
+    const { container } = render(() => <Sidebar />);
+    fireEvent.click(await toggle());
+    expect(container.querySelector('.sidebar__link--sub')).toBeNull();
+    get.mockRestore();
+    set.mockRestore();
+  });
+
+  it('highlights the open harness instead of its parent', async () => {
+    mockPathname = '/harnesses/mac-mini/routing';
+    const { container } = render(() => <Sidebar />);
+    await toggle();
+    expect(
+      container.querySelector('a[href="/harnesses/mac-mini"]')!.getAttribute('aria-current'),
+    ).toBe('page');
+    expect(parent(container).getAttribute('aria-current')).toBeNull();
+    fireEvent.click(await toggle());
+    expect(parent(container).getAttribute('aria-current')).toBe('page');
+  });
+
+  it.each(['/harnesses', '/harnesses/unlisted'])('keeps the parent active on %s', async (path) => {
+    mockPathname = path;
+    const { container } = render(() => <Sidebar />);
+    await toggle();
+    expect(parent(container).getAttribute('aria-current')).toBe('page');
+  });
+
+  it.each([
+    [
+      'the request fails',
+      () =>
+        mockGetAgents.mockImplementation(async () => {
+          throw new Error('nope');
+        }),
+    ],
+    ['there is no agent list', () => mockGetAgents.mockResolvedValue({})],
+  ])('shows no list or toggle when %s', async (_why, arrange) => {
+    arrange();
+    const { container, queryByRole } = render(() => <Sidebar />);
+    await waitFor(() => expect(mockGetAgents).toHaveBeenCalled());
+    await Promise.resolve();
+    expect(queryByRole('button', { name: 'Show harness list' })).toBeNull();
+    expect(container.querySelector('.sidebar__link--sub')).toBeNull();
+  });
 });
 
 describe('Sidebar — global nav links', () => {

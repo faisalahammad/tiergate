@@ -19,6 +19,14 @@ describe('UpdateInstanceSettingsDto', () => {
     expect(await errorsFor({ logRetentionDays: '7' })).toEqual(['logRetentionDays']);
   });
 
+  it('accepts only the two clocks, and never null', async () => {
+    expect(await errorsFor({ timeFormat: '12h' })).toEqual([]);
+    expect(await errorsFor({ timeFormat: '24h' })).toEqual([]);
+    expect(await errorsFor({})).toEqual([]);
+    expect(await errorsFor({ timeFormat: 'am' })).toEqual(['timeFormat']);
+    expect(await errorsFor({ timeFormat: null })).toEqual(['timeFormat']);
+  });
+
   it('requires a boolean for signupEnabled', async () => {
     expect(await errorsFor({ signupEnabled: false })).toEqual([]);
     expect(await errorsFor({ signupEnabled: 'no' })).toEqual(['signupEnabled']);
