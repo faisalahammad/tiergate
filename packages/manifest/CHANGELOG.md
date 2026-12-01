@@ -1,5 +1,11 @@
 # tiergate
 
+## 1.2.1
+
+### Patch Changes
+
+- e79e307: "Refresh models" now reports a failure and keeps the saved model list when a provider connected with an API key, or a local server, cannot be reached or refuses the request.
+
 ## 1.2.0
 
 ### Minor Changes
