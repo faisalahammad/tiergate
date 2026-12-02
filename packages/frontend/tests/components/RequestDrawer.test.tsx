@@ -139,6 +139,37 @@ describe('RequestDrawer custom providers', () => {
     expect(container.textContent).not.toContain('Model ID');
   });
 
+  it('shows custom names in a stored error and the API key label per attempt', async () => {
+    mockGetMessageDetails.mockResolvedValue({
+      message: {
+        id: 'request-custom-4',
+        status: 'ok',
+        timestamp: '2026-12-01T10:00:00Z',
+        custom_provider_names: { 'custom:uuid-1': 'My Gateway' },
+        attempts: [
+          {
+            id: 'a-1',
+            status: 'error',
+            provider: 'custom:uuid-1',
+            model: 'custom:uuid-1/vendor/model-x',
+            provider_key_label: 'Key 2',
+            error_message:
+              'cooling down: custom:uuid-1/custom:uuid-1/vendor/model-x and custom:gone',
+          },
+        ],
+      },
+    });
+    const { container } = render(() => <RequestDrawer messageId="k" onClose={vi.fn()} />);
+
+    await waitFor(() => expect(container.querySelector('.attempt-item__key')).not.toBeNull());
+    expect(container.querySelector('.attempt-item__key')!.textContent).toBe('Key 2');
+    expect(container.textContent).toContain('API Key');
+    expect(container.textContent).toContain(
+      'cooling down: My Gateway/vendor/model-x and Deleted custom provider',
+    );
+    expect(container.textContent).not.toContain('custom:');
+  });
+
   it('names the fallback that recovered a failed custom attempt', async () => {
     const hop = { provider: 'custom:uuid-1', model: 'custom:uuid-1/vendor/model-x' };
     mockGetMessageDetails.mockResolvedValue({

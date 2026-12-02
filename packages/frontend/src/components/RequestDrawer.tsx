@@ -44,6 +44,7 @@ interface Attempt {
   provider: string;
   model: string;
   auth_type: string;
+  provider_key_label?: string;
   error_message?: string;
   error_origin?: string;
   error_class?: string;
@@ -141,6 +142,7 @@ function buildAttempts(msg: any): Attempt[] {
       provider: att.provider ?? msg.provider,
       model: att.model ?? msg.model ?? msg.model_id,
       auth_type: att.auth_type ?? msg.auth_type,
+      provider_key_label: att.provider_key_label ?? undefined,
       error_message: attemptErrorMessage(att, msg.error_message),
       error_origin: att.error_origin ?? undefined,
       error_class: att.error_class ?? undefined,
@@ -183,6 +185,7 @@ function buildAttempts(msg: any): Attempt[] {
       provider: msg.provider,
       model: msg.model || msg.model_id,
       auth_type: msg.auth_type,
+      provider_key_label: msg.provider_key_label ?? undefined,
       error_message: attemptErrorMessage(msg, msg.error_message),
       error_origin: msg.error_origin,
       error_class: msg.error_class,
@@ -300,6 +303,14 @@ const RequestDrawer: Component<RequestDrawerProps> = (props) => {
     return key ? (m()?.custom_provider_names?.[key] ?? 'Deleted custom provider') : undefined;
   };
   const modelLabel = (model: string) => stripCustomPrefix(model);
+  // Stored error text can carry `custom:<uuid>` ids (older rows, upstream text); show names.
+  const readableError = (text: string) =>
+    text
+      .replace(/(custom:[\w-]+)\/\1\//g, '$1/')
+      .replace(
+        /custom:[\w-]+/g,
+        (id) => m()?.custom_provider_names?.[id] ?? 'Deleted custom provider',
+      );
   const qualifiedModel = (model: string | undefined) => {
     if (!model) return model;
     const name = customName(model);
@@ -413,8 +424,18 @@ const RequestDrawer: Component<RequestDrawerProps> = (props) => {
                               </svg>
                             )}
                           </span>
-                          <span class="attempt-item__model" title={qualifiedModel(att.model)}>
-                            {att.model ? modelLabel(att.model) : 'No provider'}
+                          <span class="attempt-item__text">
+                            <span class="attempt-item__model" title={qualifiedModel(att.model)}>
+                              {att.model ? modelLabel(att.model) : 'No provider'}
+                            </span>
+                            <Show when={att.provider_key_label}>
+                              <span
+                                class="attempt-item__key"
+                                title={`API key: ${att.provider_key_label}`}
+                              >
+                                {att.provider_key_label}
+                              </span>
+                            </Show>
                           </span>
                           <span class={`attempt-code ${attemptStatusClass(att.status)}`}>
                             {attemptCode(att)}
@@ -513,6 +534,12 @@ const RequestDrawer: Component<RequestDrawerProps> = (props) => {
                                   <div class="drawer-kv">
                                     <span class="drawer-kv__key">Auth</span>
                                     <span>{att().auth_type}</span>
+                                  </div>
+                                </Show>
+                                <Show when={att().provider_key_label}>
+                                  <div class="drawer-kv">
+                                    <span class="drawer-kv__key">API Key</span>
+                                    <span>{att().provider_key_label}</span>
                                   </div>
                                 </Show>
                                 <div class="drawer-kv">
@@ -664,7 +691,7 @@ const RequestDrawer: Component<RequestDrawerProps> = (props) => {
                                       Error
                                     </div>
                                     <div style="font-size: var(--font-size-sm); color: hsl(var(--destructive)); font-family: var(--font-mono, monospace); overflow-wrap: anywhere; white-space: pre-wrap; margin-bottom: 8px;">
-                                      {att().error_message}
+                                      {readableError(att().error_message!)}
                                     </div>
                                     <Show
                                       when={
