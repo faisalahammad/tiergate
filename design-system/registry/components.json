@@ -1366,6 +1366,14 @@
         "data.css"
       ]
     },
+    "free-models-head": {
+      "classes": [
+        "free-models-head"
+      ],
+      "files": [
+        "data.css"
+      ]
+    },
     "free-models-logo-dark": {
       "classes": [
         "free-models-logo-dark"
@@ -2415,6 +2423,7 @@
         "panel__tab--active",
         "panel__tab-icon",
         "panel__tabs",
+        "panel__tabs--fade",
         "panel__title"
       ],
       "files": [
@@ -4919,8 +4928,8 @@
   "stats": {
     "tokens": 79,
     "darkOverrides": 38,
-    "blocks": 300,
-    "classes": 1616,
+    "blocks": 301,
+    "classes": 1618,
     "canonicalRules": 47,
     "ghostRules": 47
   }
