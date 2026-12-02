@@ -1691,3 +1691,12 @@ h6 {
   font-size: var(--font-size-xs);
   color: hsl(var(--muted-foreground));
 }
+
+/* Harness detail has five tabs: on the narrowest phones the last one is clipped,
+   so fade the right edge to show the bar scrolls. */
+@media (max-width: 400px) {
+  .panel__tabs--fade {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}
