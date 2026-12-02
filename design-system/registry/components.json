@@ -547,8 +547,10 @@
         "attempt-item--active",
         "attempt-item__empty",
         "attempt-item__icon",
+        "attempt-item__key",
         "attempt-item__model",
-        "attempt-item__num"
+        "attempt-item__num",
+        "attempt-item__text"
       ],
       "files": [
         "request-drawer.css"
@@ -4217,21 +4219,21 @@
       "prop": "border",
       "value": "1px solid hsl(36 80% 50% / 0.24)",
       "file": "request-drawer.css",
-      "line": 918
+      "line": 931
     },
     {
       "selector": ".request-tool",
       "prop": "border-radius",
       "value": "var(--radius-sm)",
       "file": "request-drawer.css",
-      "line": 919
+      "line": 932
     },
     {
       "selector": ".request-tool",
       "prop": "background",
       "value": "hsl(36 80% 50% / 0.04)",
       "file": "request-drawer.css",
-      "line": 920
+      "line": 933
     },
     {
       "selector": ".hljs-attr",
@@ -4782,31 +4784,31 @@
       "prop": "border",
       "value": "1px solid hsl(var(--border))",
       "file": "request-drawer.css",
-      "line": 670,
-      "losesTo": "request-drawer.css:918"
+      "line": 683,
+      "losesTo": "request-drawer.css:931"
     },
     {
       "selector": ".request-tool",
       "prop": "border-radius",
       "value": "var(--radius)",
       "file": "request-drawer.css",
-      "line": 671,
-      "losesTo": "request-drawer.css:919"
+      "line": 684,
+      "losesTo": "request-drawer.css:932"
     },
     {
       "selector": ".request-tool",
       "prop": "background",
       "value": "hsl(var(--card))",
       "file": "request-drawer.css",
-      "line": 672,
-      "losesTo": "request-drawer.css:920"
+      "line": 685,
+      "losesTo": "request-drawer.css:933"
     },
     {
       "selector": ".hljs-attr",
       "prop": "color",
       "value": "hsl(187 60% 38%)",
       "file": "request-drawer.css",
-      "line": 1098,
+      "line": 1111,
       "losesTo": "syntax-highlight.css:41"
     },
     {
@@ -4929,7 +4931,7 @@
     "tokens": 79,
     "darkOverrides": 38,
     "blocks": 301,
-    "classes": 1618,
+    "classes": 1620,
     "canonicalRules": 47,
     "ghostRules": 47
   }

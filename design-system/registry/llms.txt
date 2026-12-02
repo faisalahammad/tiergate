@@ -96,7 +96,7 @@
 --z-toast: 8000
 --z-tooltip: 9999
 
-## Blocks (301 BEM blocks, 1618 classes)
+## Blocks (301 BEM blocks, 1620 classes)
 account-back-btn (agents.css): account-back-btn
 account-modal (agents.css): account-modal account-modal__inner
 account-security-error (agents.css): account-security-error
@@ -119,7 +119,7 @@ app-body (layout.css): app-body
 app-layout (theme.css): app-layout
 app-shell (layout.css): app-shell
 attempt-code (request-drawer.css): attempt-code attempt-code--error attempt-code--neutral attempt-code--ok
-attempt-item (request-drawer.css): attempt-item attempt-item--active attempt-item__empty attempt-item__icon attempt-item__model attempt-item__num
+attempt-item (request-drawer.css): attempt-item attempt-item--active attempt-item__empty attempt-item__icon attempt-item__key attempt-item__model attempt-item__num attempt-item__text
 auth-card (auth.css): auth-card
 auth-divider (auth.css): auth-divider auth-divider__text
 auth-footer (auth.css): auth-footer auth-footer__link
@@ -416,9 +416,9 @@ workspace-table (agents.css): workspace-table__actions workspace-table__icon wor
 .setup-modal__next:hover { opacity: 0.85 }  ← overview.css:55
 .tier-badge--fallback { background: hsl(38 92% 50% / 0.15) }  ← overview.css:105
 .tier-badge--fallback { color: hsl(38 92% 40%) }  ← overview.css:106
-.request-tool { border: 1px solid hsl(36 80% 50% / 0.24) }  ← request-drawer.css:918
-.request-tool { border-radius: var(--radius-sm) }  ← request-drawer.css:919
-.request-tool { background: hsl(36 80% 50% / 0.04) }  ← request-drawer.css:920
+.request-tool { border: 1px solid hsl(36 80% 50% / 0.24) }  ← request-drawer.css:931
+.request-tool { border-radius: var(--radius-sm) }  ← request-drawer.css:932
+.request-tool { background: hsl(36 80% 50% / 0.04) }  ← request-drawer.css:933
 .hljs-attr { color: hsl(var(--chart-4)) }  ← syntax-highlight.css:41
 .summary-card { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:196
 .trend--up { color: hsl(var(--success)) }  ← theme.css:237
@@ -496,10 +496,10 @@ workspace-table (agents.css): workspace-table__actions workspace-table__icon wor
 .setup-modal__next { color: hsl(var(--primary-foreground)) }  at modals.css:101 loses to overview.css:46
 .setup-modal__next { background: hsl(var(--primary)) }  at modals.css:102 loses to overview.css:45
 .setup-modal__next:hover { opacity: 0.9 }  at modals.css:110 loses to overview.css:55
-.request-tool { border: 1px solid hsl(var(--border)) }  at request-drawer.css:670 loses to request-drawer.css:918
-.request-tool { border-radius: var(--radius) }  at request-drawer.css:671 loses to request-drawer.css:919
-.request-tool { background: hsl(var(--card)) }  at request-drawer.css:672 loses to request-drawer.css:920
-.hljs-attr { color: hsl(187 60% 38%) }  at request-drawer.css:1098 loses to syntax-highlight.css:41
+.request-tool { border: 1px solid hsl(var(--border)) }  at request-drawer.css:683 loses to request-drawer.css:931
+.request-tool { border-radius: var(--radius) }  at request-drawer.css:684 loses to request-drawer.css:932
+.request-tool { background: hsl(var(--card)) }  at request-drawer.css:685 loses to request-drawer.css:933
+.hljs-attr { color: hsl(187 60% 38%) }  at request-drawer.css:1111 loses to syntax-highlight.css:41
 .welcome__progress-header span { letter-spacing: 0.09em }  at welcome.css:548 loses to welcome.css:554
 .welcome__text-link:focus-visible { outline: 3px solid hsl(var(--ring)) }  at welcome.css:726 loses to welcome.css:865
 .welcome__text-link:focus-visible { outline-offset: 2px }  at welcome.css:727 loses to welcome.css:866
